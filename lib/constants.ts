@@ -1,8 +1,8 @@
 export const FORMSPREE_CONFIG = {
     ENDPOINTS: {
-        CAREERS: 'xwpbgedd',
-        CONTACT: 'xvgrepjn', // Standard client contact
-        MEDICAL: 'xvgrepjn', // Medical consultation
-        TECHNOLOGY: 'xvgrepjn', // tech solutions
+        CAREERS: 'mjkeqbpa',
+        CONTACT: 'mqadvkwb', // Standard client contact
+        MEDICAL: 'mqadvkwb', // Medical consultation
+        TECHNOLOGY: 'mqadvkwb', // tech solutions
     }
 };
