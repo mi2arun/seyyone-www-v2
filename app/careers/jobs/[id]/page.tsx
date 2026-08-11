@@ -118,7 +118,7 @@ export default function JobPage({ params, searchParams }: JobPageProps) {
                             </section>
 
                             <section>
-                                <h2 className="text-2xl font-bold text-gray-900 mb-4">Requirements</h2>
+                                <h2 className="text-2xl font-bold text-gray-900 mb-4">Requirements & Qualifications</h2>
                                 <ul className="space-y-3">
                                     {job.requirements.map((item, index) => (
                                         <li key={index} className="flex items-start">
@@ -128,6 +128,20 @@ export default function JobPage({ params, searchParams }: JobPageProps) {
                                     ))}
                                 </ul>
                             </section>
+
+                            {job.skills && (
+                                <section>
+                                    <h2 className="text-2xl font-bold text-gray-900 mb-4">Skills</h2>
+                                    <ul className="space-y-3">
+                                        {job.skills.map((item, index) => (
+                                            <li key={index} className="flex items-start">
+                                                <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2.5 mr-3 flex-shrink-0"></span>
+                                                <span className="text-gray-600 leading-relaxed">{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
 
                             <section>
                                 <h2 className="text-2xl font-bold text-gray-900 mb-4">Benefits & Perks</h2>
