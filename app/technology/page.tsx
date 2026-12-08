@@ -65,22 +65,22 @@ export default function TechnologyPage() {
         <TechnologyInsights />
         
         {/* FAQ Section */}
-        <section className="py-20 bg-gray-50 border-t border-gray-100">
+        <section className="py-20 bg-gray-50 dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800">
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                   Frequently Asked <span className="text-indigo-600">Questions</span>
                 </h2>
               </div>
               <div className="space-y-4">
                 {faqItems.map((item, index) => (
-                  <div key={index} className="bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all duration-300 hover:border-indigo-300 hover:shadow-md">
+                  <div key={index} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-indigo-300 hover:shadow-md">
                     <button
                       onClick={() => setOpenFaq(openFaq === index ? null : index)}
                       className="w-full px-8 py-6 flex items-center justify-between text-left"
                     >
-                      <span className="text-lg font-bold text-gray-900">{item.question}</span>
+                      <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
                         <ChevronDown className={`text-indigo-600 transition-colors ${openFaq === index ? 'text-indigo-700' : ''}`} size={24} />
                       </motion.div>
@@ -88,7 +88,7 @@ export default function TechnologyPage() {
                     <AnimatePresence>
                       {openFaq === index && (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                          <div className="px-8 pb-8 text-gray-600 leading-relaxed border-t border-gray-100 pt-6">
+                          <div className="px-8 pb-8 text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
                             {item.answer}
                           </div>
                         </motion.div>

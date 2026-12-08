@@ -41,13 +41,13 @@ export default function ContactPage() {
       customRender: () => (
         <div className="flex flex-col space-y-1">
           <div>
-            <span className="text-gray-500 text-sm font-normal">US: </span>
+            <span className="text-gray-500 dark:text-gray-400 text-sm font-normal">US: </span>
             <a href="tel:+12144326657" className="hover:text-blue-700 transition-colors font-semibold text-blue-600">
               +1 (214) 432-6657
             </a>
           </div>
           <div>
-            <span className="text-gray-500 text-sm font-normal">India: </span>
+            <span className="text-gray-500 dark:text-gray-400 text-sm font-normal">India: </span>
             <a href="tel:+914222310240" className="hover:text-blue-700 transition-colors font-semibold text-blue-600">
               +91 (422) 2310240
             </a>
@@ -174,20 +174,8 @@ export default function ContactPage() {
       <Navigation />
       <main>
         {/* Enhanced Hero Section */}
-        <section className="relative overflow-hidden pt-32 pb-0 bg-gradient-to-br from-blue-50 via-white to-purple-50">
-          {/* Animated Background Elements */}
-          <div className="absolute inset-0">
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              className="absolute top-20 right-20 w-32 h-32 border-2 border-blue-200 rounded-full opacity-20"
-            />
-            <motion.div
-              animate={{ y: [-20, 20, -20] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-32 left-16 w-24 h-24 bg-purple-100 rounded-full opacity-30"
-            />
-          </div>
+        <section className="relative overflow-hidden pt-32 pb-0 bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-purple-50">
+
 
           <div className="container relative z-10">
             <div className="max-w-5xl mx-auto text-center">
@@ -197,7 +185,7 @@ export default function ContactPage() {
                 transition={{ delay: 0.2, duration: 0.8 }}
                 className="text-5xl md:text-7xl font-bold mb-2"
               >
-                <span className="text-gray-900">Let&rsquo;s Transform</span>
+                <span className="text-gray-900 dark:text-gray-100">Let&rsquo;s Transform</span>
                 <br />
                 <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   Your Business Together
@@ -208,7 +196,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-xl text-gray-600 leading-relaxed mb-0 max-w-4xl mx-auto"
+                className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-0 max-w-4xl mx-auto"
               >
                 Ready to streamline your healthcare operations or accelerate your digital transformation?
                 Our expert team of 150+ professionals is here to deliver exceptional results.
@@ -220,7 +208,7 @@ export default function ContactPage() {
 
 
         {/* Enhanced Contact Form & Info */}
-        <section id="contact-form" className="pt-2 pb-20 bg-white">
+        <section id="contact-form" className="pt-2 pb-20 bg-white dark:bg-gray-900">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-16">
               {/* Enhanced Contact Form */}
@@ -230,12 +218,12 @@ export default function ContactPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 rounded-2xl p-8 shadow-xl">
+                <div className="bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-purple-50 rounded-2xl p-8 shadow-xl">
                   <div className="flex items-center space-x-3 mb-8">
                     <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
                       <Send className="text-white" size={24} />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
                       Send Us a Message
                     </h3>
                   </div>
@@ -249,14 +237,14 @@ export default function ContactPage() {
                       <div className="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 size={40} />
                       </div>
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">Message Sent!</h3>
-                      <p className="text-gray-600">Thank you for your interest. We&apos;ll be in touch soon.</p>
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Message Sent!</h3>
+                      <p className="text-gray-600 dark:text-gray-400">Thank you for your interest. We&apos;ll be in touch soon.</p>
                     </motion.div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid md:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                             First Name *
                           </label>
                           <input
@@ -264,13 +252,13 @@ export default function ContactPage() {
                             name="firstName"
                             value={formData.firstName}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                             placeholder="John"
                             required
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                             Last Name *
                           </label>
                           <input
@@ -278,7 +266,7 @@ export default function ContactPage() {
                             name="lastName"
                             value={formData.lastName}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                             placeholder="Doe"
                             required
                           />
@@ -287,7 +275,7 @@ export default function ContactPage() {
 
                       <div className="grid md:grid-cols-2 gap-6">
                         <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                             Email Address *
                           </label>
                           <input
@@ -295,13 +283,13 @@ export default function ContactPage() {
                             name="email"
                             value={formData.email}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                             placeholder="john.doe@company.com"
                             required
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-semibold text-gray-700 mb-2">
+                          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                             Phone Number
                           </label>
                           <input
@@ -309,14 +297,14 @@ export default function ContactPage() {
                             name="phone"
                             value={formData.phone}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                             placeholder="+1 (555) 123-4567"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                           Organization
                         </label>
                         <input
@@ -324,20 +312,20 @@ export default function ContactPage() {
                           name="organization"
                           value={formData.organization}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                           placeholder="Hospital, Clinic, or Company Name"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                           Services Interested In
                         </label>
                         <select
                           name="service"
                           value={selectedService || formData.service}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                         >
                           <option value="">Select a service</option>
                           <optgroup label="Healthcare KPO">
@@ -360,7 +348,7 @@ export default function ContactPage() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                           Message *
                         </label>
                         <textarea
@@ -368,7 +356,7 @@ export default function ContactPage() {
                           value={formData.message}
                           onChange={handleInputChange}
                           rows={5}
-                          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
                           placeholder="Tell us about your requirements, timeline, and any specific questions you have..."
                           required
                         />
@@ -378,7 +366,7 @@ export default function ContactPage() {
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
-                          className="p-4 bg-red-50 text-red-600 rounded-xl flex items-start space-x-3 text-sm"
+                          className="p-4 bg-red-50 dark:bg-red-900/30 text-red-600 rounded-xl flex items-start space-x-3 text-sm"
                         >
                           <AlertCircle className="shrink-0" size={18} />
                           <span>{errorMessage}</span>
@@ -402,7 +390,7 @@ export default function ContactPage() {
                         )}
                       </motion.button>
 
-                      <p className="text-sm text-gray-500 text-center">
+                      <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
                         We&rsquo;ll respond within 24 hours • HIPAA Compliant • No spam, ever
                       </p>
                     </form>
@@ -420,7 +408,7 @@ export default function ContactPage() {
               >
                 {/* Contact Details */}
                 <div className="space-y-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-8">Get in Touch</h3>
+                  <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8">Get in Touch</h3>
                   {contactInfo.map((info, index) => {
                     const IconComponent = info.icon
                     return (
@@ -430,13 +418,13 @@ export default function ContactPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1, duration: 0.6 }}
-                        className="group flex items-start space-x-4 p-6 bg-gray-50 rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300"
+                        className="group flex items-start space-x-4 p-6 bg-gray-50 dark:bg-gray-950 rounded-2xl hover:bg-white dark:bg-gray-900 hover:shadow-lg transition-all duration-300"
                       >
                         <div className={`w-14 h-14 bg-gradient-to-r from-${info.color}-500 to-${info.color}-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
                           <IconComponent size={24} className="text-white" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-gray-900 mb-1 text-lg">
+                          <h4 className="font-bold text-gray-900 dark:text-gray-100 mb-1 text-lg">
                             {info.title}
                           </h4>
                           {info.customRender ? info.customRender() : (
@@ -450,7 +438,7 @@ export default function ContactPage() {
                               )}
                             </p>
                           )}
-                          <p className="text-gray-600">
+                          <p className="text-gray-600 dark:text-gray-400">
                             {info.description}
                           </p>
                         </div>
@@ -467,16 +455,16 @@ export default function ContactPage() {
                   transition={{ delay: 0.4, duration: 0.6 }}
                   className="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-6"
                 >
-                  <h4 className="font-bold text-gray-900 mb-4 flex items-center">
+                  <h4 className="font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
                     <Star className="text-yellow-500 mr-2" size={20} />
                     What Our Clients Say
                   </h4>
                   {testimonials.map((testimonial, index) => (
-                    <div key={index} className={`${index > 0 ? 'mt-6 pt-6 border-t border-gray-200' : ''}`}>
-                      <p className="text-gray-700 italic mb-3">&ldquo;{testimonial.quote}&rdquo;</p>
+                    <div key={index} className={`${index > 0 ? 'mt-6 pt-6 border-t border-gray-200 dark:border-gray-700' : ''}`}>
+                      <p className="text-gray-700 dark:text-gray-300 italic mb-3">&ldquo;{testimonial.quote}&rdquo;</p>
                       <div>
-                        <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                        <div className="text-sm text-gray-600">{testimonial.title}, {testimonial.organization}</div>
+                        <div className="font-semibold text-gray-900 dark:text-gray-100">{testimonial.name}</div>
+                        <div className="text-sm text-gray-600 dark:text-gray-400">{testimonial.title}, {testimonial.organization}</div>
                       </div>
                     </div>
                   ))}
@@ -515,7 +503,7 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="bg-white/20 backdrop-blur-sm p-4 rounded-2xl hover:bg-white/30 transition-all duration-300 text-center w-32"
+                  className="bg-white dark:bg-gray-900/20 backdrop-blur-sm p-4 rounded-2xl hover:bg-white dark:bg-gray-900/30 transition-all duration-300 text-center w-32"
                 >
                   <div className="text-3xl mb-3">{region.flag}</div>
                   <div className="font-bold text-white text-base">{region.country}</div>
@@ -530,7 +518,7 @@ export default function ContactPage() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="text-center mt-16"
             >
-              <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-8 max-w-4xl mx-auto">
+              <div className="bg-white dark:bg-gray-900/20 backdrop-blur-sm rounded-2xl p-8 max-w-4xl mx-auto">
                 <h3 className="text-2xl font-bold text-white mb-4">
                   Ready to Get Started?
                 </h3>
@@ -541,14 +529,14 @@ export default function ContactPage() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a
                     href="tel:+914222310240"
-                    className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center space-x-2"
+                    className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center space-x-2"
                   >
                     <Phone size={20} />
                     <span>Call Now</span>
                   </a>
                   <a
                     href="mailto:business@seyyone.com"
-                    className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
+                    className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
                   >
                     <Mail size={20} />
                     <span>Send Email</span>
@@ -560,7 +548,7 @@ export default function ContactPage() {
         </section>
 
         {/* Trust Indicators */}
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 bg-gray-50 dark:bg-gray-950">
           <div className="container">
             <div className="flex flex-wrap justify-center items-center gap-8">
               {[

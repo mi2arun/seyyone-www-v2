@@ -2,6 +2,11 @@ import blogsData from '../../data/insights/blogs.json';
 import articlesData from '../../data/insights/articles.json';
 import caseStudiesData from '../../data/insights/case-studies.json';
 
+export interface InsightFaqItem {
+    question: string;
+    answer: string;
+}
+
 export interface InsightPost {
     id: string;
     category: 'blogs' | 'articles' | 'case-studies';
@@ -12,6 +17,9 @@ export interface InsightPost {
     date: string;
     readTime: string;
     image: string;
+    imageAlt?: string;
+    imageTitle?: string;
+    faqs?: InsightFaqItem[];
     tags?: string[];
 }
 

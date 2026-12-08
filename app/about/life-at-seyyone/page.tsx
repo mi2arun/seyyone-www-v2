@@ -146,7 +146,7 @@ export default function LifeAtSeyyonePage() {
             <Navigation />
             <main>
                 {/* Hero Section */}
-                <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50">
+                <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-purple-50">
                     <div className="container relative z-10">
                         <div className="max-w-4xl mx-auto text-center">
                             <motion.div
@@ -170,7 +170,7 @@ export default function LifeAtSeyyonePage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.4, duration: 0.8 }}
-                                className="mb-0 text-xl leading-relaxed text-gray-700 bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl font-medium"
+                                className="mb-0 text-xl leading-relaxed text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl font-medium"
                             >
                                 Discover a culture of innovation, excellence, and collaboration.
                                 At Seyyone, we&rsquo;re not just employees; we&rsquo;re a team driven by passion.
@@ -180,16 +180,16 @@ export default function LifeAtSeyyonePage() {
                 </section>
 
                 {/* Culture & Perks */}
-                <section className="pt-8 pb-20 bg-white">
+                <section className="pt-8 pb-20 bg-white dark:bg-gray-900">
                     <div className="container">
                         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
                             {perks.map((perk, index) => {
                                 const Icon = perk.icon
                                 const colorClasses: Record<string, { bg: string, text: string, hoverBg: string, glow: string }> = {
-                                    blue: { bg: 'bg-blue-50', text: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600', glow: 'group-hover:shadow-[0_0_20px_rgba(37,99,235,0.5)]' },
-                                    purple: { bg: 'bg-purple-50', text: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600', glow: 'group-hover:shadow-[0_0_20px_rgba(147,51,234,0.5)]' },
-                                    orange: { bg: 'bg-orange-50', text: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600', glow: 'group-hover:shadow-[0_0_20px_rgba(234,88,12,0.5)]' },
-                                    green: { bg: 'bg-green-50', text: 'text-green-600', hoverBg: 'group-hover:bg-green-600', glow: 'group-hover:shadow-[0_0_20px_rgba(22,163,74,0.5)]' },
+                                    blue: { bg: 'bg-blue-50 dark:bg-blue-900/30', text: 'text-blue-600', hoverBg: 'group-hover:bg-blue-600', glow: 'group-hover:shadow-[0_0_20px_rgba(37,99,235,0.5)]' },
+                                    purple: { bg: 'bg-purple-50 dark:bg-purple-900/30', text: 'text-purple-600', hoverBg: 'group-hover:bg-purple-600', glow: 'group-hover:shadow-[0_0_20px_rgba(147,51,234,0.5)]' },
+                                    orange: { bg: 'bg-orange-50 dark:bg-orange-900/30', text: 'text-orange-600', hoverBg: 'group-hover:bg-orange-600', glow: 'group-hover:shadow-[0_0_20px_rgba(234,88,12,0.5)]' },
+                                    green: { bg: 'bg-green-50 dark:bg-green-900/30', text: 'text-green-600', hoverBg: 'group-hover:bg-green-600', glow: 'group-hover:shadow-[0_0_20px_rgba(22,163,74,0.5)]' },
                                 }
                                 const classes = colorClasses[perk.color] || colorClasses.blue
                                 return (
@@ -199,13 +199,13 @@ export default function LifeAtSeyyonePage() {
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ delay: index * 0.1 }}
-                                        className="p-8 transition-all duration-300 border border-gray-100 bg-gray-50 rounded-2xl shadow-md hover:bg-white hover:shadow-xl group"
+                                        className="p-8 transition-all duration-300 border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 rounded-2xl shadow-md hover:bg-white dark:bg-gray-900 hover:shadow-xl group"
                                     >
                                         <div className={`flex items-center justify-center mb-6 transition-all duration-300 ${classes.bg} shadow-sm w-14 h-14 rounded-xl ${classes.hoverBg} ${classes.glow} group-hover:scale-110`}>
                                             <Icon className={`${classes.text} group-hover:text-white transition-all duration-300 group-hover:scale-110`} size={28} />
                                         </div>
-                                        <h3 className="mb-4 text-xl font-bold text-gray-900">{perk.title}</h3>
-                                        <p className="leading-relaxed text-gray-600">{perk.description}</p>
+                                        <h3 className="mb-4 text-xl font-bold text-gray-900 dark:text-gray-100">{perk.title}</h3>
+                                        <p className="leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
                                     </motion.div>
                                 )
                             })}
@@ -214,11 +214,11 @@ export default function LifeAtSeyyonePage() {
                 </section>
 
                 {/* Moments Gallery */}
-                <section className="py-20 bg-gray-50">
+                <section className="py-20 bg-gray-50 dark:bg-gray-950">
                     <div className="container">
                         <div className="mb-16 text-center">
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">Shared Moments</h2>
-                            <p className="max-w-2xl mx-auto text-xl text-gray-600">
+                            <h2 className="mb-6 text-3xl font-bold text-gray-900 dark:text-gray-100 md:text-4xl">Shared Moments</h2>
+                            <p className="max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-400">
                                 A glimpse into our daily lives, celebrations, and achievements. Click any folder to view and scroll through the gallery.
                             </p>
                         </div>
@@ -232,7 +232,7 @@ export default function LifeAtSeyyonePage() {
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.1, duration: 0.6 }}
                                     onClick={() => openLightbox(index)}
-                                    className="relative overflow-hidden group rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer hover:-translate-y-1 bg-white border border-gray-100 flex flex-col h-[22rem]"
+                                    className="relative overflow-hidden group rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer hover:-translate-y-1 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 flex flex-col h-[22rem]"
                                 >
                                     <div className="relative h-48 bg-gradient-to-br from-blue-100 to-purple-100 shrink-0 overflow-hidden">
                                         <Image
@@ -243,10 +243,10 @@ export default function LifeAtSeyyonePage() {
                                         />
                                     </div>
                                     <div className="p-6 flex-grow flex flex-col">
-                                        <h3 className="mb-2 text-lg font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
+                                        <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 transition-colors">
                                             {category.title}
                                         </h3>
-                                        <p className="text-sm text-gray-600 leading-relaxed line-clamp-4">
+                                        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-4">
                                             {category.description}
                                         </p>
                                     </div>
@@ -267,13 +267,13 @@ export default function LifeAtSeyyonePage() {
                             <div className="flex flex-col justify-center gap-4 sm:flex-row">
                                 <a
                                     href="/careers"
-                                    className="px-8 py-4 font-semibold text-blue-600 transition-colors bg-white rounded-xl hover:bg-blue-50"
+                                    className="px-8 py-4 font-semibold text-blue-600 transition-colors bg-white dark:bg-gray-900 rounded-xl hover:bg-blue-50 dark:bg-blue-900/30"
                                 >
                                     Explore Careers
                                 </a>
                                 <a
                                     href="/contact"
-                                    className="px-8 py-4 font-semibold text-white transition-colors border-2 border-white rounded-xl hover:bg-white hover:text-blue-600"
+                                    className="px-8 py-4 font-semibold text-white transition-colors border-2 border-white rounded-xl hover:bg-white dark:bg-gray-900 hover:text-blue-600"
                                 >
                                     Contact Us
                                 </a>
@@ -297,7 +297,7 @@ export default function LifeAtSeyyonePage() {
                     >
                         <button
                             onClick={() => setActiveFolderIndex(null)}
-                            className="absolute top-6 right-6 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
+                            className="absolute top-6 right-6 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
                             title="Close Lightbox (Esc)"
                         >
                             <X size={24} />
@@ -311,7 +311,7 @@ export default function LifeAtSeyyonePage() {
                                     const folder = categories[activeFolderIndex!]
                                     setActiveImageIndex((prev) => (prev - 1 + folder.items.length) % folder.items.length)
                                 }}
-                                className="absolute left-4 md:left-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
+                                className="absolute left-4 md:left-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
                                 title="Previous Image"
                             >
                                 <ChevronLeft size={32} />
@@ -326,7 +326,7 @@ export default function LifeAtSeyyonePage() {
                                     const folder = categories[activeFolderIndex!]
                                     setActiveImageIndex((prev) => (prev + 1) % folder.items.length)
                                 }}
-                                className="absolute right-4 md:right-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
+                                className="absolute right-4 md:right-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
                                 title="Next Image"
                             >
                                 <ChevronRight size={32} />
@@ -348,7 +348,7 @@ export default function LifeAtSeyyonePage() {
                                         <motion.div
                                             animate={{ scale: [1, 1.05, 1], y: [0, -5, 0] }}
                                             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                                            className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mb-6"
+                                            className="w-20 h-20 bg-white dark:bg-gray-900/10 backdrop-blur-md rounded-full flex items-center justify-center mb-6"
                                         >
                                             <Users size={40} className="text-blue-100" />
                                         </motion.div>
@@ -356,7 +356,7 @@ export default function LifeAtSeyyonePage() {
                                         <p className="text-blue-100 text-lg max-w-md">
                                             Presidential address and visionary leadership.
                                         </p>
-                                        <span className="mt-8 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-semibold tracking-wide">
+                                        <span className="mt-8 px-4 py-2 bg-white dark:bg-gray-900/20 backdrop-blur-md rounded-full text-sm font-semibold tracking-wide">
                                             Upcoming Image Upload
                                         </span>
                                     </div>

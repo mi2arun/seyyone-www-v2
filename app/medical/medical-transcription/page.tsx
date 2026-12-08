@@ -247,9 +247,9 @@ export default function MedicalTranscriptionPage() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-blue-50 to-white dark:from-gray-950 dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-blue-50 to-white dark:to-gray-900 dark:from-gray-950 dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-blue-100 to-white dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute inset-0 bg-gradient-to-b from-blue-100 to-white dark:to-gray-900 dark:from-gray-950 dark:to-gray-900" />
             <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-blue-200 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/20 opacity-30 rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-cyan-200 to-blue-100 dark:from-cyan-900/20 dark:to-blue-900/30 opacity-30 rounded-full blur-3xl" />
           </div>
@@ -262,7 +262,7 @@ export default function MedicalTranscriptionPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-blue-700 dark:text-blue-300 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/8 dark:bg-gray-900/80 dark:bg-gray-800/80 backdrop-blur-sm text-blue-700 dark:text-blue-300 rounded-full text-sm font-semibold mb-6 shadow-lg"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
@@ -330,7 +330,7 @@ export default function MedicalTranscriptionPage() {
         </section>
 
         {/* Benefits Section */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-950 dark:to-gray-900">
+        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-blue-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -440,14 +440,14 @@ export default function MedicalTranscriptionPage() {
                   onChange={e => setSpecialtySearch(e.target.value)}
                   placeholder="Search 60+ medical specialties..."
                   aria-label="Search medical specialties"
-                  className="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-base text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:bg-white dark:focus:bg-gray-800 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
+                  className="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-base text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 focus:bg-white dark:bg-gray-900 dark:focus:bg-gray-800 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/40 transition-all"
                 />
                 {specialtySearch && (
                   <button
                     type="button"
                     onClick={() => setSpecialtySearch('')}
                     aria-label="Clear specialty search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200 p-1"
                   >
                     <X size={16} />
                   </button>
@@ -550,14 +550,14 @@ export default function MedicalTranscriptionPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
                 >
                   <span>Get Free Consultation</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/medical"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

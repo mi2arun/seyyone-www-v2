@@ -42,7 +42,7 @@ export default function AboutPage() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden pt-36 pb-20 bg-gradient-to-b from-gray-50 to-gray-100">
+        <section className="relative overflow-hidden pt-36 pb-20 bg-gradient-to-b from-gray-50 dark:from-gray-950 to-gray-100">
           {/* Office Background */}
           <div className="absolute inset-0">
             <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-200" />
@@ -50,7 +50,7 @@ export default function AboutPage() {
             <div className="absolute left-0 top-20 w-96 h-96 bg-gradient-to-br from-sky-100 to-blue-50 opacity-30 transform skew-y-12">
               <div className="grid grid-cols-3 gap-4 p-4">
                 {[...Array(9)].map((_, i) => (
-                  <div key={i} className="bg-white/20 h-24 rounded" />
+                  <div key={i} className="bg-white dark:bg-gray-900/20 h-24 rounded" />
                 ))}
               </div>
             </div>
@@ -72,10 +72,10 @@ export default function AboutPage() {
                     25+ Years
                   </span>
                   <br />
-                  <span className="text-gray-900">of Excellence</span>
+                  <span className="text-gray-900 dark:text-gray-100">of Excellence</span>
                 </h1>
 
-                <p className="text-xl text-gray-700 leading-relaxed mb-0 max-w-3xl mx-auto bg-white/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
+                <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto bg-white dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
                   Since 1999, Seyyone has been transforming businesses through innovative Healthcare KPO services
                   and cutting-edge Software Development solutions. We are your trusted partner in digital transformation.
                 </p>
@@ -85,7 +85,7 @@ export default function AboutPage() {
         </section>
 
         {/* Company Overview */}
-        <section className="pt-8 pb-20 bg-white">
+        <section className="pt-8 pb-20 bg-white dark:bg-gray-900">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <motion.div
@@ -94,10 +94,10 @@ export default function AboutPage() {
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
               >
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                   Our Story
                 </h2>
-                <div className="space-y-6 text-gray-600 leading-relaxed">
+                <div className="space-y-6 text-gray-600 dark:text-gray-400 leading-relaxed">
                   <p>
                     Founded in Coimbatore, India, Seyyone began with a vision to bridge the gap between
                     healthcare providers and technology solutions. Over two decades, we have evolved into
@@ -125,21 +125,21 @@ export default function AboutPage() {
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
               >
-                <div className="bg-blue-50 p-6 rounded-2xl text-center">
+                <div className="bg-blue-50 dark:bg-blue-900/30 p-6 rounded-2xl text-center">
                   <div className="text-3xl font-bold text-blue-600 mb-2">150+</div>
-                  <div className="text-sm text-gray-700">Employees</div>
+                  <div className="text-sm text-gray-700 dark:text-gray-300">Employees</div>
                 </div>
-                <div className="bg-green-50 p-6 rounded-2xl text-center">
+                <div className="bg-green-50 dark:bg-green-900/30 p-6 rounded-2xl text-center">
                   <div className="text-3xl font-bold text-green-600 mb-2">7</div>
-                  <div className="text-sm text-gray-700">Countries</div>
+                  <div className="text-sm text-gray-700 dark:text-gray-300">Countries</div>
                 </div>
-                <div className="bg-purple-50 p-6 rounded-2xl text-center">
+                <div className="bg-purple-50 dark:bg-purple-900/30 p-6 rounded-2xl text-center">
                   <div className="text-3xl font-bold text-purple-600 mb-2">160+</div>
-                  <div className="text-sm text-gray-700">Projects</div>
+                  <div className="text-sm text-gray-700 dark:text-gray-300">Projects</div>
                 </div>
-                <div className="bg-orange-50 p-6 rounded-2xl text-center">
+                <div className="bg-orange-50 dark:bg-orange-900/30 p-6 rounded-2xl text-center">
                   <div className="text-3xl font-bold text-orange-600 mb-2">25+</div>
-                  <div className="text-sm text-gray-700">Years</div>
+                  <div className="text-sm text-gray-700 dark:text-gray-300">Years</div>
                 </div>
               </motion.div>
             </div>
@@ -147,13 +147,13 @@ export default function AboutPage() {
         </section>
 
         {/* Core Values */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-gray-50 dark:bg-gray-950">
           <div className="container">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Our Core Values
               </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                 These values guide everything we do, from client relationships to internal operations.
               </p>
             </div>
@@ -173,7 +173,7 @@ export default function AboutPage() {
                 return (
                   <motion.div
                     key={value.title}
-                    className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group"
+                    className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -182,8 +182,8 @@ export default function AboutPage() {
                     <div className={`w-16 h-16 bg-gradient-to-r ${value.gradient} rounded-xl flex items-center justify-center mb-6 shadow-lg transition-all duration-300 group-hover:shadow-[0_0_25px_rgba(0,0,0,0.3)] group-hover:scale-110`}>
                       <IconComponent className="text-white transition-transform duration-300 group-hover:scale-110" size={28} />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{value.description}</p>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">{value.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{value.description}</p>
                   </motion.div>
                 )
               })}
@@ -192,21 +192,21 @@ export default function AboutPage() {
         </section>
 
         {/* Leadership Message */}
-        <section className="pt-8 pb-20 bg-white">
+        <section className="pt-8 pb-20 bg-white dark:bg-gray-900">
           <div className="container">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">
                 Leadership Message
               </h2>
               <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl">
-                <blockquote className="text-lg text-gray-700 leading-relaxed mb-6">
+                <blockquote className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
                   &ldquo;At Seyyone, we believe in the power of technology and expertise to transform businesses.
                   Our commitment to excellence, innovation, and client success has been the driving force
                   behind our 25+ year journey.&rdquo;
                 </blockquote>
                 <div className="text-center">
-                  <div className="font-semibold text-gray-900">Seyyone Leadership Team</div>
-                  <div className="text-sm text-gray-600">Coimbatore, India</div>
+                  <div className="font-semibold text-gray-900 dark:text-gray-100">Seyyone Leadership Team</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">Coimbatore, India</div>
                 </div>
               </div>
             </div>
@@ -214,14 +214,14 @@ export default function AboutPage() {
         </section>
 
         {/* Testimonials Preview Section */}
-        <section className="py-20 bg-gray-50 border-y border-gray-100">
+        <section className="py-20 bg-gray-50 dark:bg-gray-950 border-y border-gray-100 dark:border-gray-800">
           <div className="container">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12">
               <div className="max-w-2xl">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                   Client Trust
                 </h2>
-                <p className="text-xl text-gray-600">
+                <p className="text-xl text-gray-600 dark:text-gray-400">
                   Hear what healthcare professionals worldwide say about their partnership with Seyyone.
                 </p>
               </div>
@@ -235,24 +235,24 @@ export default function AboutPage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white p-8 rounded-2xl border border-gray-100 text-gray-700 text-lg leading-relaxed relative shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-1">
+              <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300 text-lg leading-relaxed relative shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-1">
                 <div className="absolute -top-4 -left-4 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg">
                   <Star fill="currentColor" size={20} />
                 </div>
                 &ldquo;We feel your company is trustworthy and would like to give you the business instead of looking elsewhere.&rdquo;
-                <div className="mt-6 pt-6 border-t border-gray-200 not-italic">
-                  <div className="font-bold text-gray-900">Orthopedic Physician</div>
-                  <div className="text-sm text-gray-500">Australia</div>
+                <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700 not-italic">
+                  <div className="font-bold text-gray-900 dark:text-gray-100">Orthopedic Physician</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400">Australia</div>
                 </div>
               </div>
-              <div className="bg-white p-8 rounded-2xl border border-gray-100 text-gray-700 text-lg leading-relaxed relative shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-1">
+              <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 text-gray-700 dark:text-gray-300 text-lg leading-relaxed relative shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 hover:-translate-y-1">
                 <div className="absolute -top-4 -left-4 w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white shadow-lg">
                   <Star fill="currentColor" size={20} />
                 </div>
                 &ldquo;Thank you for continuing to do a wonderful job with our transcription! Great job! I&rsquo;m impressed.&rdquo;
-                <div className="mt-6 pt-6 border-t border-gray-200 not-italic">
-                  <div className="font-bold text-gray-900">Office Manager, Oregon Eye Clinic</div>
-                  <div className="text-sm text-gray-500">USA</div>
+                <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700 not-italic">
+                  <div className="font-bold text-gray-900 dark:text-gray-100">Office Manager, Oregon Eye Clinic</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400">USA</div>
                 </div>
               </div>
             </div>
@@ -260,7 +260,7 @@ export default function AboutPage() {
         </section>
 
         {/* Moments at Seyyone */}
-        <section className="pt-8 pb-20 bg-white">
+        <section className="pt-8 pb-20 bg-white dark:bg-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -269,10 +269,10 @@ export default function AboutPage() {
               transition={{ duration: 0.6 }}
               className="text-center mb-16"
             >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Moments at Seyyone
               </h2>
-              <p className="max-w-3xl mx-auto text-xl text-gray-600 mb-8">
+              <p className="max-w-3xl mx-auto text-xl text-gray-600 dark:text-gray-400 mb-8">
                 Celebrating our journey, achievements, and the memorable moments that define our culture.
               </p>
               <Link
@@ -329,7 +329,7 @@ export default function AboutPage() {
           >
             <button
               onClick={() => setActiveImageIndex(null)}
-              className="absolute top-6 right-6 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
+              className="absolute top-6 right-6 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
               title="Close Lightbox (Esc)"
             >
               <X size={24} />
@@ -341,7 +341,7 @@ export default function AboutPage() {
                 e.stopPropagation()
                 setActiveImageIndex((prev) => (prev! - 1 + moments.length) % moments.length)
               }}
-              className="absolute left-4 md:left-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
+              className="absolute left-4 md:left-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
               title="Previous Image"
             >
               <ChevronLeft size={32} />
@@ -353,7 +353,7 @@ export default function AboutPage() {
                 e.stopPropagation()
                 setActiveImageIndex((prev) => (prev! + 1) % moments.length)
               }}
-              className="absolute right-4 md:right-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
+              className="absolute right-4 md:right-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
               title="Next Image"
             >
               <ChevronRight size={32} />

@@ -40,7 +40,7 @@ const GlobalPresence = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.6 }}
-            className="flex items-center justify-center space-x-2 p-3 bg-white/10 rounded-lg w-32"
+            className="flex items-center justify-center space-x-2 p-3 bg-white dark:bg-gray-900/10 rounded-lg w-32"
           >
             <span className="text-xl">{region.flag}</span>
             <div className="font-semibold text-sm">{region.country}</div>

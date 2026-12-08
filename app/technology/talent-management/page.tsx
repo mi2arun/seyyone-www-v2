@@ -146,9 +146,9 @@ export default function TalentManagementPage() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-blue-50 to-white">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-blue-50 to-white dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-blue-100 to-white" />
+            <div className="absolute inset-0 bg-gradient-to-b from-blue-100 to-white dark:to-gray-900" />
             <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-blue-200 to-indigo-100 opacity-30 rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-indigo-200 to-blue-100 opacity-30 rounded-full blur-3xl" />
           </div>
@@ -161,7 +161,7 @@ export default function TalentManagementPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white/80 backdrop-blur-sm text-blue-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-blue-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
@@ -175,10 +175,10 @@ export default function TalentManagementPage() {
                   Talent Management
                 </span>
                 <br />
-                <span className="text-gray-900">Services</span>
+                <span className="text-gray-900 dark:text-gray-100">Services</span>
               </h1>
 
-              <p className="text-xl text-gray-700 leading-relaxed mb-0 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto">
                 Comprehensive IT talent acquisition and management services to build high-performing teams.
                 From staff augmentation to dedicated teams, we connect you with the right technical talent.
               </p>
@@ -189,7 +189,7 @@ export default function TalentManagementPage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="pt-8 pb-20 bg-white">
+        <section id="features" className="pt-8 pb-20 bg-white dark:bg-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -198,11 +198,11 @@ export default function TalentManagementPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-16"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Complete Talent
                 <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"> Solutions</span>
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-gray-600 dark:text-gray-400">
                 End-to-end talent services from recruitment to team management.
               </p>
             </motion.div>
@@ -222,8 +222,8 @@ export default function TalentManagementPage() {
                     <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                       <IconComponent className="text-white" size={28} />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">{feature.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{feature.description}</p>
                   </motion.div>
                 )
               })}
@@ -232,7 +232,7 @@ export default function TalentManagementPage() {
         </section>
 
         {/* Services Section */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-blue-50">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -241,11 +241,11 @@ export default function TalentManagementPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-12"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Talent
                 <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"> Services</span>
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-gray-600 dark:text-gray-400">
                 Flexible talent solutions tailored to your business needs.
               </p>
             </motion.div>
@@ -260,21 +260,21 @@ export default function TalentManagementPage() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300"
+                    className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300"
                   >
                     <div className="flex items-start space-x-4 mb-6">
                       <div className="w-14 h-14 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
                         <IconComponent className="text-white" size={28} />
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-gray-900 mb-3">{service.title}</h3>
-                        <p className="text-gray-600 leading-relaxed mb-4">{service.description}</p>
+                        <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-3">{service.title}</h3>
+                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">{service.description}</p>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       {service.items.map((item, idx) => (
                         <div key={idx} className="flex items-center space-x-2">
-                          <span className="text-sm text-gray-700">{item}</span>
+                          <span className="text-sm text-gray-700 dark:text-gray-300">{item}</span>
                         </div>
                       ))}
                     </div>
@@ -286,7 +286,7 @@ export default function TalentManagementPage() {
         </section>
 
         {/* Benefits & Roles Section */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -295,11 +295,11 @@ export default function TalentManagementPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                   Build Your Dream
                   <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"> Tech Team</span>
                 </h2>
-                <p className="text-xl text-gray-600 mb-8">
+                <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
                   Access top technical talent without the overhead and time investment of traditional hiring.
                 </p>
                 <div className="space-y-4">
@@ -312,7 +312,7 @@ export default function TalentManagementPage() {
                       transition={{ delay: index * 0.1, duration: 0.4 }}
                       className="flex items-start space-x-3"
                     >
-                      <span className="text-gray-700">{benefit}</span>
+                      <span className="text-gray-700 dark:text-gray-300">{benefit}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -329,12 +329,12 @@ export default function TalentManagementPage() {
                     <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center">
                       <Star className="text-white" size={24} />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Available Roles</h3>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Available Roles</h3>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     {roles.map((role, index) => (
-                      <div key={index} className="flex items-center space-x-2 p-3 bg-white rounded-lg">
-                        <span className="text-sm text-gray-700 font-medium">{role}</span>
+                      <div key={index} className="flex items-center space-x-2 p-3 bg-white dark:bg-gray-900 rounded-lg">
+                        <span className="text-sm text-gray-700 dark:text-gray-300 font-medium">{role}</span>
                       </div>
                     ))}
                   </div>
@@ -346,22 +346,22 @@ export default function TalentManagementPage() {
 
         
         {/* FAQ Section */}
-        <section className="py-20 bg-gray-50 border-t border-gray-100">
+        <section className="py-20 bg-gray-50 dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800">
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                   Frequently Asked <span className="bg-gradient-to-r from-violet-600 to-violet-600 bg-clip-text text-transparent">Questions</span>
                 </h2>
               </div>
               <div className="space-y-4">
                 {faqItems.map((item, index) => (
-                  <div key={index} className="bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all duration-300 hover:border-violet-300 hover:shadow-md">
+                  <div key={index} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-violet-300 hover:shadow-md">
                     <button
                       onClick={() => setOpenFaq(openFaq === index ? null : index)}
                       className="w-full px-8 py-6 flex items-center justify-between text-left"
                     >
-                      <span className="text-lg font-bold text-gray-900">{item.question}</span>
+                      <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
                         <ChevronDown className={`text-violet-600 transition-colors ${openFaq === index ? 'text-violet-700' : ''}`} size={24} />
                       </motion.div>
@@ -369,7 +369,7 @@ export default function TalentManagementPage() {
                     <AnimatePresence>
                       {openFaq === index && (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                          <div className="px-8 pb-8 text-gray-600 leading-relaxed border-t border-gray-100 pt-6">
+                          <div className="px-8 pb-8 text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
                             {item.answer}
                           </div>
                         </motion.div>
@@ -401,14 +401,14 @@ export default function TalentManagementPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
                 >
                   <span>Discuss Your Needs</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/technology"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

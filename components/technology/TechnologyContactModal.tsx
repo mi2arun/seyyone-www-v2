@@ -101,19 +101,19 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                             initial={{ opacity: 0, scale: 0.95, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto pointer-events-auto"
+                            className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto pointer-events-auto"
                         >
                             {/* Modal Header */}
-                            <div className="sticky top-0 bg-white px-6 py-4 border-b border-gray-100 flex items-center justify-between z-10">
+                            <div className="sticky top-0 bg-white dark:bg-gray-900 px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between z-10">
                                 <div>
-                                    <h3 className="text-xl font-bold text-gray-900">Get Started</h3>
-                                    <p className="text-sm text-gray-500">Technology Solutions Consultation</p>
+                                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">Get Started</h3>
+                                    <p className="text-sm text-gray-500 dark:text-gray-400">Technology Solutions Consultation</p>
                                 </div>
                                 <button
                                     onClick={onClose}
                                     className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                                 >
-                                    <X size={20} className="text-gray-500" />
+                                    <X size={20} className="text-gray-500 dark:text-gray-400" />
                                 </button>
                             </div>
 
@@ -128,14 +128,14 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                         <div className="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
                                             <CheckCircle2 size={40} />
                                         </div>
-                                        <h3 className="text-2xl font-bold text-gray-900 mb-2">Message Sent!</h3>
-                                        <p className="text-gray-600">We&apos;ve received your request and will get back to you shortly.</p>
+                                        <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Message Sent!</h3>
+                                        <p className="text-gray-600 dark:text-gray-400">We&apos;ve received your request and will get back to you shortly.</p>
                                     </motion.div>
                                 ) : (
                                     <form onSubmit={handleSubmit} className="space-y-6">
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div>
-                                                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
+                                                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                     First Name *
                                                 </label>
                                                 <input
@@ -144,13 +144,13 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                     id="firstName"
                                                     value={formData.firstName}
                                                     onChange={handleChange}
-                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                                     placeholder="John"
                                                     required
                                                 />
                                             </div>
                                             <div>
-                                                <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
+                                                <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                     Last Name *
                                                 </label>
                                                 <input
@@ -159,7 +159,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                     id="lastName"
                                                     value={formData.lastName}
                                                     onChange={handleChange}
-                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                                     placeholder="Doe"
                                                     required
                                                 />
@@ -167,7 +167,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                         </div>
 
                                         <div>
-                                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                 Email Address *
                                             </label>
                                             <input
@@ -176,7 +176,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                 id="email"
                                                 value={formData.email}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                                 placeholder="john.doe@company.com"
                                                 required
                                             />
@@ -184,7 +184,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
 
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div>
-                                                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                                                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                     Phone Number
                                                 </label>
                                                 <input
@@ -193,12 +193,12 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                     id="phone"
                                                     value={formData.phone}
                                                     onChange={handleChange}
-                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                                     placeholder="+1 (555) 123-4567"
                                                 />
                                             </div>
                                             <div>
-                                                <label htmlFor="organization" className="block text-sm font-medium text-gray-700 mb-2">
+                                                <label htmlFor="organization" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                     Organization
                                                 </label>
                                                 <input
@@ -207,14 +207,14 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                     id="organization"
                                                     value={formData.organization}
                                                     onChange={handleChange}
-                                                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                                     placeholder="Company Name"
                                                 />
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-2">
+                                            <label htmlFor="service" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                 Services Interested In
                                             </label>
                                             <select
@@ -222,7 +222,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                 id="service"
                                                 value={formData.service}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                             >
                                                 <option disabled>Select a service</option>
                                                 <option value="Software Services">Software Services</option>
@@ -237,7 +237,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                         </div>
 
                                         <div>
-                                            <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                                            <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                                                 Message *
                                             </label>
                                             <textarea
@@ -246,7 +246,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                                 rows={4}
                                                 value={formData.message}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900"
+                                                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
                                                 placeholder="Tell us about your project..."
                                                 required
                                             />
@@ -256,7 +256,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                             <motion.div
                                                 initial={{ opacity: 0, height: 0 }}
                                                 animate={{ opacity: 1, height: 'auto' }}
-                                                className="p-4 bg-red-50 text-red-600 rounded-xl flex items-start space-x-3 text-sm"
+                                                className="p-4 bg-red-50 dark:bg-red-900/30 text-red-600 rounded-xl flex items-start space-x-3 text-sm"
                                             >
                                                 <AlertCircle className="shrink-0" size={18} />
                                                 <span>{errorMessage}</span>
@@ -278,7 +278,7 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                                             )}
                                         </button>
 
-                                        <p className="text-xs text-center text-gray-500 mt-4">
+                                        <p className="text-xs text-center text-gray-500 dark:text-gray-400 mt-4">
                                             By submitting this form, you agree to our privacy policy and terms of service.
                                         </p>
                                     </form>
@@ -286,8 +286,8 @@ const TechnologyContactModal = ({ isOpen, onClose, initialService }: TechnologyC
                             </div>
 
                             {/* Modal Footer (Contact Info) */}
-                            <div className="bg-gray-50 p-6 border-t border-gray-100">
-                                <div className="flex flex-col sm:flex-row justify-center items-center gap-6 text-sm text-gray-600">
+                            <div className="bg-gray-50 dark:bg-gray-950 p-6 border-t border-gray-100 dark:border-gray-800">
+                                <div className="flex flex-col sm:flex-row justify-center items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
                                     <div className="flex items-center space-x-2">
                                         <Phone size={16} className="text-blue-600" />
                                         <span>+91 (422) 2310240</span>

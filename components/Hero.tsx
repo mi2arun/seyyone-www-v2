@@ -4,13 +4,17 @@ import { motion, useAnimation } from 'framer-motion'
 import { ArrowRight, Shield, Globe, Award, Sparkles, TrendingUp, Stethoscope, Code, Heart, Brain, Mic, Volume2, Headphones, FileText, Clock, CheckCircle, Search, Database, Activity, Clipboard, Users, Briefcase, Rocket, UserCheck, CreditCard, FileCheck } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { useTheme } from 'next-themes'
 
 const Hero = () => {
   const titleControls = useAnimation()
   const subtitleControls = useAnimation()
+  const { theme, systemTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    setMounted(true)
     const animateText = async () => {
       await titleControls.start({
         opacity: 1,
@@ -27,6 +31,9 @@ const Hero = () => {
 
     animateText()
   }, [titleControls, subtitleControls])
+
+  const currentTheme = theme === 'system' ? systemTheme : theme;
+  const isDark = mounted && currentTheme === 'dark';
 
   const letterVariants = {
     hidden: { opacity: 0, y: 50 },
@@ -74,7 +81,11 @@ const Hero = () => {
         <div className="absolute inset-0">
           <motion.div
             animate={{
-              background: [
+              background: isDark ? [
+                "linear-gradient(45deg, #1e293b, #334155, #1e293b)",
+                "linear-gradient(45deg, #334155, #1e293b, #475569)",
+                "linear-gradient(45deg, #1e293b, #334155, #1e293b)"
+              ] : [
                 "linear-gradient(45deg, #f0f9ff, #ffffff, #f8fafc)",
                 "linear-gradient(45deg, #e0f2fe, #f0f9ff, #e2e8f0)",
                 "linear-gradient(45deg, #f0f9ff, #ffffff, #f8fafc)"
@@ -343,7 +354,7 @@ const Hero = () => {
                   delay: 1
                 }}
               >
-                <div className="text-xs text-gray-600/60 font-mono">
+                <div className="text-xs text-gray-600 dark:text-gray-400/60 font-mono">
                   <motion.span
                     animate={{ opacity: [0, 1] }}
                     transition={{ duration: 0.1, repeat: Infinity, repeatType: "reverse" }}
@@ -588,7 +599,7 @@ const Hero = () => {
                 }}
               >
                 <div className="w-3 h-3 bg-green-400/60 rounded-full flex items-center justify-center">
-                  <div className="w-1 h-1 bg-white rounded-full"></div>
+                  <div className="w-1 h-1 bg-white dark:bg-gray-900 rounded-full"></div>
                 </div>
                 <motion.div
                   className="absolute -bottom-4 -left-4 text-xs text-green-400/50 font-mono whitespace-nowrap"
@@ -858,34 +869,6 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Floating Geometric Shapes - Adjusted positions to avoid borders */}
-          <motion.div
-            animate={{
-              x: [0, 80, 0],
-              y: [0, -40, 0],
-              rotate: [0, 180, 360]
-            }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute top-32 right-24 w-24 h-24 bg-primary-100 rounded-full opacity-20"
-          />
-          <motion.div
-            animate={{
-              x: [0, -60, 0],
-              y: [0, 40, 0],
-              rotate: [0, -180, -360]
-            }}
-            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            className="absolute bottom-40 left-20 w-20 h-20 bg-secondary-200 rounded-lg opacity-30"
-          />
-          {/* Zooming Circle - Hidden (uncomment lines 878-885 to enable) */}
-          {/* <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.1, 0.3, 0.1]
-          }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 left-1/4 w-16 h-16 bg-primary-300 rounded-full"
-        /> */}
         </div>
 
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-4 sm:py-8 space-y-12">
@@ -922,7 +905,7 @@ const Hero = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6, duration: 0.8 }}
-                  className="text-gray-700"
+                  className="text-gray-700 dark:text-gray-300"
                 >
                   Transforming Businesses
                 </motion.span>
@@ -931,7 +914,7 @@ const Hero = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.8, duration: 0.8 }}
-                  className="text-gray-700"
+                  className="text-gray-700 dark:text-gray-300"
                 >
                   Through
                 </motion.span>
@@ -965,7 +948,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.6, duration: 0.8 }}
-                    className="py-1 text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed font-medium"
+                    className="py-1 text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"
                   >
                     For over 25 years, Seyyone has been delivering innovative solutions in{' '}
                     <motion.span
@@ -1034,7 +1017,7 @@ const Hero = () => {
                             <Heart className="text-white" size={20} />
                           </div>
                           <div>
-                            <h3 className="text-base sm:text-lg font-bold text-blue-900 leading-tight">Healthcare KPO</h3>
+                            <h3 className="text-base sm:text-lg font-bold text-blue-900 dark:text-blue-100 leading-tight">Healthcare KPO</h3>
                             <p className="text-[10px] sm:text-xs font-semibold text-blue-600 uppercase tracking-wider">HIPAA Compliant Services</p>
                           </div>
                         </div>
@@ -1106,7 +1089,7 @@ const Hero = () => {
                   {
                     label: 'HIPAA Compliant',
                     icon: Shield,
-                    bg: 'bg-green-50',
+                    bg: 'bg-green-50 dark:bg-green-900/30',
                     border: 'border-green-200',
                     text: 'text-green-700',
                     hoverText: 'group-hover:text-green-800',
@@ -1117,7 +1100,7 @@ const Hero = () => {
                   {
                     label: '25+ Years Experience',
                     icon: Award,
-                    bg: 'bg-purple-50',
+                    bg: 'bg-purple-50 dark:bg-purple-900/30',
                     border: 'border-purple-200',
                     text: 'text-purple-700',
                     hoverText: 'group-hover:text-purple-800',
@@ -1128,7 +1111,7 @@ const Hero = () => {
                   {
                     label: '160+ Global Clients',
                     icon: Users,
-                    bg: 'bg-orange-50',
+                    bg: 'bg-orange-50 dark:bg-orange-900/30',
                     border: 'border-orange-200',
                     text: 'text-orange-700',
                     hoverText: 'group-hover:text-orange-800',
@@ -1196,7 +1179,7 @@ const Hero = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="bg-gradient-to-br from-blue-50 via-white to-cyan-50 rounded-2xl shadow-xl p-6 sm:p-8 border border-blue-100 backdrop-blur-sm"
+                  className="bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-cyan-50 rounded-2xl shadow-xl p-6 sm:p-8 border border-blue-100 backdrop-blur-sm"
                 >
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center space-x-4">
@@ -1204,7 +1187,7 @@ const Hero = () => {
                         <Heart className="text-white" size={24} />
                       </div>
                       <div>
-                        <h3 className="font-bold text-2xl text-blue-900">Healthcare KPO</h3>
+                        <h3 className="font-bold text-2xl text-blue-900 dark:text-blue-100">Healthcare KPO</h3>
                         <p className="text-sm text-blue-600 font-medium tracking-wide uppercase">HIPAA Compliant Services</p>
                       </div>
                     </div>
@@ -1212,7 +1195,7 @@ const Hero = () => {
                       <motion.div
                         animate={{ scale: [1, 1.05, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
-                        className="px-4 py-2 bg-green-50 text-green-700 rounded-xl text-sm font-bold border border-green-100 shadow-sm flex items-center space-x-2"
+                        className="px-4 py-2 bg-green-50 dark:bg-green-900/30 text-green-700 rounded-xl text-sm font-bold border border-green-100 shadow-sm flex items-center space-x-2"
                       >
                         <CheckCircle size={16} />
                         <span>99.8% Accuracy</span>
@@ -1274,13 +1257,13 @@ const Hero = () => {
                             className="group relative h-full"
                           >
                             <Link href={service.href} className="block h-full">
-                              <div className="h-full bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group-hover:border-blue-200 flex flex-col">
+                              <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group-hover:border-blue-200 flex flex-col">
                                 {/* Content */}
-                                <h4 className="text-lg font-bold text-blue-900 mb-2 group-hover:text-blue-600 transition-colors">
+                                <h4 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-2 group-hover:text-blue-600 transition-colors">
                                   {service.name}
                                 </h4>
 
-                                <p className="text-sm text-gray-600 mb-4 leading-relaxed line-clamp-2">
+                                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed line-clamp-2">
                                   {service.summary}
                                 </p>
 
@@ -1289,7 +1272,7 @@ const Hero = () => {
                                   {service.points.map((point) => (
                                     <div key={point} className="flex items-center space-x-2">
                                       <span className="w-1.5 h-1.5 bg-blue-500 rounded-full shrink-0" />
-                                      <span className="text-xs font-semibold text-gray-700">{point}</span>
+                                      <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">{point}</span>
                                     </div>
                                   ))}
                                 </div>
@@ -1307,7 +1290,7 @@ const Hero = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="bg-gradient-to-br from-purple-50 via-white to-pink-50 rounded-2xl shadow-xl p-6 sm:p-8 border border-purple-100 backdrop-blur-sm"
+                  className="bg-gradient-to-br from-purple-50 via-white dark:via-gray-900 to-pink-50 rounded-2xl shadow-xl p-6 sm:p-8 border border-purple-100 backdrop-blur-sm"
                 >
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center space-x-4">
@@ -1323,7 +1306,7 @@ const Hero = () => {
                       <motion.div
                         animate={{ scale: [1, 1.05, 1] }}
                         transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                        className="px-4 py-2 bg-orange-50 text-orange-700 rounded-xl text-sm font-bold border border-orange-100 shadow-sm flex items-center space-x-2"
+                        className="px-4 py-2 bg-orange-50 dark:bg-orange-900/30 text-orange-700 rounded-xl text-sm font-bold border border-orange-100 shadow-sm flex items-center space-x-2"
                       >
                         <Sparkles size={16} />
                         <span>100+ Projects</span>
@@ -1383,19 +1366,19 @@ const Hero = () => {
                         className="group relative h-full"
                       >
                         <Link href={service.href} className="block h-full">
-                          <div className="h-full bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group-hover:border-purple-200 flex flex-col">
+                          <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group-hover:border-purple-200 flex flex-col">
                             {/* Content */}
                             <h4 className="text-lg font-bold text-purple-900 mb-2 group-hover:text-purple-600 transition-colors">
                               {service.name}
                             </h4>
-                            <p className="text-sm text-gray-600 mb-4 line-clamp-2 leading-relaxed">
+                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 leading-relaxed">
                               {service.summary}
                             </p>
                             <div className="mt-auto space-y-1.5 border-t border-purple-50 pt-3">
                               {service.points.map((point) => (
                                 <div key={point} className="flex items-center space-x-2">
                                   <span className="w-1.5 h-1.5 bg-purple-500 rounded-full shrink-0" />
-                                  <span className="text-xs font-semibold text-gray-700">{point}</span>
+                                  <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">{point}</span>
                                 </div>
                               ))}
                             </div>
@@ -1413,7 +1396,7 @@ const Hero = () => {
       </section>
 
       {/* Our Clients & EMRs Section - Separate */}
-      <section className="bg-gradient-to-b from-gray-50 to-gray-100 py-16">
+      <section className="bg-gradient-to-b from-gray-50 dark:from-gray-950 to-gray-100 py-16">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1422,10 +1405,10 @@ const Hero = () => {
             transition={{ duration: 0.8 }}
           >
             <div className="text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-200 mb-3">
                 Our Clients & EMRs
               </h2>
-              <p className="text-gray-500 max-w-2xl mx-auto">
+              <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
                 Trusted by leading healthcare providers and integrated with major EMR systems
               </p>
             </div>
@@ -1433,7 +1416,7 @@ const Hero = () => {
             {/* Marquee Container */}
             <div className="relative overflow-hidden py-4">
               {/* Gradient Overlays */}
-              <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 to-transparent z-10"></div>
+              <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 dark:from-gray-950 to-transparent z-10"></div>
               <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-100 to-transparent z-10"></div>
 
               {/* Single Marquee Row - Right to Left */}
@@ -1454,7 +1437,7 @@ const Hero = () => {
                     ].map((client, idx) => (
                       <div
                         key={`${setIndex}-${idx}`}
-                        className="flex items-center justify-center w-52 h-32 bg-white rounded-2xl border border-gray-200 shadow-md hover:shadow-lg transition-shadow p-5"
+                        className="flex items-center justify-center w-52 h-32 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-lg transition-shadow p-5"
                       >
                         <Image
                           src={client.img}
@@ -1588,7 +1571,7 @@ const Hero = () => {
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-4 w-4 bg-primary-500 border-2 border-white"></span>
                       </span>
-                      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white text-gray-900 px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
                         {location.name}
                       </div>
                     </div>
@@ -1660,7 +1643,7 @@ const Hero = () => {
           >
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-0">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4 sm:mb-0">
                 Latest Insights & Resources
               </h2>
               <Link
@@ -1705,21 +1688,21 @@ const Hero = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1, duration: 0.5 }}
-                    className="bg-white/80 backdrop-blur-sm border border-blue-100 rounded-2xl p-6 flex flex-col h-full hover:shadow-xl transition-all duration-300 group"
+                    className="bg-white dark:bg-gray-900/80 backdrop-blur-sm border border-blue-100 rounded-2xl p-6 flex flex-col h-full hover:shadow-xl transition-all duration-300 group"
                   >
                     <div className="flex items-center space-x-4 mb-6">
                       <div className={`w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-colors`}>
                         <Icon className={`${insight.color} group-hover:text-white transition-colors`} size={24} />
                       </div>
-                      <h3 className="text-xl font-bold text-gray-900">{insight.title}</h3>
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">{insight.title}</h3>
                     </div>
-                    <p className="text-gray-700 leading-relaxed flex-grow mb-6">
+                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed flex-grow mb-6">
                       {insight.description}
                     </p>
                     <div className="pt-6 border-t border-blue-50">
                       <Link
                         href={insight.href}
-                        className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 font-semibold transition-colors text-sm"
+                        className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 dark:text-blue-200 font-semibold transition-colors text-sm"
                       >
                         <span>View {insight.title}</span>
                         <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

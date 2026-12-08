@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown, ArrowRight, Phone, Mail } from 'lucide-react'
+import { ThemeToggle } from './ThemeToggle'
+import { GlobalSearch } from './GlobalSearch'
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -126,9 +128,9 @@ const Navigation = () => {
       />
 
       <motion.nav
-        className="fixed top-0 w-full z-40 transition-all duration-300 bg-white"
+        className="fixed top-0 w-full z-40 transition-all duration-300 bg-white dark:bg-[#030712]"
         style={{
-          borderBottom: '1px solid rgba(229, 231, 235, 0.8)',
+          borderBottom: '1px solid var(--border-color)',
           boxShadow: scrolled ? '0 8px 32px rgba(0, 0, 0, 0.15)' : '0 4px 16px rgba(0, 0, 0, 0.08)'
         }}
         initial={{ y: -100 }}
@@ -156,7 +158,7 @@ const Navigation = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
+            <div className="hidden lg:flex items-center space-x-2 xl:space-x-4">
               {navigationItems.map((item, index) => {
                 const isActive = isSectionActive(item);
 
@@ -164,9 +166,9 @@ const Navigation = () => {
                   <div key={item.name} className="relative group">
                     <Link
                       href={item.href || '#'}
-                      className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg flex items-center group ${isActive
+                      className={`relative px-2 xl:px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg flex items-center group ${isActive
                         ? 'text-white'
-                        : 'text-gray-700 hover:text-primary-600'
+                        : 'text-gray-700 dark:text-gray-300 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400'
                         }`}
                     >
                       {isActive && (
@@ -195,12 +197,12 @@ const Navigation = () => {
                     {/* Dropdown Menu */}
                     {item.items && (
                       <div className="absolute top-full left-0 w-64 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-2">
-                        <div className="bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden py-2">
+                        <div className="bg-white dark:bg-[#030712] rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 dark:border-gray-700 overflow-hidden py-2">
                           {item.items.map((subItem) => (
                             <Link
                               key={subItem.name}
                               href={subItem.href}
-                              className={`block px-4 py-2 text-sm transition-colors hover:bg-gray-50 hover:text-primary-600 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 bg-gray-50 font-medium' : 'text-gray-600'
+                              className={`block px-4 py-2 text-sm transition-colors hover:bg-gray-50 dark:bg-gray-950 dark:hover:bg-gray-700 hover:text-primary-600 dark:hover:text-primary-400 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 dark:text-primary-400 bg-gray-50 dark:bg-gray-950 dark:bg-gray-700 font-medium' : 'text-gray-600 dark:text-gray-400 dark:text-gray-300'
                                 }`}
                             >
                               {subItem.name}
@@ -214,16 +216,21 @@ const Navigation = () => {
               })}
 
 
+              <div className="ml-2 flex items-center space-x-2">
+                <GlobalSearch />
+                <ThemeToggle />
+              </div>
+
               {/* Enhanced CTA Button */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.6, duration: 0.5 }}
-                className="ml-6"
+                className="ml-2"
               >
                 <Link href="/contact" className="group relative">
                   <motion.div
-                    className="relative inline-flex items-center px-6 py-3 text-sm font-semibold text-white rounded-full shadow-lg overflow-hidden"
+                    className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-white rounded-full shadow-lg overflow-hidden"
                     style={{ backgroundColor: '#0095d9' }}
                     whileHover={{
                       scale: 1.05,
@@ -236,7 +243,7 @@ const Navigation = () => {
                       <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                     </span>
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white dark:via-[#030712]/20 to-transparent skew-x-12"
                       initial={{ x: '-100%' }}
                       animate={{ x: '100%' }}
                       transition={{
@@ -252,19 +259,22 @@ const Navigation = () => {
             </div>
 
             {/* Mobile Menu Button */}
-            <motion.button
-              onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden relative p-3 text-gray-700 bg-white rounded-xl shadow-lg border border-gray-200/60"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <motion.div
-                animate={{ rotate: isOpen ? 180 : 0 }}
-                transition={{ duration: 0.3 }}
+            <div className="lg:hidden flex items-center space-x-3">
+              <ThemeToggle />
+              <motion.button
+                onClick={() => setIsOpen(!isOpen)}
+                className="relative p-3 text-gray-700 dark:text-gray-300 dark:text-gray-300 bg-white dark:bg-[#030712] rounded-xl shadow-lg border border-gray-200/60 dark:border-gray-700"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
-              </motion.div>
-            </motion.button>
+                <motion.div
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {isOpen ? <X size={24} /> : <Menu size={24} />}
+                </motion.div>
+              </motion.button>
+            </div>
           </div>
 
           {/* Mobile Navigation */}
@@ -275,16 +285,19 @@ const Navigation = () => {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="lg:hidden overflow-hidden bg-white border-t border-gray-200/60 shadow-lg"
+                className="lg:hidden overflow-hidden bg-white dark:bg-[#030712] border-t border-gray-200/60 dark:border-gray-800 shadow-lg"
               >
                 <div className="container py-6">
+                  <div className="mb-6">
+                    <GlobalSearch />
+                  </div>
                   <div className="flex flex-col space-y-2">
                     {navigationItems.map((item) => (
                       <div key={item.name} className="overflow-hidden">
                         {item.type === 'link' ? (
                           <Link
                             href={item.href!}
-                            className={`flex items-center justify-between p-4 rounded-xl transition-all duration-300 ${pathname === item.href ? 'bg-primary-50 text-primary-600' : 'text-gray-700 hover:bg-gray-50'
+                            className={`flex items-center justify-between p-4 rounded-xl transition-all duration-300 ${pathname === item.href ? 'bg-primary-50 text-primary-600' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:bg-gray-950'
                               }`}
                             onClick={() => setIsOpen(false)}
                           >
@@ -294,7 +307,7 @@ const Navigation = () => {
                           <div>
                             <button
                               onClick={() => toggleMobileSubmenu(item.name)}
-                              className={`flex items-center justify-between w-full p-4 rounded-xl transition-all duration-300 ${mobileSubmenu === item.name ? 'bg-gray-50 text-primary-600' : 'text-gray-700 hover:bg-gray-50'
+                              className={`flex items-center justify-between w-full p-4 rounded-xl transition-all duration-300 ${mobileSubmenu === item.name ? 'bg-gray-50 dark:bg-gray-950 text-primary-600' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:bg-gray-950'
                                 }`}
                             >
                               <span className="font-medium">{item.name}</span>
@@ -310,13 +323,13 @@ const Navigation = () => {
                                   animate={{ height: 'auto', opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
                                   transition={{ duration: 0.2 }}
-                                  className="bg-gray-50/50 rounded-b-xl lg:hidden"
+                                  className="bg-gray-50/50 dark:bg-gray-950/50 rounded-b-xl lg:hidden"
                                 >
                                   {item.items?.map((subItem) => (
                                     <Link
                                       key={subItem.name}
                                       href={subItem.href}
-                                      className={`block px-8 py-3 text-sm text-gray-600 hover:text-primary-600 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 font-medium' : ''
+                                      className={`block px-8 py-3 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 font-medium' : ''
                                         }`}
                                       onClick={() => setIsOpen(false)}
                                     >
@@ -351,11 +364,11 @@ const Navigation = () => {
 
                     {/* Contact Info */}
                     <div className="pt-6 border-t border-gray-200/50 space-y-3">
-                      <div className="flex items-center space-x-3 text-sm text-gray-600">
+                      <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
                         <Phone size={16} className="text-primary-600" />
                         <span>+91 (422) 2310240</span>
                       </div>
-                      <div className="flex items-center space-x-3 text-sm text-gray-600">
+                      <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
                         <Mail size={16} className="text-primary-600" />
                         <span>business@seyyone.com</span>
                       </div>

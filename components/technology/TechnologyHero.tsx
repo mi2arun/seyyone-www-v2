@@ -19,25 +19,8 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
   ]
 
   return (
-    <section className="min-h-[70vh] flex items-center relative overflow-hidden pt-36 pb-20 bg-gradient-to-br from-gray-50 via-white to-purple-50">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <motion.div
-          animate={{ rotate: [0, 360] }}
-          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-          className="absolute top-20 right-20 w-32 h-32 border-2 border-purple-200 rounded-full opacity-20"
-        />
-        <motion.div
-          animate={{ y: [-20, 20, -20] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-32 left-16 w-24 h-24 bg-blue-100 rounded-lg opacity-30"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 left-1/4 w-16 h-16 bg-green-200 rounded-full opacity-20"
-        />
-      </div>
+    <section className="min-h-[70vh] flex items-center relative overflow-hidden pt-36 pb-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 via-white dark:via-gray-900 to-purple-50">
+
 
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -67,20 +50,20 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                 transition={{ delay: 0.3, duration: 0.8 }}
                 className="text-4xl md:text-6xl font-bold leading-tight"
               >
-                <span className="text-gray-900">Innovative</span>
+                <span className="text-gray-900 dark:text-gray-100">Innovative</span>
                 <br />
                 <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
                   Software Development
                 </span>
                 <br />
-                <span className="text-gray-700">& AI Solutions</span>
+                <span className="text-gray-700 dark:text-gray-300">& AI Solutions</span>
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-xl text-gray-600 leading-relaxed max-w-2xl"
+                className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl"
               >
                 Trusted by 100+ technology companies worldwide, we deliver cutting-edge software
                 solutions including AI/ML development, cloud services, and custom applications
@@ -103,10 +86,10 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.8 + index * 0.1, duration: 0.6 }}
-                    className="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm border border-gray-100"
+                    className="flex items-center space-x-3 p-4 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800"
                   >
                     {IconComponent && <IconComponent size={24} className={highlight.color} />}
-                    <span className="font-medium text-gray-800 text-sm">
+                    <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">
                       {highlight.text}
                     </span>
                   </motion.div>
@@ -121,7 +104,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
               transition={{ delay: 0.9, duration: 0.8 }}
               className="space-y-3"
             >
-              <div className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
+              <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
                 Technologies We Master
               </div>
               <div className="flex flex-wrap gap-2">
@@ -164,7 +147,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
             className="relative"
           >
             {/* Main Dashboard Card */}
-            <div className="relative bg-white rounded-3xl p-8 shadow-2xl border border-gray-100">
+            <div className="relative bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-2xl border border-gray-100 dark:border-gray-800">
               <div className="space-y-6">
                 {/* Header */}
                 <div className="flex items-center justify-between">
@@ -173,8 +156,8 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       <Code className="text-white" size={24} />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900">Development Dashboard</h3>
-                      <p className="text-sm text-gray-600">Active Projects</p>
+                      <h3 className="font-bold text-gray-900 dark:text-gray-100">Development Dashboard</h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Active Projects</p>
                     </div>
                   </div>
                   <motion.div
@@ -198,11 +181,11 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 1.5 + index * 0.2, duration: 0.6 }}
-                      className="bg-gray-50 rounded-lg p-4"
+                      className="bg-gray-50 dark:bg-gray-950 rounded-lg p-4"
                     >
                       <div className="flex items-center justify-between mb-2">
-                        <h4 className="text-sm font-semibold text-gray-900">{project.name}</h4>
-                        <span className="text-xs text-gray-500">{project.progress}%</span>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-100">{project.name}</h4>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">{project.progress}%</span>
                       </div>
                       <div className="flex items-center space-x-3">
                         <div className="flex-1 h-2 bg-gray-200 rounded-full">
@@ -213,7 +196,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                             className={`h-2 rounded-full ${project.color}`}
                           />
                         </div>
-                        <span className="text-xs text-gray-600">{project.status}</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-400">{project.status}</span>
                       </div>
                     </motion.div>
                   ))}
@@ -233,10 +216,10 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 2.5 + index * 0.1, duration: 0.6 }}
-                        className="text-center p-3 bg-gray-50 rounded-lg"
+                        className="text-center p-3 bg-gray-50 dark:bg-gray-950 rounded-lg"
                       >
                         {IconComponent && <IconComponent size={20} className={`${tech.color} mx-auto mb-1`} />}
-                        <span className="text-xs text-gray-700">{tech.name}</span>
+                        <span className="text-xs text-gray-700 dark:text-gray-300">{tech.name}</span>
                       </motion.div>
                     )
                   })}

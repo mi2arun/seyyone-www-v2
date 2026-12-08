@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 const ContactInfo = () => {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-white dark:bg-gray-900">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -22,11 +22,11 @@ const ContactInfo = () => {
               Get In Touch
             </div>
           </Link>
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
             Ready to Transform Your
             <span className="gradient-text"> Business?</span>
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             Schedule a no-obligation consultation to discuss your unique needs and how Seyyone can help streamline your operations and technology solutions.
           </p>
         </motion.div>

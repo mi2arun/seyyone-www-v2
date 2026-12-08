@@ -1,0 +1,37 @@
+/**
+ * Server-only mapping from public insight slug to protected PNG filename.
+ * Stored outside client bundles; imported only by server/API routes.
+ */
+export const PROTECTED_INSIGHT_IMAGE_MAP: Record<string, string> = {
+  "emr-data-management-front-office-focus-patients": "blog-emr-data-management.png",
+  "medical-summarization-ime-report-preparation-physicians": "blog-ime-summarization.png",
+  "medical-transcription-vs-scribing-which-is-right": "blog-transcription-vs-scribing.png",
+  "peer-review-summaries-what-they-are-why-they-matter": "blog-peer-review-summaries.png",
+  "five-intriguing-factors-hipaa-act-effective-implementation": "hipaa-compliance-blog.png",
+  "electronic-medical-records-and-patients-privacy": "blog-1.png",
+  "the-advent-of-medical-scribes": "blog-2.png",
+  "seyyone-assisting-urology-clinic-emr-management-scribe": "blog-3.png",
+  "indian-healthcare-bpo-macra-mips-future": "macra-mips-bpo.png",
+  "dermatologists-desperately-need-scribes-why": "blog-5.png",
+  "skilled-data-entry-extra-burden-on-medical-assistants": "blog-6.png",
+  "how-outsourcing-back-office-services-help-medical-practices": "blog-7.png",
+  "outsourcing-virtual-office-assistance-office-managers": "blog-8.png",
+  "revolution-virtual-scribing-smartphone-recording-apps": "blog-9.png",
+  "limitations-voice-recognition-technology-emrs": "blog-10.png",
+  "generate-maximum-revenue-chiropractic-billing": "blog-11.png",
+  "scope-growth-artificial-intelligence-american-healthcare": "blog-12.png",
+  "effective-ways-surpass-patient-restrictions-staff-troubles-clinic": "blog-13.png",
+  "evolution-of-medical-transcription-into-scribing-2": "blog-14.png",
+  "india-best-destination-outsourcing-healthcare-services": "blog-15.png",
+  "revenue-cycle-management-woes-clinic-manager": "blog-16.png",
+  "patients-dissatisfaction-in-clinics-current-day-scenario": "blog-17.png",
+  "front-office-staff-haunted-by-computers-emrs-healthcare": "blog-18.png",
+  "hospital-burnout-a-howling-stint": "blog-19.png",
+  "non-tech-savvy-doctors-emr-navigation-difficulties": "blog-20.png",
+  "outsourcing-healthcare-data-management-need-of-the-hour": "blog-21.png",
+  "intend-to-serve-patients-or-emrs": "blog-22.png",
+  "evolution-of-medical-transcription-into-scribing": "blog-23.png",
+  "how-outsourcing-emr-services-saved-me-small-practice-manager": "blog-24.png",
+  "near-real-time-transcription-alternate-live-scribes": "blog-25.png",
+  "virtual-scribes-future-of-medical-transcription": "blog-26.png",
+};

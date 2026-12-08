@@ -13,25 +13,8 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
   ]
 
   return (
-    <section className="min-h-screen flex items-center relative overflow-hidden pt-20 pb-16 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <motion.div
-          animate={{ rotate: [0, 360] }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          className="absolute top-20 right-20 w-32 h-32 border-2 border-blue-200 rounded-full opacity-20"
-        />
-        <motion.div
-          animate={{ y: [-20, 20, -20] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-32 left-16 w-24 h-24 bg-cyan-100 rounded-full opacity-30"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/3 left-1/4 w-16 h-16 bg-blue-200 rounded-lg opacity-20"
-        />
-      </div>
+    <section className="min-h-screen flex items-center relative overflow-hidden pt-20 pb-16 bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-cyan-50">
+
 
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -61,20 +44,20 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                 transition={{ delay: 0.3, duration: 0.8 }}
                 className="text-4xl md:text-6xl font-bold leading-tight"
               >
-                <span className="text-gray-900">Professional</span>
+                <span className="text-gray-900 dark:text-gray-100">Professional</span>
                 <br />
                 <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
                   Medical Transcription
                 </span>
                 <br />
-                <span className="text-gray-700">& Healthcare KPO</span>
+                <span className="text-gray-700 dark:text-gray-300">& Healthcare KPO</span>
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-xl text-gray-600 leading-relaxed max-w-2xl"
+                className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl"
               >
                 HIPAA-compliant healthcare back office services with 25+ years of experience.
                 Trusted by healthcare providers worldwide for medical transcription, billing,
@@ -97,10 +80,10 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.8 + index * 0.1, duration: 0.6 }}
-                    className="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm border border-gray-100"
+                    className="flex items-center space-x-3 p-4 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800"
                   >
                     <IconComponent size={24} className={highlight.color} />
-                    <span className="font-medium text-gray-800 text-sm">
+                    <span className="font-medium text-gray-800 dark:text-gray-200 text-sm">
                       {highlight.text}
                     </span>
                   </motion.div>
@@ -133,7 +116,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
             className="relative"
           >
             {/* Main Card */}
-            <div className="relative bg-white rounded-3xl p-8 shadow-2xl border border-gray-100">
+            <div className="relative bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-2xl border border-gray-100 dark:border-gray-800">
               <div className="space-y-6">
                 {/* Header */}
                 <div className="flex items-center justify-between">
@@ -142,8 +125,8 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       <Stethoscope className="text-white" size={24} />
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900">Medical Records</h3>
-                      <p className="text-sm text-gray-600">HIPAA Compliant</p>
+                      <h3 className="font-bold text-gray-900 dark:text-gray-100">Medical Records</h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">HIPAA Compliant</p>
                     </div>
                   </div>
                   <motion.div
@@ -158,7 +141,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                 {/* Progress Bars */}
                 <div className="space-y-4">
                   <div>
-                    <div className="flex justify-between text-sm text-gray-600 mb-2">
+                    <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
                       <span>Accuracy Rate</span>
                       <span>99.8%</span>
                     </div>
@@ -166,22 +149,22 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: "99.8%" }}
-                        transition={{ delay: 1.5, duration: 2 }}
+                        transition={{ delay: 1.8, duration: 2.5 }}
                         className="h-2 bg-gradient-to-r from-green-500 to-green-400 rounded-full"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-sm text-gray-600 mb-2">
+                    <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
                       <span>Processing Speed</span>
-                      <span>95%</span>
+                      <span>100%</span>
                     </div>
                     <div className="h-2 bg-gray-200 rounded-full">
                       <motion.div
                         initial={{ width: 0 }}
-                        animate={{ width: "95%" }}
-                        transition={{ delay: 2, duration: 2 }}
+                        animate={{ width: "100%" }}
+                        transition={{ delay: 2.0, duration: 2 }}
                         className="h-2 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
                       />
                     </div>
@@ -204,7 +187,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       transition={{ delay: 2.5 + index * 0.1, duration: 0.6 }}
                       className="flex items-center"
                     >
-                      <span className="text-sm text-gray-700">{service}</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">{service}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -224,10 +207,10 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
             <motion.div
               animate={{ y: [10, -10, 10] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute -bottom-4 -left-4 bg-white border-2 border-blue-200 p-4 rounded-2xl shadow-xl"
+              className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-900 border-2 border-blue-200 p-4 rounded-2xl shadow-xl"
             >
               <div className="text-2xl font-bold text-blue-600">50+</div>
-              <div className="text-xs text-gray-600">Clients</div>
+              <div className="text-xs text-gray-600 dark:text-gray-400">Clients</div>
             </motion.div> */}
           </motion.div>
         </div>

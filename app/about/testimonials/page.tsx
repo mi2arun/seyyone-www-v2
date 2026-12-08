@@ -63,7 +63,7 @@ export default function TestimonialsPage() {
             <Navigation />
             <main>
                 {/* Hero Section */}
-                <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-blue-50">
+                <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-indigo-50 via-white dark:via-gray-900 to-blue-50">
                     <div className="container relative z-10">
                         <div className="max-w-4xl mx-auto text-center">
                             <motion.div
@@ -87,7 +87,7 @@ export default function TestimonialsPage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.4, duration: 0.8 }}
-                                className="mb-12 text-xl leading-relaxed text-gray-700"
+                                className="mb-12 text-xl leading-relaxed text-gray-700 dark:text-gray-300"
                             >
                                 Hear from the medical professionals and organizations who trust Seyyone for their
                                 Healthcare KPO and Technology needs.
@@ -101,7 +101,7 @@ export default function TestimonialsPage() {
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.6 + index * 0.1 }}
-                                        className="flex items-center space-x-2 text-gray-600"
+                                        className="flex items-center space-x-2 text-gray-600 dark:text-gray-400"
                                     >
                                         <badge.icon size={20} className="text-blue-600" />
                                         <span className="font-semibold text-sm uppercase tracking-wider">{badge.text}</span>
@@ -113,7 +113,7 @@ export default function TestimonialsPage() {
                 </section>
 
                 {/* Testimonials Grid */}
-                <section className="py-20 bg-white">
+                <section className="py-20 bg-white dark:bg-gray-900">
                     <div className="container">
                         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-6xl mx-auto">
                             {testimonials.map((t, index) => (
@@ -123,7 +123,7 @@ export default function TestimonialsPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                                    className="relative p-8 transition-all duration-500 bg-white border border-gray-100 rounded-3xl shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] group flex flex-col hover:-translate-y-1"
+                                    className="relative p-8 transition-all duration-500 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] group flex flex-col hover:-translate-y-1"
                                 >
                                     <div className="absolute top-6 right-6 text-blue-100/50 transition-colors group-hover:text-blue-100/80">
                                         <Quote size={32} fill="currentColor" />
@@ -136,12 +136,12 @@ export default function TestimonialsPage() {
                                             ))}
                                         </div>
 
-                                        <p className="mb-8 text-lg font-medium leading-relaxed text-gray-700 flex-grow">
+                                        <p className="mb-8 text-lg font-medium leading-relaxed text-gray-700 dark:text-gray-300 flex-grow">
                                             &ldquo;{t.quote}&rdquo;
                                         </p>
 
-                                        <div className="pt-6 border-t border-gray-200">
-                                            <h4 className="text-xl font-bold text-gray-900">{t.author}</h4>
+                                        <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
+                                            <h4 className="text-xl font-bold text-gray-900 dark:text-gray-100">{t.author}</h4>
                                             <p className="font-semibold text-blue-600 uppercase text-xs tracking-widest">{t.location}</p>
                                         </div>
                                     </div>

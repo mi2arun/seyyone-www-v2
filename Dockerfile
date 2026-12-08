@@ -18,7 +18,8 @@ RUN npm run build
 
 # Copy static assets to standalone build
 RUN cp -r public .next/standalone/ && \
-    cp -r .next/static .next/standalone/.next/
+    cp -r .next/static .next/standalone/.next/ && \
+    if [ -d protected-assets ]; then cp -r protected-assets .next/standalone/; fi
 
 # Switch to standalone directory for execution
 WORKDIR /app/.next/standalone

@@ -10,7 +10,7 @@ interface TechnologyCTAProps {
 
 const TechnologyCTA = ({ onOpenModal }: TechnologyCTAProps) => {
     return (
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
             <div className="container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -28,14 +28,14 @@ const TechnologyCTA = ({ onOpenModal }: TechnologyCTAProps) => {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <button
                             onClick={onOpenModal}
-                            className="bg-white text-purple-600 px-8 py-3 rounded-xl font-semibold hover:bg-purple-50 transition-colors shadow-lg inline-flex items-center justify-center group"
+                            className="bg-white dark:bg-gray-900 text-purple-600 px-8 py-3 rounded-xl font-semibold hover:bg-purple-50 dark:bg-purple-900/30 transition-colors shadow-lg inline-flex items-center justify-center group"
                         >
                             <span>Schedule Technical Consultation</span>
                             <ArrowRight size={20} className="ml-2 transition-transform group-hover:translate-x-1" />
                         </button>
                         <Link
                             href="/technology"
-                            className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white hover:text-purple-600 transition-colors inline-flex items-center justify-center"
+                            className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-purple-600 transition-colors inline-flex items-center justify-center"
                         >
                             <span>Download Success Stories</span>
                         </Link>

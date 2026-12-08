@@ -95,7 +95,7 @@ const MedicalServices = () => {
   }
 
   return (
-    <section id="services" className="py-20 bg-gradient-to-br from-white to-blue-50">
+    <section id="services" className="py-20 bg-gradient-to-br from-white dark:from-gray-900 to-blue-50">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -109,12 +109,12 @@ const MedicalServices = () => {
             <Stethoscope size={16} className="mr-2" />
             Healthcare KPO Services
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
             Comprehensive
             <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent"> Healthcare</span>
             <br />Back Office Solutions
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             HIPAA-compliant medical services designed to streamline your healthcare operations
             and improve patient care efficiency.
           </p>
@@ -136,7 +136,7 @@ const MedicalServices = () => {
                 variants={itemVariants}
                 className="group relative"
               >
-                <div className="h-full bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group-hover:border-blue-200">
+                <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group-hover:border-blue-200">
                   {/* Highlight Badge */}
                   <div className="absolute -top-3 left-6">
                     <span className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
@@ -153,11 +153,11 @@ const MedicalServices = () => {
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4 group-hover:text-blue-600 transition-colors">
                     {service.title}
                   </h3>
 
-                  <p className="text-gray-600 mb-6 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
                     {service.description}
                   </p>
 
@@ -166,7 +166,7 @@ const MedicalServices = () => {
                     {service.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center space-x-2">
                         <Shield size={14} className="text-green-500 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">{feature}</span>
+                        <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
                       </div>
                     ))}
                   </div>

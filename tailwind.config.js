@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -8,6 +9,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        gray: {
+          900: '#334155', // slate-700 (Lighter dark mode cards)
+          950: '#1e293b', // slate-800 (Lighter dark mode background)
+        },
+        background: {
+          primary: 'var(--bg-primary)',
+          secondary: 'var(--bg-secondary)',
+          card: 'var(--bg-card)',
+        },
+        text: {
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+        },
+        border: 'var(--border-color)',
+        accent: 'var(--accent-color)',
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',

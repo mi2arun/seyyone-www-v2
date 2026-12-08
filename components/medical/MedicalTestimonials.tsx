@@ -68,7 +68,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
 
   return (
     <>
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 border-b border-gray-100">
+      <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-blue-50 border-b border-gray-100 dark:border-gray-800">
         <div className="container">
           {/* Header */}
           <motion.div
@@ -82,12 +82,12 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
               <Quote size={16} className="mr-2" />
               Client Testimonials
             </div>
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
               Trusted by
               <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent"> Healthcare</span>
               <br />Professionals Worldwide
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-600 dark:text-gray-400">
               See how Seyyone&apos;s HIPAA-compliant healthcare KPO services have helped
               medical professionals streamline operations and improve patient care.
             </p>
@@ -109,12 +109,12 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   variants={itemVariants}
                   className="text-center"
                 >
-                  <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                  <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-gray-800">
                     <IconComponent className="w-8 h-8 text-blue-600 mx-auto mb-4" />
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
+                    <div className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                       {stat.number}
                     </div>
-                    <div className="text-sm text-gray-600 font-medium">
+                    <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
                       {stat.label}
                     </div>
                   </div>
@@ -137,7 +137,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                 variants={itemVariants}
                 className="group"
               >
-                <div className="h-full bg-white rounded-2xl p-8 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 border border-gray-100 hover:border-blue-200 group-hover:-translate-y-1">
+                <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 border border-gray-100 dark:border-gray-800 hover:border-blue-200 group-hover:-translate-y-1">
                   {/* Rating */}
                   <div className="flex items-center space-x-1 mb-6">
                     {[...Array(testimonial.rating)].map((_, i) => (
@@ -148,7 +148,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   {/* Quote */}
                   <div className="relative mb-8">
                     <Quote className="absolute -top-2 -left-2 text-blue-200" size={24} />
-                    <blockquote className="text-gray-700 leading-relaxed pl-6">
+                    <blockquote className="text-gray-700 dark:text-gray-300 leading-relaxed pl-6">
                       &ldquo;{testimonial.quote}&rdquo;
                     </blockquote>
                   </div>
@@ -166,7 +166,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   </div>
 
                   {/* Results */}
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-6">
+                  <div className="bg-green-50 dark:bg-green-900/30 border border-green-200 rounded-lg p-3 mb-6">
                     <div className="flex items-center space-x-2">
                       <CheckCircle size={16} className="text-green-600" />
                       <span className="text-sm font-semibold text-green-800">
@@ -176,15 +176,15 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   </div>
 
                   {/* Profile */}
-                  <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
+                  <div className="flex items-center space-x-4 border-t border-gray-100 dark:border-gray-800 pt-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center text-white font-semibold">
                       {testimonial.name.split(' ').map(n => n[0]).join('')}
                     </div>
                     <div>
-                      <div className="font-semibold text-gray-900">
+                      <div className="font-semibold text-gray-900 dark:text-gray-100">
                         {testimonial.name}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-sm text-gray-600 dark:text-gray-400">
                         {testimonial.title}
                       </div>
                       <div className="text-sm text-blue-600 font-medium">

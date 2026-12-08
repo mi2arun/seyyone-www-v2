@@ -9,9 +9,9 @@ export default function PrivacyPolicyPage() {
     return (
         <>
             <Navigation />
-            <main className="bg-white min-h-screen">
+            <main className="bg-white dark:bg-gray-900 min-h-screen">
                 {/* Hero Section */}
-                <section className="relative pt-40 pb-20 bg-gradient-to-br from-slate-50 via-blue-50/20 to-slate-50 overflow-hidden border-b border-gray-100">
+                <section className="relative pt-40 pb-20 bg-gradient-to-br from-slate-50 via-blue-50/20 to-slate-50 overflow-hidden border-b border-gray-100 dark:border-gray-800">
                     <div className="container relative z-10 text-center">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
@@ -19,10 +19,10 @@ export default function PrivacyPolicyPage() {
                             transition={{ duration: 0.8 }}
                             className="max-w-4xl mx-auto"
                         >
-                            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900 leading-tight">
+                            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900 dark:text-gray-100 leading-tight">
                                 Privacy <span className="text-blue-600">Policy</span>
                             </h1>
-                            <p className="text-xl text-gray-600 font-medium">
+                            <p className="text-xl text-gray-600 dark:text-gray-400 font-medium">
                                 Last updated: May 17, 2025
                             </p>
                         </motion.div>
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
                 <section className="py-24">
                     <div className="container">
                         <div className="max-w-4xl mx-auto">
-                            <div className="space-y-12 text-gray-600 leading-relaxed">
+                            <div className="space-y-12 text-gray-600 dark:text-gray-400 leading-relaxed">
 
                                 {/* Introduction */}
                                 <p className="text-xl">
@@ -42,11 +42,11 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 1. Information We Collect */}
                                 <div className="space-y-8">
-                                    <h2 className="text-3xl font-bold text-gray-900 uppercase tracking-wide border-b border-gray-100 pb-4">1. Information We Collect</h2>
+                                    <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-4">1. Information We Collect</h2>
 
                                     <div className="space-y-6 pl-0 md:pl-6">
                                         <div className="space-y-4">
-                                            <h3 className="text-xl font-bold text-gray-900">1.1 Personal Information</h3>
+                                            <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">1.1 Personal Information</h3>
                                             <p>We may collect the following types of personal information:</p>
                                             <ul className="list-disc list-inside space-y-2 pl-4">
                                                 <li>Name and contact information (email address, phone number)</li>
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
                                         </div>
 
                                         <div className="space-y-4">
-                                            <h3 className="text-xl font-bold text-gray-900">1.2 Automatically Collected Information</h3>
+                                            <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">1.2 Automatically Collected Information</h3>
                                             <p>We automatically collect certain information when you use our Application:</p>
                                             <ul className="list-disc list-inside space-y-2 pl-4">
                                                 <li>Device information (device type, operating system, unique device identifiers)</li>
@@ -72,7 +72,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 2. How We Use Your Information */}
                                 <div className="space-y-6">
-                                    <h2 className="text-3xl font-bold text-gray-900 uppercase tracking-wide border-b border-gray-100 pb-4">2. How We Use Your Information</h2>
+                                    <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-4">2. How We Use Your Information</h2>
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>We use your information for the following purposes:</p>
                                         <ul className="list-disc list-inside space-y-2 pl-4">
@@ -89,21 +89,21 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 3. Information Sharing and Disclosure */}
                                 <div className="space-y-6">
-                                    <h2 className="text-3xl font-bold text-gray-900 uppercase tracking-wide border-b border-gray-100 pb-4">3. Information Sharing and Disclosure</h2>
+                                    <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-4">3. Information Sharing and Disclosure</h2>
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>We do not sell, trade, or rent your personal information to third parties. We may share your information in the following circumstances:</p>
                                         <ul className="list-disc list-inside space-y-2 pl-4">
-                                            <li><span className="font-bold text-gray-900">Service Providers:</span> With trusted third-party service providers who assist us in operating our Application</li>
-                                            <li><span className="font-bold text-gray-900">Legal Requirements:</span> When required by law, court order, or government request</li>
-                                            <li><span className="font-bold text-gray-900">Business Transfers:</span> In connection with a merger, acquisition, or sale of assets</li>
-                                            <li><span className="font-bold text-gray-900">Consent:</span> With your explicit consent for specific purposes</li>
+                                            <li><span className="font-bold text-gray-900 dark:text-gray-100">Service Providers:</span> With trusted third-party service providers who assist us in operating our Application</li>
+                                            <li><span className="font-bold text-gray-900 dark:text-gray-100">Legal Requirements:</span> When required by law, court order, or government request</li>
+                                            <li><span className="font-bold text-gray-900 dark:text-gray-100">Business Transfers:</span> In connection with a merger, acquisition, or sale of assets</li>
+                                            <li><span className="font-bold text-gray-900 dark:text-gray-100">Consent:</span> With your explicit consent for specific purposes</li>
                                         </ul>
                                     </div>
                                 </div>
 
                                 {/* 4. Data Security */}
                                 <div className="space-y-6">
-                                    <h2 className="text-3xl font-bold text-gray-900 uppercase tracking-wide border-b border-gray-100 pb-4">4. Data Security</h2>
+                                    <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 pb-4">4. Data Security</h2>
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>We implement appropriate technical and organizational measures to protect your personal information:</p>
                                         <ul className="list-disc list-inside space-y-2 pl-4">
@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 5. Data Retention */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">5. Data Retention</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">5. Data Retention</h2>
                                     <p className="pl-0 md:pl-6">
                                         We retain your personal information only as long as necessary to fulfill the purposes outlined in this Privacy Policy or as required by law. Audio recordings and transcriptions are typically retained for the duration specified in your service agreement.
                                     </p>
@@ -126,7 +126,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 6. Your Rights and Choices */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">6. Your Rights and Choices</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">6. Your Rights and Choices</h2>
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>Depending on your location, you may have the following rights:</p>
                                         <ul className="list-disc list-inside space-y-2 pl-4">
@@ -141,7 +141,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 7. Cookies and Tracking Technologies */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">7. Cookies and Tracking Technologies</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">7. Cookies and Tracking Technologies</h2>
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>We use cookies and similar tracking technologies to:</p>
                                         <ul className="list-disc list-inside space-y-2 pl-4">
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 8. Third-Party Services */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">8. Third-Party Services</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">8. Third-Party Services</h2>
                                     <p className="pl-0 md:pl-6">
                                         Our Application may integrate with third-party services (such as cloud storage providers). These services have their own privacy policies, and we encourage you to review them. We are not responsible for the privacy practices of third-party services.
                                     </p>
@@ -164,7 +164,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 9. International Data Transfers */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">9. International Data Transfers</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">9. International Data Transfers</h2>
                                     <p className="pl-0 md:pl-6">
                                         Your information may be transferred to and processed in countries other than your country of residence. We ensure appropriate safeguards are in place to protect your information in accordance with applicable data protection laws.
                                     </p>
@@ -172,7 +172,7 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 10. Children's Privacy */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">10. Children&rsquo;s Privacy</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">10. Children&rsquo;s Privacy</h2>
                                     <p className="pl-0 md:pl-6">
                                         Our Application is not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If we become aware that we have collected such information, we will take steps to delete it promptly.
                                     </p>
@@ -180,28 +180,28 @@ export default function PrivacyPolicyPage() {
 
                                 {/* 11. Changes to This Privacy Policy */}
                                 <div className="space-y-4">
-                                    <h2 className="text-2xl font-bold text-gray-900">11. Changes to This Privacy Policy</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">11. Changes to This Privacy Policy</h2>
                                     <p className="pl-0 md:pl-6">
                                         We may update this Privacy Policy from time to time to reflect changes in our practices or applicable laws. We will notify you of any material changes by posting the updated policy on our website and within the Application.
                                     </p>
                                 </div>
 
                                 {/* 12. Contact Us */}
-                                <div className="space-y-6 pt-12 border-t border-gray-100">
-                                    <h2 className="text-2xl font-bold text-gray-900 uppercase tracking-wide">12. Contact Us</h2>
+                                <div className="space-y-6 pt-12 border-t border-gray-100 dark:border-gray-800">
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wide">12. Contact Us</h2>
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>If you have any questions about this Privacy Policy or our privacy practices, please contact us at:</p>
                                         <div className="space-y-2">
-                                            <p><span className="font-bold text-gray-900">Email:</span> <a href="mailto:privacy@seyyone.com" className="text-blue-600 hover:underline">privacy@seyyone.com</a></p>
-                                            <p><span className="font-bold text-gray-900">Address:</span> 73, Anna Nagar, Ramanathapuram, Coimbatore-641045. TN, India</p>
-                                            <p><span className="font-bold text-gray-900">Phone:</span> <a href="tel:+914222310240" className="text-blue-600 hover:underline">+91 (422) 2310240</a></p>
+                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Email:</span> <a href="mailto:privacy@seyyone.com" className="text-blue-600 hover:underline">privacy@seyyone.com</a></p>
+                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Address:</span> 73, Anna Nagar, Ramanathapuram, Coimbatore-641045. TN, India</p>
+                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Phone:</span> <a href="tel:+914222310240" className="text-blue-600 hover:underline">+91 (422) 2310240</a></p>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* 13. Compliance */}
                                 <div className="space-y-6">
-                                    <h2 className="text-2xl font-bold text-gray-900 uppercase tracking-wide">13. Compliance</h2>
+                                    <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 uppercase tracking-wide">13. Compliance</h2>
                                     <div className="pl-0 md:pl-6 space-y-6">
                                         <p>We are committed to compliance with applicable privacy laws and regulations, including:</p>
                                         <ul className="list-disc list-inside space-y-2 pl-4">

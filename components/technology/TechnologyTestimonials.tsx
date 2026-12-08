@@ -68,7 +68,7 @@ const TechnologyTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) =>
 
     return (
         <>
-            <section className="py-20 bg-gradient-to-br from-gray-50 to-purple-50 border-b border-gray-100">
+            <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-purple-50 border-b border-gray-100 dark:border-gray-800">
                 <div className="container">
                     {/* Header */}
                     <motion.div
@@ -82,12 +82,12 @@ const TechnologyTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) =>
                             <Quote size={16} className="mr-2" />
                             Client Testimonials
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+                        <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                             Trusted by
                             <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent"> Technology</span>
                             <br />Leaders Worldwide
                         </h2>
-                        <p className="text-xl text-gray-600">
+                        <p className="text-xl text-gray-600 dark:text-gray-400">
                             See how Seyyone&apos;s innovative technology solutions have helped
                             companies drive digital transformation and achieve business growth.
                         </p>
@@ -109,12 +109,12 @@ const TechnologyTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) =>
                                     variants={itemVariants}
                                     className="text-center"
                                 >
-                                    <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
+                                    <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-gray-800">
                                         <IconComponent className="w-8 h-8 text-purple-600 mx-auto mb-4" />
-                                        <div className="text-3xl font-bold text-gray-900 mb-2">
+                                        <div className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                                             {stat.number}
                                         </div>
-                                        <div className="text-sm text-gray-600 font-medium">
+                                        <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
                                             {stat.label}
                                         </div>
                                     </div>
@@ -137,7 +137,7 @@ const TechnologyTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) =>
                                 variants={itemVariants}
                                 className="group"
                             >
-                                <div className="h-full bg-white rounded-2xl p-8 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 border border-gray-100 hover:border-purple-200 group-hover:-translate-y-1">
+                                <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 border border-gray-100 dark:border-gray-800 hover:border-purple-200 group-hover:-translate-y-1">
                                     {/* Rating */}
                                     <div className="flex items-center space-x-1 mb-6">
                                         {[...Array(testimonial.rating)].map((_, i) => (
@@ -148,7 +148,7 @@ const TechnologyTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) =>
                                     {/* Quote */}
                                     <div className="relative mb-8">
                                         <Quote className="absolute -top-2 -left-2 text-purple-200" size={24} />
-                                        <blockquote className="text-gray-700 leading-relaxed pl-6">
+                                        <blockquote className="text-gray-700 dark:text-gray-300 leading-relaxed pl-6">
                                             &ldquo;{testimonial.quote}&rdquo;
                                         </blockquote>
                                     </div>
@@ -176,15 +176,15 @@ const TechnologyTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) =>
                                     </div>
 
                                     {/* Profile */}
-                                    <div className="flex items-center space-x-4 border-t border-gray-100 pt-6">
+                                    <div className="flex items-center space-x-4 border-t border-gray-100 dark:border-gray-800 pt-6">
                                         <div className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-semibold">
                                             {testimonial.name.split(' ').map(n => n[0]).join('')}
                                         </div>
                                         <div>
-                                            <div className="font-semibold text-gray-900">
+                                            <div className="font-semibold text-gray-900 dark:text-gray-100">
                                                 {testimonial.name}
                                             </div>
-                                            <div className="text-sm text-gray-600">
+                                            <div className="text-sm text-gray-600 dark:text-gray-400">
                                                 {testimonial.title}
                                             </div>
                                             <div className="text-sm text-purple-600 font-medium">

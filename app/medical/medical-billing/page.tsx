@@ -130,9 +130,9 @@ export default function MedicalBillingPage() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-green-50 to-white">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-green-50 to-white dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-green-100 to-white" />
+            <div className="absolute inset-0 bg-gradient-to-b from-green-100 to-white dark:to-gray-900" />
             <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-green-200 to-emerald-100 opacity-30 rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200 to-green-100 opacity-30 rounded-full blur-3xl" />
           </div>
@@ -145,7 +145,7 @@ export default function MedicalBillingPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white/80 backdrop-blur-sm text-green-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-green-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
@@ -159,10 +159,10 @@ export default function MedicalBillingPage() {
                   Medical Billing
                 </span>
                 <br />
-                <span className="text-gray-900">Services</span>
+                <span className="text-gray-900 dark:text-gray-100">Services</span>
               </h1>
 
-              <p className="text-xl text-gray-700 leading-relaxed mb-0 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto">
                 Comprehensive revenue cycle management to maximize reimbursements and reduce claim denials.
                 Our expert billing specialists ensure faster payments and improved cash flow for your practice.
               </p>
@@ -173,7 +173,7 @@ export default function MedicalBillingPage() {
         </section>
 
         {/* Features Section */}
-        <section id="features" className="pt-8 pb-20 bg-white">
+        <section id="features" className="pt-8 pb-20 bg-white dark:bg-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -182,11 +182,11 @@ export default function MedicalBillingPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-16"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Complete Revenue Cycle
                 <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"> Management</span>
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-gray-600 dark:text-gray-400">
                 End-to-end medical billing services designed to optimize your revenue and streamline operations.
               </p>
             </motion.div>
@@ -206,8 +206,8 @@ export default function MedicalBillingPage() {
                     <div className="w-16 h-16 bg-gradient-to-r from-green-600 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                       <IconComponent className="text-white" size={28} />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-4">{feature.title}</h3>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4">{feature.title}</h3>
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{feature.description}</p>
                   </motion.div>
                 )
               })}
@@ -216,7 +216,7 @@ export default function MedicalBillingPage() {
         </section>
 
         {/* Performance Metrics */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 to-green-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-green-50">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -225,11 +225,11 @@ export default function MedicalBillingPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-12"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Proven
                 <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"> Results</span>
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-gray-600 dark:text-gray-400">
                 Our medical billing services deliver measurable improvements to your bottom line.
               </p>
             </motion.div>
@@ -242,11 +242,11 @@ export default function MedicalBillingPage() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="bg-white rounded-2xl p-8 shadow-lg text-center hover:shadow-2xl transition-all duration-300"
+                  className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg text-center hover:shadow-2xl transition-all duration-300"
                 >
                   <div className="text-5xl font-bold text-green-600 mb-4">{benefit.metric}</div>
-                  <div className="text-xl font-semibold text-gray-900 mb-2">{benefit.label}</div>
-                  <div className="text-gray-600">{benefit.description}</div>
+                  <div className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{benefit.label}</div>
+                  <div className="text-gray-600 dark:text-gray-400">{benefit.description}</div>
                 </motion.div>
               ))}
             </div>
@@ -254,7 +254,7 @@ export default function MedicalBillingPage() {
         </section>
 
         {/* Services List */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-white dark:bg-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -263,11 +263,11 @@ export default function MedicalBillingPage() {
               transition={{ duration: 0.6 }}
               className="text-center max-w-3xl mx-auto mb-12"
             >
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Comprehensive
                 <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"> Billing Services</span>
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-gray-600 dark:text-gray-400">
                 Full-spectrum medical billing and coding services to support your revenue cycle.
               </p>
             </motion.div>
@@ -282,7 +282,7 @@ export default function MedicalBillingPage() {
                   transition={{ delay: index * 0.05, duration: 0.4 }}
                   className="flex items-center space-x-3 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-md transition-all duration-300"
                 >
-                  <span className="text-gray-700 font-medium">{service}</span>
+                  <span className="text-gray-700 dark:text-gray-300 font-medium">{service}</span>
                 </motion.div>
               ))}
             </div>
@@ -290,22 +290,22 @@ export default function MedicalBillingPage() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-20 bg-gray-50 border-t border-gray-100">
+        <section className="py-20 bg-gray-50 dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800">
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                   Frequently Asked <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">Questions</span>
                 </h2>
               </div>
               <div className="space-y-4">
                 {faqItems.map((item, index) => (
-                  <div key={index} className="bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all duration-300 hover:border-green-300 hover:shadow-md">
+                  <div key={index} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-green-300 hover:shadow-md">
                     <button
                       onClick={() => setOpenFaq(openFaq === index ? null : index)}
                       className="w-full px-8 py-6 flex items-center justify-between text-left"
                     >
-                      <span className="text-lg font-bold text-gray-900">{item.question}</span>
+                      <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
                         <ChevronDown className={`text-green-600 transition-colors ${openFaq === index ? 'text-green-700' : ''}`} size={24} />
                       </motion.div>
@@ -313,7 +313,7 @@ export default function MedicalBillingPage() {
                     <AnimatePresence>
                       {openFaq === index && (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                          <div className="px-8 pb-8 text-gray-600 leading-relaxed border-t border-gray-100 pt-6">
+                          <div className="px-8 pb-8 text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
                             {item.answer}
                           </div>
                         </motion.div>
@@ -346,14 +346,14 @@ export default function MedicalBillingPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white text-green-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-green-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
                 >
                   <span>Request Free Assessment</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/medical"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-green-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

@@ -64,9 +64,9 @@ export default function HIPAACompliancePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
       <Navigation />
-      <main className="bg-white">
+      <main className="bg-white dark:bg-gray-900">
         {/* Hero Section */}
-        <section className="relative pt-32 pb-20 bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50 text-gray-900 overflow-hidden border-b border-gray-100">
+        <section className="relative pt-32 pb-20 bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50 text-gray-900 dark:text-gray-100 overflow-hidden border-b border-gray-100 dark:border-gray-800">
           <div className="absolute inset-0 opacity-40">
             <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl -ml-48 -mt-48"></div>
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-200 rounded-full blur-3xl -mr-48 -mb-48"></div>
@@ -82,7 +82,7 @@ export default function HIPAACompliancePage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">
                 HIPAA <span className="text-blue-600">Compliance</span>
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium">
+              <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto font-medium">
                 At Seyyone, patient confidentiality and data security are at the heart of everything we do.
                 We adhere to the highest industry standards to protect sensitive healthcare information.
               </p>
@@ -94,10 +94,10 @@ export default function HIPAACompliancePage() {
         <section className="py-24">
           <div className="container">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 uppercase tracking-wide">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6 uppercase tracking-wide">
                 Why HIPAA Compliance Matters to Us
               </h2>
-              <div className="space-y-6 text-gray-600 text-lg leading-relaxed">
+              <div className="space-y-6 text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
                 <p>
                   As a premier Healthcare KPO, Seyyone understands that the security of Personal Health Information (PHI) is critical to our clients&apos; trust. We have built our entire infrastructure and culture around a &quot;Security First&quot; approach.
                 </p>
@@ -110,25 +110,25 @@ export default function HIPAACompliancePage() {
         </section>
 
         {/* FAQ Section */}
-        <section className="py-24 bg-gray-50 border-y border-gray-100">
+        <section className="py-24 bg-gray-50 dark:bg-gray-950 border-y border-gray-100 dark:border-gray-800">
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 uppercase tracking-wide">Frequently Asked Questions</h2>
-                <p className="text-gray-600">Find answers to common questions about our business and services.</p>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4 uppercase tracking-wide">Frequently Asked Questions</h2>
+                <p className="text-gray-600 dark:text-gray-400">Find answers to common questions about our business and services.</p>
               </div>
 
               <div className="space-y-4">
                 {faqItems.map((item, index) => (
                   <div
                     key={index}
-                    className="bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all duration-300 hover:border-blue-300 hover:shadow-md"
+                    className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-blue-300 hover:shadow-md"
                   >
                     <button
                       onClick={() => setOpenFaq(openFaq === index ? null : index)}
                       className="w-full px-8 py-6 flex items-center justify-between text-left"
                     >
-                      <span className="text-lg font-bold text-gray-900">{item.question}</span>
+                      <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div
                         animate={{ rotate: openFaq === index ? 180 : 0 }}
                         transition={{ duration: 0.3 }}
@@ -144,7 +144,7 @@ export default function HIPAACompliancePage() {
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.3, ease: 'easeInOut' }}
                         >
-                          <div className="px-8 pb-8 text-gray-600 leading-relaxed border-t border-gray-100 pt-6">
+                          <div className="px-8 pb-8 text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
                             {item.answer}
                           </div>
                         </motion.div>
@@ -159,8 +159,8 @@ export default function HIPAACompliancePage() {
 
         {/* Closing CTA or Statement */}
         <section className="py-20 text-center container">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 uppercase tracking-wide">Your Trust, Our Highest Responsibility</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 uppercase tracking-wide">Your Trust, Our Highest Responsibility</h2>
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             Partner with Seyyone today and experience the peace of mind that comes with industry-leading HIPAA compliant Healthcare KPO services.
           </p>
         </section>

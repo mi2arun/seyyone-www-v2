@@ -6,7 +6,7 @@ import { Award, FileText, FileCheck, ArrowRight } from 'lucide-react'
 
 export default function TechnologyInsights() {
     return (
-        <section className="bg-gradient-to-br from-purple-50 via-white to-pink-50 py-20 relative overflow-hidden">
+        <section className="bg-gradient-to-br from-purple-50 via-white dark:via-gray-900 to-pink-50 py-20 relative overflow-hidden">
             <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
             <div className="container relative z-10">
                 <motion.div
@@ -18,10 +18,10 @@ export default function TechnologyInsights() {
                     {/* Header */}
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12">
                         <div>
-                            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">
+                            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                                 Latest Tech Insights
                             </h2>
-                            <p className="text-gray-600 text-lg">
+                            <p className="text-gray-600 dark:text-gray-400 text-lg">
                                 Stay ahead with our expert technology trends and analysis
                             </p>
                         </div>
@@ -73,20 +73,20 @@ export default function TechnologyInsights() {
                                     className="group"
                                 >
                                     <Link href={insight.href} className="block h-full">
-                                        <div className={`bg-gradient-to-br ${insight.bgGradient} border border-gray-200 rounded-2xl p-8 flex flex-col h-full hover:shadow-2xl transition-all duration-300 shadow-md`}>
+                                        <div className={`bg-gradient-to-br ${insight.bgGradient} border border-gray-200 dark:border-gray-700 rounded-2xl p-8 flex flex-col h-full hover:shadow-2xl transition-all duration-300 shadow-md`}>
                                             <div className="flex items-center space-x-4 mb-6">
                                                 <div className={`w-14 h-14 bg-gradient-to-r ${insight.gradient} rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                                                     <Icon className="text-white" size={28} />
                                                 </div>
-                                                <h3 className="text-2xl font-bold text-gray-900">{insight.title}</h3>
+                                                <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{insight.title}</h3>
                                             </div>
-                                            <p className="text-gray-700 leading-relaxed flex-grow mb-6">
+                                            <p className="text-gray-700 dark:text-gray-300 leading-relaxed flex-grow mb-6">
                                                 {insight.description}
                                             </p>
-                                            <div className="pt-6 border-t border-gray-200">
+                                            <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
                                                 <span className={`inline-flex items-center gap-2 bg-gradient-to-r ${insight.gradient} bg-clip-text text-transparent font-bold transition-all text-sm group-hover:gap-3`}>
                                                     <span>Explore {insight.title}</span>
-                                                    <ArrowRight size={16} className="text-gray-900 transition-transform group-hover:translate-x-1" />
+                                                    <ArrowRight size={16} className="text-gray-900 dark:text-gray-100 transition-transform group-hover:translate-x-1" />
                                                 </span>
                                             </div>
                                         </div>

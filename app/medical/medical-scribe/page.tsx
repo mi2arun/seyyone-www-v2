@@ -243,9 +243,9 @@ export default function MedicalScribePage() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-cyan-50 to-white dark:from-gray-950 dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-cyan-50 to-white dark:to-gray-900 dark:from-gray-950 dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-cyan-100 to-white dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute inset-0 bg-gradient-to-b from-cyan-100 to-white dark:to-gray-900 dark:from-gray-950 dark:to-gray-900" />
             <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-cyan-200 to-blue-100 dark:from-cyan-900/30 dark:to-blue-900/20 opacity-30 rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-blue-200 to-cyan-100 dark:from-blue-900/20 dark:to-cyan-900/30 opacity-30 rounded-full blur-3xl" />
           </div>
@@ -258,7 +258,7 @@ export default function MedicalScribePage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-cyan-700 dark:text-cyan-300 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/8 dark:bg-gray-900/80 dark:bg-gray-800/80 backdrop-blur-sm text-cyan-700 dark:text-cyan-300 rounded-full text-sm font-semibold mb-6 shadow-lg"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
@@ -326,7 +326,7 @@ export default function MedicalScribePage() {
         </section>
 
         {/* Service Models */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 to-cyan-50 dark:from-gray-950 dark:to-gray-900">
+        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-cyan-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -450,7 +450,7 @@ export default function MedicalScribePage() {
         </section>
 
         {/* Specialties Section */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 to-cyan-50 dark:from-gray-950 dark:to-gray-900">
+        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-cyan-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -475,14 +475,14 @@ export default function MedicalScribePage() {
                   onChange={e => setSpecialtySearch(e.target.value)}
                   placeholder="Search 40+ scribing specialties..."
                   aria-label="Search medical scribe specialties"
-                  className="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-base text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-100 dark:focus:ring-cyan-900/40 transition-all"
+                  className="w-full pl-11 pr-10 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-base text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-100 dark:focus:ring-cyan-900/40 transition-all"
                 />
                 {specialtySearch && (
                   <button
                     type="button"
                     onClick={() => setSpecialtySearch('')}
                     aria-label="Clear specialty search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-1"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200 p-1"
                   >
                     <X size={16} />
                   </button>
@@ -585,14 +585,14 @@ export default function MedicalScribePage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white text-cyan-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-cyan-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
                 >
                   <span>Start Free Trial</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/medical"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-cyan-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-cyan-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

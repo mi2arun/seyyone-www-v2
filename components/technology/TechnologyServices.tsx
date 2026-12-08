@@ -102,7 +102,7 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
   }
 
   return (
-    <section id="services" className="pt-8 pb-20 bg-gradient-to-br from-white to-purple-50">
+    <section id="services" className="pt-8 pb-20 bg-gradient-to-br from-white dark:from-gray-900 to-purple-50">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -116,12 +116,12 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
             <Code size={16} className="mr-2" />
             Technology Services
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
             Comprehensive
             <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent"> Technology</span>
             <br />Solutions Portfolio
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             From AI/ML development to cloud solutions, we deliver cutting-edge technology
             services that drive digital transformation and business growth.
           </p>
@@ -143,7 +143,7 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
                 variants={itemVariants}
                 className="group relative"
               >
-                <div className="h-full bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group-hover:border-purple-200">
+                <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group-hover:border-purple-200">
                   {/* Highlight Badge */}
                   <div className="absolute -top-3 left-6">
                     <span className={`bg-gradient-to-r ${service.gradient} text-white px-3 py-1 rounded-full text-xs font-semibold`}>
@@ -160,11 +160,11 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-4 group-hover:text-purple-600 transition-colors">
                     {service.title}
                   </h3>
 
-                  <p className="text-gray-600 mb-6 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
                     {service.description}
                   </p>
 
@@ -173,7 +173,7 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
                     {service.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center space-x-2">
                         <Zap size={14} className="text-purple-500 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">{feature}</span>
+                        <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
                       </div>
                     ))}
                   </div>
