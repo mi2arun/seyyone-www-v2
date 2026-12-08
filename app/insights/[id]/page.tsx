@@ -226,12 +226,13 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                                         <div key={rp.id} className="group">
                                             <Link href={`/insights/${rp.id}`} target={isModal ? "_parent" : "_self"} className="block">
                                                 {rp.image && (
-                                                    <div className="w-full h-32 rounded-xl overflow-hidden mb-3 bg-white dark:bg-gray-950 border border-gray-100 dark:border-gray-800">
+                                                    <div className="w-full h-32 rounded-xl overflow-hidden mb-3">
                                                         <ProtectedBlogImage
                                                             src={rp.image}
-                                                            alt={rp.title}
-                                                            className="h-full"
-                                                            imgClassName="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                                                            alt={rp.imageAlt || rp.title}
+                                                            title={rp.imageTitle || rp.title}
+                                                            className="w-full h-full"
+                                                            imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                                         />
                                                     </div>
                                                 )}
