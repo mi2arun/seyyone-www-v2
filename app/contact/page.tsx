@@ -8,6 +8,12 @@ import { useState } from 'react'
 import { FORMSPREE_CONFIG } from '@/lib/constants'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
 export default function ContactPage() {
   const [selectedService, setSelectedService] = useState('')
   const [formData, setFormData] = useState({
@@ -147,6 +153,13 @@ export default function ContactPage() {
       })
 
       if (response.ok) {
+        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', 'conversion', {
+            send_to: 'AW-978017709/rGmrCJLNh8gdEK27rdID',
+            value: 1.0,
+            currency: 'INR'
+          })
+        }
         setStatus('success')
         setFormData({
           firstName: '',
