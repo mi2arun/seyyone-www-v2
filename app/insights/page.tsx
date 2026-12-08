@@ -173,7 +173,7 @@ function InsightsContent() {
                       >
                         {/* Image */}
                         <div 
-                          className={`relative h-52 ${insight.image ? 'bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800' : `bg-gradient-to-br ${getCategoryColor(insight.category)}`} overflow-hidden cursor-pointer group/image`}
+                          className={`relative h-48 bg-gradient-to-br ${getCategoryColor(insight.category)} overflow-hidden cursor-pointer group/image`}
                           onClick={() => setPreviewInsight(insight.id)}
                         >
                           {insight.image ? (
@@ -182,7 +182,7 @@ function InsightsContent() {
                               alt={insight.imageAlt || insight.title}
                               title={insight.imageTitle || insight.title}
                               className="w-full h-full"
-                              imgClassName="w-full h-full object-contain p-1 transition-transform duration-500 group-hover/image:scale-105"
+                              imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover/image:scale-110"
                             />
                           ) : (
                             <div className="absolute inset-0 flex items-center justify-center">
@@ -197,8 +197,8 @@ function InsightsContent() {
                             </div>
                           </div>
                           {/* Category Badge */}
-                          <div className="absolute top-3 left-3 z-[2]">
-                            <span className="bg-white/95 dark:bg-gray-900/90 backdrop-blur-sm text-gray-900 dark:text-gray-100 border border-gray-200/80 dark:border-gray-700 px-3 py-1 rounded-full text-xs font-semibold uppercase shadow-sm">
+                          <div className="absolute top-4 left-4 z-[2]">
+                            <span className="bg-white dark:bg-gray-900/90 backdrop-blur-sm text-gray-900 dark:text-gray-100 px-3 py-1 rounded-full text-xs font-semibold uppercase">
                               {insight.category.replace('-', ' ')}
                             </span>
                           </div>
