@@ -55,7 +55,7 @@ export default function FaqAccordionSection({ faqs }: FaqAccordionSectionProps) 
                     className="flex-shrink-0"
                   >
                     <ChevronDown
-                      className={`text-blue-600 transition-colors ${openFaq === index ? 'text-blue-700' : ''}`}
+                      className={`text-blue-600 dark:text-blue-400 transition-colors ${openFaq === index ? 'text-blue-700 dark:text-blue-300' : ''}`}
                       size={24}
                     />
                   </motion.div>

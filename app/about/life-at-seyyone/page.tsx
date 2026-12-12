@@ -146,14 +146,14 @@ export default function LifeAtSeyyonePage() {
             <Navigation />
             <main>
                 {/* Hero Section */}
-                <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-purple-50">
+                <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
                     <div className="container relative z-10">
                         <div className="max-w-4xl mx-auto text-center">
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.5 }}
-                                className="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full"
+                                className="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full dark:bg-blue-900/40 dark:text-blue-300"
                             >
                                 <Users size={16} className="mr-2" />
                                 Join Our Family
@@ -170,7 +170,7 @@ export default function LifeAtSeyyonePage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.4, duration: 0.8 }}
-                                className="mb-0 text-xl leading-relaxed text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl font-medium"
+                                className="mb-0 text-xl leading-relaxed text-gray-700 dark:text-gray-300 bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl font-medium"
                             >
                                 Discover a culture of innovation, excellence, and collaboration.
                                 At Seyyone, we&rsquo;re not just employees; we&rsquo;re a team driven by passion.
@@ -199,7 +199,7 @@ export default function LifeAtSeyyonePage() {
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ delay: index * 0.1 }}
-                                        className="p-8 transition-all duration-300 border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 rounded-2xl shadow-md hover:bg-white dark:bg-gray-900 hover:shadow-xl group"
+                                        className="p-8 transition-all duration-300 border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 rounded-2xl shadow-md hover:bg-white dark:hover:bg-gray-900 hover:shadow-xl group"
                                     >
                                         <div className={`flex items-center justify-center mb-6 transition-all duration-300 ${classes.bg} shadow-sm w-14 h-14 rounded-xl ${classes.hoverBg} ${classes.glow} group-hover:scale-110`}>
                                             <Icon className={`${classes.text} group-hover:text-white transition-all duration-300 group-hover:scale-110`} size={28} />
@@ -234,7 +234,7 @@ export default function LifeAtSeyyonePage() {
                                     onClick={() => openLightbox(index)}
                                     className="relative overflow-hidden group rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer hover:-translate-y-1 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 flex flex-col h-[22rem]"
                                 >
-                                    <div className="relative h-48 bg-gradient-to-br from-blue-100 to-purple-100 shrink-0 overflow-hidden">
+                                    <div className="relative h-48 bg-gradient-to-br from-blue-100 to-purple-100 shrink-0 overflow-hidden dark:from-gray-950 dark:to-gray-900">
                                         <Image
                                             src={category.image}
                                             alt={category.title}
@@ -267,13 +267,13 @@ export default function LifeAtSeyyonePage() {
                             <div className="flex flex-col justify-center gap-4 sm:flex-row">
                                 <a
                                     href="/careers"
-                                    className="px-8 py-4 font-semibold text-blue-600 transition-colors bg-white dark:bg-gray-900 rounded-xl hover:bg-blue-50 dark:bg-blue-900/30"
+                                    className="px-8 py-4 font-semibold text-blue-600 transition-colors bg-white dark:bg-gray-900 rounded-xl hover:bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400"
                                 >
                                     Explore Careers
                                 </a>
                                 <a
                                     href="/contact"
-                                    className="px-8 py-4 font-semibold text-white transition-colors border-2 border-white rounded-xl hover:bg-white dark:bg-gray-900 hover:text-blue-600"
+                                    className="px-8 py-4 font-semibold text-white transition-colors border-2 border-white rounded-xl hover:bg-white hover:text-blue-600"
                                 >
                                     Contact Us
                                 </a>
@@ -297,7 +297,7 @@ export default function LifeAtSeyyonePage() {
                     >
                         <button
                             onClick={() => setActiveFolderIndex(null)}
-                            className="absolute top-6 right-6 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
+                            className="absolute top-6 right-6 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
                             title="Close Lightbox (Esc)"
                         >
                             <X size={24} />
@@ -311,7 +311,7 @@ export default function LifeAtSeyyonePage() {
                                     const folder = categories[activeFolderIndex!]
                                     setActiveImageIndex((prev) => (prev - 1 + folder.items.length) % folder.items.length)
                                 }}
-                                className="absolute left-4 md:left-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
+                                className="absolute left-4 md:left-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
                                 title="Previous Image"
                             >
                                 <ChevronLeft size={32} />
@@ -326,7 +326,7 @@ export default function LifeAtSeyyonePage() {
                                     const folder = categories[activeFolderIndex!]
                                     setActiveImageIndex((prev) => (prev + 1) % folder.items.length)
                                 }}
-                                className="absolute right-4 md:right-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
+                                className="absolute right-4 md:right-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
                                 title="Next Image"
                             >
                                 <ChevronRight size={32} />
@@ -348,7 +348,7 @@ export default function LifeAtSeyyonePage() {
                                         <motion.div
                                             animate={{ scale: [1, 1.05, 1], y: [0, -5, 0] }}
                                             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                                            className="w-20 h-20 bg-white dark:bg-gray-900/10 backdrop-blur-md rounded-full flex items-center justify-center mb-6"
+                                            className="w-20 h-20 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mb-6"
                                         >
                                             <Users size={40} className="text-blue-100" />
                                         </motion.div>
@@ -356,7 +356,7 @@ export default function LifeAtSeyyonePage() {
                                         <p className="text-blue-100 text-lg max-w-md">
                                             Presidential address and visionary leadership.
                                         </p>
-                                        <span className="mt-8 px-4 py-2 bg-white dark:bg-gray-900/20 backdrop-blur-md rounded-full text-sm font-semibold tracking-wide">
+                                        <span className="mt-8 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full text-sm font-semibold tracking-wide">
                                             Upcoming Image Upload
                                         </span>
                                     </div>

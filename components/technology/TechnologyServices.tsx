@@ -102,7 +102,7 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
   }
 
   return (
-    <section id="services" className="pt-8 pb-20 bg-gradient-to-br from-white dark:from-gray-900 to-purple-50">
+    <section id="services" className="pt-8 pb-20 bg-gradient-to-br from-white to-purple-50 dark:from-gray-900 dark:to-gray-950">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -112,7 +112,7 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-4xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-4">
+          <div className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-4 dark:bg-purple-900/40 dark:text-purple-300">
             <Code size={16} className="mr-2" />
             Technology Services
           </div>
@@ -181,7 +181,7 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   {/* CTA */}
                   <Link
                     href={service.href}
-                    className="group/btn inline-flex items-center text-purple-600 font-semibold hover:text-purple-700 transition-colors"
+                    className="group/btn inline-flex items-center text-purple-600 font-semibold hover:text-purple-700 transition-colors dark:text-purple-400 dark:hover:text-purple-300"
                   >
                     Learn More
                     <ArrowRight

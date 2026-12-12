@@ -4,15 +4,81 @@ import Navigation from '@/components/Navigation'
 
 import Footer from '@/components/Footer'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CreditCard, CheckCircle, DollarSign, Shield, TrendingUp, ArrowRight, Zap, FileText, Clock, BarChart3, ChevronDown } from 'lucide-react'
+import {
+  CreditCard,
+  CheckCircle,
+  DollarSign,
+  Shield,
+  TrendingUp,
+  ArrowRight,
+  FileText,
+  Clock,
+  BarChart3,
+  ChevronDown,
+  Lock,
+  Headphones,
+  Building2,
+  Search,
+  X
+} from 'lucide-react'
 import Link from 'next/link'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import MedicalContactModal from '@/components/medical/MedicalContactModal'
+
+const BILLING_SPECIALTIES = [
+  'Allergy & Immunology',
+  'Ambulatory Surgery Centers (ASC)',
+  'Anesthesiology',
+  'Cardiology',
+  'Chiropractic Billing',
+  'Critical Care',
+  'Dermatology',
+  'DME & Orthotics',
+  'Emergency Medicine',
+  'Endocrinology',
+  'Family Practice',
+  'Gastroenterology',
+  'General Surgery',
+  'Hematology & Oncology',
+  'Home Health & Hospice',
+  'Hospitalist Medicine',
+  'Independent Medical Examinations (IME)',
+  'Internal Medicine',
+  'Interventional Pain Management',
+  'Mental & Behavioral Health',
+  'Nephrology',
+  'Neurology',
+  'Neurosurgery',
+  'Obstetrics & Gynecology',
+  'Occupational Therapy',
+  'Ophthalmology',
+  'Optometry',
+  'Oral & Maxillofacial Surgery',
+  'Orthopedics & Sports Medicine',
+  'Otolaryngology (ENT)',
+  'Pathology & Laboratory',
+  'Pediatrics',
+  'Physical Medicine & Rehabilitation',
+  'Physical Therapy & Rehab',
+  'Plastic & Reconstructive Surgery',
+  'Podiatry',
+  'Primary Care',
+  'Psychiatry',
+  'Pulmonary Medicine',
+  'Radiology & Diagnostic Imaging',
+  'Rheumatology',
+  'Sleep Medicine',
+  'Telehealth & Remote Care',
+  'Urgent Care Clinics',
+  'Urology',
+  'Wound Care'
+]
 
 export default function MedicalBillingPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const [specialtySearch, setSpecialtySearch] = useState('')
 
   const faqItems = [
     {
@@ -38,6 +104,30 @@ export default function MedicalBillingPage() {
     {
       question: "Can you audit our historical accounts receivable (A/R)?",
       answer: "Yes, we offer comprehensive A/R recovery services. Our billing team audits outstanding claims older than 30, 60, or 90 days, identifies issues, and resubmits claims to capture previously lost revenue."
+    },
+    {
+      question: "Which EHR, PM systems, and clearinghouses do you support?",
+      answer: "Our billers and coders work inside all major EHR/PM platforms and clearinghouses including Epic, Oracle Health (Cerner), Athenahealth, eClinicalWorks, NextGen, AdvancedMD, Tebra (Kareo), Waystar, Availity, and Change Healthcare."
+    },
+    {
+      question: "What medical specialties and care settings does Seyyone bill for?",
+      answer: "We support 45+ medical and surgical specialties—including Cardiology, Orthopedics, Radiology, Dermatology, Gastroenterology, Pain Management, Behavioral Health, Urgent Care, Ambulatory Surgery Centers, and DME suppliers."
+    },
+    {
+      question: "Do you handle insurance eligibility verification and prior authorizations?",
+      answer: "Yes. Our pre-billing team verifies active policy coverage, deductibles, co-pays, and authorization requirements before visits to prevent eligibility-related denials from occurring."
+    },
+    {
+      question: "How does Seyyone protect PHI and billing data under HIPAA?",
+      answer: "All RCM workflows operate under strict HIPAA safeguards with 256-bit encrypted VPN access, multi-factor authentication, role-based permissions, zero local PHI storage, audit logging, and signed BAAs."
+    },
+    {
+      question: "How cost-effective is outsourced billing compared to an in-house RCM team?",
+      answer: "Practices typically cut administrative billing overhead by 40–50% while reducing claim denials and Days in A/R, eliminating recruiting costs, software overhead, and staff turnover disruptions."
+    },
+    {
+      question: "How quickly can Seyyone onboard our practice for medical billing?",
+      answer: "Following a free revenue cycle assessment covering your fee schedules, payer mix, and PM/EHR setup, we configure secure access, complete test claim validation, and launch full RCM support within 5 to 7 business days."
     }
   ]
 
@@ -83,6 +173,21 @@ export default function MedicalBillingPage() {
       icon: BarChart3,
       title: 'A/R Follow-up',
       description: 'Systematic accounts receivable follow-up to reduce outstanding balances and improve collection rates.'
+    },
+    {
+      icon: Lock,
+      title: 'Data Confidentiality',
+      description: 'HIPAA-compliant RCM workflows with encrypted VPN connections, audit logs, and zero local PHI retention.'
+    },
+    {
+      icon: Building2,
+      title: 'Cost-Effective RCM Coverage',
+      description: 'Lower billing staffing expenses by up to 50% compared to maintaining an expanded in-house billing department.'
+    },
+    {
+      icon: Headphones,
+      title: 'Reliable Billing Support',
+      description: 'Dedicated RCM account leads and transparent weekly KPI reporting tailored to solo practices, clinics, and ASCs.'
     }
   ]
 
@@ -100,6 +205,14 @@ export default function MedicalBillingPage() {
     'Monthly Financial Reporting',
     'Audit & Compliance Support'
   ]
+
+  const filteredSpecialties = useMemo(() => {
+    const query = specialtySearch.trim().toLowerCase()
+    if (!query) return BILLING_SPECIALTIES
+    return BILLING_SPECIALTIES.filter((specialty) =>
+      specialty.toLowerCase().includes(query)
+    )
+  }, [specialtySearch])
 
   const benefits = [
     {
@@ -128,13 +241,13 @@ export default function MedicalBillingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
       <Navigation />
-      <main>
+      <main className="overflow-x-hidden">
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-green-50 to-white dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-green-50 to-white dark:from-gray-950 dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-green-100 to-white dark:to-gray-900" />
-            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-green-200 to-emerald-100 opacity-30 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200 to-green-100 opacity-30 rounded-full blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-b from-green-100 to-white dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-green-200 to-emerald-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200 to-green-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
           </div>
 
           <div className="container relative z-10">
@@ -145,7 +258,7 @@ export default function MedicalBillingPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-green-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm text-green-700 rounded-full text-sm font-semibold mb-6 shadow-lg dark:text-green-300"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
@@ -162,9 +275,9 @@ export default function MedicalBillingPage() {
                 <span className="text-gray-900 dark:text-gray-100">Services</span>
               </h1>
 
-              <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto">
+                <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto">
                 Comprehensive revenue cycle management to maximize reimbursements and reduce claim denials.
-                Our expert billing specialists ensure faster payments and improved cash flow for your practice.
+                Backed by 20+ years of HIPAA-compliant RCM expertise, our certified billers ensure faster payments and predictable cash flow for your practice.
               </p>
 
 
@@ -201,7 +314,7 @@ export default function MedicalBillingPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300"
+                    className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700"
                   >
                     <div className="w-16 h-16 bg-gradient-to-r from-green-600 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                       <IconComponent className="text-white" size={28} />
@@ -216,7 +329,7 @@ export default function MedicalBillingPage() {
         </section>
 
         {/* Performance Metrics */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-green-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-green-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -244,7 +357,7 @@ export default function MedicalBillingPage() {
                   transition={{ delay: index * 0.1, duration: 0.6 }}
                   className="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg text-center hover:shadow-2xl transition-all duration-300"
                 >
-                  <div className="text-5xl font-bold text-green-600 mb-4">{benefit.metric}</div>
+                  <div className="text-5xl font-bold text-green-600 mb-4 dark:text-green-400">{benefit.metric}</div>
                   <div className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{benefit.label}</div>
                   <div className="text-gray-600 dark:text-gray-400">{benefit.description}</div>
                 </motion.div>
@@ -280,12 +393,98 @@ export default function MedicalBillingPage() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05, duration: 0.4 }}
-                  className="flex items-center space-x-3 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-md transition-all duration-300"
+                  className="flex items-center space-x-3 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-md transition-all duration-300 dark:from-gray-900 dark:to-gray-900 dark:border-gray-700"
                 >
+                  <CheckCircle className="text-green-600 dark:text-green-400 flex-shrink-0" size={20} />
                   <span className="text-gray-700 dark:text-gray-300 font-medium">{service}</span>
                 </motion.div>
               ))}
             </div>
+
+            <div className="mt-10 max-w-4xl mx-auto bg-gray-50 dark:bg-gray-950 border border-green-100 dark:border-gray-700 rounded-2xl p-6 text-center">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">Claims Scope &amp; Care Settings</h3>
+              <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                We manage CMS-1500, UB-04 institutional claims, Medicare/Medicaid, commercial payers, Workers&apos; Compensation, and MVA/No-Fault claims for Independent Physicians, Multi-Specialty Clinics, Urgent Care Centers, ASCs, and Hospitals.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Specialties Section */}
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-green-50 dark:from-gray-950 dark:to-gray-900">
+          <div className="container">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center max-w-3xl mx-auto mb-12"
+            >
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                Specialties &amp; Coding
+                <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent"> Expertise</span>
+              </h2>
+              <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+                Certified ICD-10, CPT, and HCPCS billing specialists across 45+ medical, surgical, and facility specialties.
+              </p>
+
+              {/* Search Filter */}
+              <div className="max-w-xl mx-auto relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                <input
+                  type="text"
+                  value={specialtySearch}
+                  onChange={(e) => setSpecialtySearch(e.target.value)}
+                  placeholder="Search billing specialties (e.g., Cardiology, Orthopedics, ASC)..."
+                  aria-label="Search medical billing specialties"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-full border border-green-200 dark:border-gray-600 bg-white dark:bg-gray-950 text-base text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                />
+                {specialtySearch && (
+                  <button
+                    type="button"
+                    onClick={() => setSpecialtySearch('')}
+                    aria-label="Clear specialty search"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                  >
+                    <X size={18} />
+                  </button>
+                )}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex flex-wrap justify-center gap-4 max-w-6xl mx-auto"
+            >
+              {filteredSpecialties.length > 0 ? (
+                filteredSpecialties.map((specialty, index) => (
+                  <motion.div
+                    key={specialty}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: Math.min(index * 0.015, 0.4), duration: 0.3 }}
+                    className="px-6 py-3 bg-white dark:bg-gray-900 rounded-full border border-green-200 dark:border-gray-700 text-base text-gray-700 dark:text-gray-300 font-medium hover:shadow-md transition-all duration-300"
+                  >
+                    {specialty}
+                  </motion.div>
+                ))
+              ) : (
+                <p className="text-base text-gray-600 dark:text-gray-400">
+                  No matching specialties found.{' '}
+                  <button
+                    type="button"
+                    onClick={() => setSpecialtySearch('')}
+                    className="text-green-600 dark:text-green-400 font-semibold hover:underline"
+                  >
+                    Show all specialties
+                  </button>
+                </p>
+              )}
+            </motion.div>
           </div>
         </section>
 
@@ -307,7 +506,7 @@ export default function MedicalBillingPage() {
                     >
                       <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                        <ChevronDown className={`text-green-600 transition-colors ${openFaq === index ? 'text-green-700' : ''}`} size={24} />
+                        <ChevronDown className={`text-green-600 transition-colors ${openFaq === index ? 'text-green-700 dark:text-green-300' : ''}`} size={24} />
                       </motion.div>
                     </button>
                     <AnimatePresence>
@@ -339,21 +538,21 @@ export default function MedicalBillingPage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 Ready to Optimize Your Revenue Cycle?
               </h2>
-              <p className="text-xl   mb-8">
+              <p className="text-xl mb-8">
                 Partner with Seyyone to reduce denials, accelerate payments, and maximize your practice revenue.
                 Get a free revenue cycle assessment today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white dark:bg-gray-900 text-green-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-green-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2 dark:text-green-400"
                 >
                   <span>Request Free Assessment</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/medical"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-green-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

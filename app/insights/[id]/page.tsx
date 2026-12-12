@@ -112,14 +112,14 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
     const prevNextNav = !isModal && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             {prevPost ? (
-                <Link href={`/insights/${prevPost.id}`} className="group flex flex-col w-full sm:w-1/2 p-4 rounded-2xl hover:bg-white dark:bg-gray-900 hover:shadow-md border border-gray-100 dark:border-gray-800 hover:border-blue-100 transition-all bg-gray-50/50 dark:bg-gray-950/50">
+                <Link href={`/insights/${prevPost.id}`} className="group flex flex-col w-full sm:w-1/2 p-4 rounded-2xl hover:bg-white dark:hover:bg-gray-900 hover:shadow-md border border-gray-100 dark:border-gray-800 hover:border-blue-100 transition-all bg-gray-50/50 dark:bg-gray-950/50">
                     <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 flex items-center uppercase tracking-wider font-semibold"><ArrowLeft className="w-3 h-3 mr-1 group-hover:-translate-x-1 transition-transform" /> Previous Post</span>
                     <span className="font-bold text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-blue-600 transition-colors">{prevPost.title}</span>
                 </Link>
             ) : <div className="w-full sm:w-1/2 p-4"></div>}
             
             {nextPost ? (
-                <Link href={`/insights/${nextPost.id}`} className="group flex flex-col items-end text-right w-full sm:w-1/2 p-4 rounded-2xl hover:bg-white dark:bg-gray-900 hover:shadow-md border border-gray-100 dark:border-gray-800 hover:border-blue-100 transition-all bg-gray-50/50 dark:bg-gray-950/50">
+                <Link href={`/insights/${nextPost.id}`} className="group flex flex-col items-end text-right w-full sm:w-1/2 p-4 rounded-2xl hover:bg-white dark:hover:bg-gray-900 hover:shadow-md border border-gray-100 dark:border-gray-800 hover:border-blue-100 transition-all bg-gray-50/50 dark:bg-gray-950/50">
                     <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 flex items-center uppercase tracking-wider font-semibold">Next Post <ArrowRight className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" /></span>
                     <span className="font-bold text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-blue-600 transition-colors">{nextPost.title}</span>
                 </Link>
@@ -147,7 +147,7 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                                 </Link>
                             )}
                             <div className="flex items-center space-x-2 mb-6">
-                                <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                                <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider dark:bg-blue-900/40 dark:text-blue-300">
                                     {post.category.replace('-', ' ')}
                                 </span>
                             </div>
@@ -157,7 +157,7 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                             <div className="flex flex-wrap items-center gap-6 text-gray-600 dark:text-gray-400 pb-4">
                                 <BlogAuthorLogo author={post.author} variant="detail" />
                                 <div className="flex items-center">
-                                    <Calendar className="w-5 h-5 mr-2 text-blue-600" />
+                                    <Calendar className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400" />
                                     <span>{post.date}</span>
                                 </div>
                             </div>
@@ -169,11 +169,13 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                 {post.image && (
                     <div className="container py-8">
                         <div className="max-w-4xl mx-auto">
-                            <div className="overflow-hidden rounded-3xl shadow-lg bg-white">
+                            <div className="overflow-hidden rounded-3xl shadow-lg bg-white dark:bg-gray-900">
                                 <ProtectedBlogImage
                                     src={post.image}
                                     alt={post.imageAlt || post.title}
                                     title={post.imageTitle || post.title}
+                                    variant="full"
+                                    priority={true}
                                     imgClassName="w-full h-auto block"
                                 />
                             </div>
@@ -203,7 +205,7 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                             {/* Tags / Topics */}
                             <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl shadow-md border border-gray-100 dark:border-gray-800">
                                 <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
-                                    <Tag className="w-5 h-5 mr-2 text-blue-600" />
+                                    <Tag className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400" />
                                     Explore Topics
                                 </h3>
                                 <div className="flex flex-wrap gap-2">
@@ -218,7 +220,7 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                             {/* Related Posts */}
                             <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl shadow-md border border-gray-100 dark:border-gray-800">
                                 <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
-                                    <BookOpen className="w-5 h-5 mr-2 text-blue-600" />
+                                    <BookOpen className="w-5 h-5 mr-2 text-blue-600 dark:text-blue-400" />
                                     Related Reads
                                 </h3>
                                 <div className="space-y-6">
@@ -231,6 +233,8 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
                                                             src={rp.image}
                                                             alt={rp.imageAlt || rp.title}
                                                             title={rp.imageTitle || rp.title}
+                                                            variant="thumb"
+                                                            priority={false}
                                                             className="w-full h-full"
                                                             imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                                         />

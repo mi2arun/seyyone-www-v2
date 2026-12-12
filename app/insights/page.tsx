@@ -68,12 +68,12 @@ function InsightsContent() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-gray-50 dark:from-gray-950 to-gray-100 dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
           {/* Office Background */}
           <div className="absolute inset-0 transition-colors duration-300">
             <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-200 dark:from-gray-900 dark:to-gray-950" />
             <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-gray-300 via-gray-250 dark:from-gray-800 dark:via-gray-900 to-transparent opacity-50" />
-            <div className="absolute left-0 top-20 w-96 h-96 bg-gradient-to-br from-sky-100 to-blue-50 dark:from-blue-900/20 dark:to-sky-900/10 opacity-30 transform skew-y-12">
+            <div className="absolute left-0 top-20 w-96 h-96 bg-gradient-to-br from-sky-100 to-blue-50 dark:from-blue-900/20 dark:to-sky-900/10 opacity-30 transform skew-y-12 dark:opacity-10">
               <div className="grid grid-cols-3 gap-4 p-4">
                 {[...Array(9)].map((_, i) => (
                   <div key={i} className="bg-white dark:bg-gray-800/30 h-24 rounded transition-colors duration-300" />
@@ -91,7 +91,7 @@ function InsightsContent() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-blue-700 dark:text-blue-400 transition-colors duration-300 rounded-full text-sm font-semibold mb-4 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm text-blue-700 dark:text-blue-400 transition-colors duration-300 rounded-full text-sm font-semibold mb-4 shadow-lg"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: "spring" }}
@@ -108,7 +108,7 @@ function InsightsContent() {
                 &amp; Resources
               </h1>
 
-              <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl mb-8">
+              <div className="max-w-3xl mx-auto bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl mb-8">
                 <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
                   Explore our collection of blogs, articles, and case studies
                   covering healthcare KPO and technology solutions.
@@ -137,7 +137,7 @@ function InsightsContent() {
                       }}
                       className={`flex items-center space-x-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 shadow-md ${activeCategory === category.id
                         ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white scale-105'
-                        : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:bg-gray-950 hover:shadow-lg'
+                        : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-950 hover:shadow-lg'
                         }`}
                     >
                       <IconComponent size={14} />
@@ -166,9 +166,9 @@ function InsightsContent() {
                     {filteredInsights.map((insight, index) => (
                       <motion.article
                         key={insight.id}
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1, duration: 0.6 }}
+                        transition={{ delay: Math.min(index, 5) * 0.06, duration: 0.45 }}
                         className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col"
                       >
                         {/* Image */}
@@ -181,6 +181,8 @@ function InsightsContent() {
                               src={insight.image}
                               alt={insight.imageAlt || insight.title}
                               title={insight.imageTitle || insight.title}
+                              variant="thumb"
+                              priority={index < 6}
                               className="w-full h-full"
                               imgClassName="w-full h-full object-cover transition-transform duration-500 group-hover/image:scale-110"
                             />
@@ -191,14 +193,14 @@ function InsightsContent() {
                           )}
                           {/* Quick View Overlay */}
                           <div className="absolute inset-0 z-[3] bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <div className="bg-white dark:bg-gray-900/20 backdrop-blur-md text-white px-4 py-2 rounded-full font-medium flex items-center space-x-2">
+                            <div className="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-full font-medium flex items-center space-x-2">
                               <Maximize2 size={16} />
                               <span>Quick View</span>
                             </div>
                           </div>
                           {/* Category Badge */}
                           <div className="absolute top-4 left-4 z-[2]">
-                            <span className="bg-white dark:bg-gray-900/90 backdrop-blur-sm text-gray-900 dark:text-gray-100 px-3 py-1 rounded-full text-xs font-semibold uppercase">
+                            <span className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm text-gray-900 dark:text-gray-100 px-3 py-1 rounded-full text-xs font-semibold uppercase">
                               {insight.category.replace('-', ' ')}
                             </span>
                           </div>
@@ -230,7 +232,7 @@ function InsightsContent() {
 
                             <Link
                               href={`/insights/${insight.id}`}
-                              className="group/btn flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors"
+                              className="group/btn flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors dark:text-blue-400 dark:hover:text-blue-300"
                             >
                               <span>Read More</span>
                               <ArrowRight
@@ -244,7 +246,7 @@ function InsightsContent() {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-3xl border border-gray-200/60 p-8 shadow-sm">
+                  <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-3xl border border-gray-200/60 p-8 shadow-sm dark:border-gray-700">
                     <BookOpen className="mx-auto text-blue-500/80 mb-6 animate-pulse" size={64} />
                     <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2 transition-colors duration-300">Content coming soon</h3>
                     <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto">We are currently curating and producing high-quality {activeCategory === 'white-papers' ? 'white papers' : activeCategory === 'case-studies' ? 'case studies' : activeCategory === 'articles' ? 'articles' : activeCategory} for you. Check back soon!</p>
@@ -275,14 +277,14 @@ function InsightsContent() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/contact"
-                  className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2 dark:text-blue-400"
                 >
                   <span>Contact Us</span>
                   <ArrowRight size={20} />
                 </Link>
                 <Link
                   href="/about"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>About Seyyone</span>
                 </Link>
@@ -314,13 +316,13 @@ function InsightsContent() {
             >
               <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50/80 dark:bg-gray-950/80 backdrop-blur-md shrink-0">
                 <div className="flex items-center space-x-3">
-                  <BookOpen className="text-blue-600" size={20} />
+                  <BookOpen className="text-blue-600 dark:text-blue-400" size={20} />
                   <span className="font-semibold text-gray-900 dark:text-gray-100 transition-colors duration-300">Quick Preview</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Link 
                     href={`/insights/${previewInsight}`}
-                    className="text-sm font-medium text-blue-600 hover:text-blue-700 bg-blue-50 dark:bg-blue-900/30 px-4 py-2 rounded-lg transition-colors flex items-center space-x-2 mr-2"
+                    className="text-sm font-medium text-blue-600 hover:text-blue-700 bg-blue-50 dark:bg-blue-900/30 px-4 py-2 rounded-lg transition-colors flex items-center space-x-2 mr-2 dark:text-blue-400 dark:hover:text-blue-300"
                   >
                     <span>Read Full Page</span>
                     <ArrowRight size={14} />

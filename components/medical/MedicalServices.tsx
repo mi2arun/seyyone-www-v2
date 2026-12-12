@@ -95,7 +95,7 @@ const MedicalServices = () => {
   }
 
   return (
-    <section id="services" className="py-20 bg-gradient-to-br from-white dark:from-gray-900 to-blue-50">
+    <section id="services" className="py-20 bg-gradient-to-br from-white to-blue-50 dark:from-gray-900 dark:to-gray-950">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -105,7 +105,7 @@ const MedicalServices = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-4xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+          <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4 dark:bg-blue-900/40 dark:text-blue-300">
             <Stethoscope size={16} className="mr-2" />
             Healthcare KPO Services
           </div>
@@ -145,10 +145,10 @@ const MedicalServices = () => {
                   </div>
 
                   {/* Icon */}
-                  <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-100 to-cyan-100 rounded-2xl mb-6 group-hover:from-blue-600 group-hover:to-cyan-600 transition-all duration-300">
+                  <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-100 to-cyan-100 rounded-2xl mb-6 group-hover:from-blue-600 group-hover:to-cyan-600 transition-all duration-300 dark:from-blue-900/40 dark:to-cyan-900/40">
                     <IconComponent
                       size={28}
-                      className="text-blue-600 group-hover:text-white transition-colors duration-300"
+                      className="text-blue-600 group-hover:text-white transition-colors duration-300 dark:text-blue-400"
                     />
                   </div>
 
@@ -174,7 +174,7 @@ const MedicalServices = () => {
                   {/* CTA */}
                   <Link
                     href={service.href}
-                    className="group/btn inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors"
+                    className="group/btn inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors dark:text-blue-400 dark:hover:text-blue-300"
                   >
                     Learn More
                     <ArrowRight

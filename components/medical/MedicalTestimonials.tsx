@@ -68,7 +68,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
 
   return (
     <>
-      <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-blue-50 border-b border-gray-100 dark:border-gray-800">
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-blue-50 border-b border-gray-100 dark:border-gray-800 dark:from-gray-950 dark:to-gray-900">
         <div className="container">
           {/* Header */}
           <motion.div
@@ -78,7 +78,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
             transition={{ duration: 0.6 }}
             className="text-center max-w-4xl mx-auto mb-16"
           >
-            <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+            <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4 dark:bg-blue-900/40 dark:text-blue-300">
               <Quote size={16} className="mr-2" />
               Client Testimonials
             </div>
@@ -110,7 +110,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   className="text-center"
                 >
                   <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-100 dark:border-gray-800">
-                    <IconComponent className="w-8 h-8 text-blue-600 mx-auto mb-4" />
+                    <IconComponent className="w-8 h-8 text-blue-600 mx-auto mb-4 dark:text-blue-400" />
                     <div className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                       {stat.number}
                     </div>
@@ -158,7 +158,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                     {testimonial.services.map((service, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium"
+                        className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium dark:bg-blue-900/40 dark:text-blue-300"
                       >
                         {service}
                       </span>
@@ -166,10 +166,10 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   </div>
 
                   {/* Results */}
-                  <div className="bg-green-50 dark:bg-green-900/30 border border-green-200 rounded-lg p-3 mb-6">
+                  <div className="bg-green-50 dark:bg-green-900/30 border border-green-200 rounded-lg p-3 mb-6 dark:border-green-800/60">
                     <div className="flex items-center space-x-2">
-                      <CheckCircle size={16} className="text-green-600" />
-                      <span className="text-sm font-semibold text-green-800">
+                      <CheckCircle size={16} className="text-green-600 dark:text-green-400" />
+                      <span className="text-sm font-semibold text-green-800 dark:text-green-200">
                         {testimonial.results}
                       </span>
                     </div>
@@ -187,7 +187,7 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       <div className="text-sm text-gray-600 dark:text-gray-400">
                         {testimonial.title}
                       </div>
-                      <div className="text-sm text-blue-600 font-medium">
+                      <div className="text-sm text-blue-600 font-medium dark:text-blue-400">
                         {testimonial.organization} • {testimonial.location}
                       </div>
                     </div>

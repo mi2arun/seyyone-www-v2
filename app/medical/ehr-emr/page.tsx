@@ -4,15 +4,56 @@ import Navigation from '@/components/Navigation'
 
 import Footer from '@/components/Footer'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Database, CheckCircle, Settings, Shield, Users, ArrowRight, Zap, RefreshCw, BookOpen, Award, ChevronDown } from 'lucide-react'
+import {
+  Database,
+  CheckCircle,
+  Shield,
+  Users,
+  ArrowRight,
+  Zap,
+  RefreshCw,
+  Award,
+  ChevronDown,
+  Lock,
+  DollarSign,
+  Headphones,
+  Search,
+  X
+} from 'lucide-react'
 import Link from 'next/link'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import MedicalContactModal from '@/components/medical/MedicalContactModal'
+
+const EHR_PLATFORMS = [
+  'Epic Systems',
+  'Oracle Health (Cerner)',
+  'athenahealth',
+  'eClinicalWorks (eCW)',
+  'NextGen Healthcare',
+  'Veradigm (Allscripts)',
+  'Meditech',
+  'Practice Fusion',
+  'Greenway Health',
+  'Tebra (Kareo)',
+  'DrChrono',
+  'AdvancedMD',
+  'ModMed (EMA)',
+  'Elation Health',
+  'SimplePractice',
+  'OpenEMR',
+  'HL7 / FHIR Interoperability',
+  'Cardiology EHR Templates',
+  'Orthopedic Chart Workflows',
+  'Primary Care & Multi-Specialty Macros',
+  'Legacy Chart Archival & Migration',
+  'Lab, Radiology & Prescription Indexing'
+]
 
 export default function EHREMRPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const [platformSearch, setPlatformSearch] = useState('')
 
   const faqItems = [
     {
@@ -38,6 +79,30 @@ export default function EHREMRPage() {
     {
       question: "Does Seyyone offer post-migration support for legacy EHR data access?",
       answer: "Yes, we support dual-system documentation and historical record access during transition periods, helping your clinic maintain administrative continuity while fully migrating to the new system."
+    },
+    {
+      question: "Do you handle HL7/FHIR integration and third-party lab or imaging interfaces?",
+      answer: "Yes. Our EHR engineers and data specialists configure bi-directional HL7 and FHIR feeds so lab panels, diagnostic imaging, referral PDFs, and demographic updates flow cleanly into patient charts."
+    },
+    {
+      question: "Can Seyyone migrate paper charts and scanned PDFs into structured EHR fields?",
+      answer: "Yes. We extract diagnoses, allergies, medication lists, immunizations, surgical histories, and problem lists from scanned charts and enter or map them cleanly into discrete EHR fields."
+    },
+    {
+      question: "Who benefits from Seyyone's EHR/EMR management services?",
+      answer: "We support Solo Practitioners, Multi-Specialty Group Practices, Outpatient Clinics, Urgent Care Centers, Behavioral Health Networks, and Hospitals undergoing EHR adoption or optimization."
+    },
+    {
+      question: "How cost-effective is outsourcing EHR data entry and chart abstraction?",
+      answer: "Practices cut administrative chart-prep expenses by 40–50% while eliminating clinician pre-charting overtime and reducing data entry errors."
+    },
+    {
+      question: "Can you audit and clean up duplicate patient charts and incomplete records?",
+      answer: "Yes. We perform systematic EHR data hygiene audits to merge duplicate MRNs, reconcile medications and problem lists, and clear pending document indexing queues."
+    },
+    {
+      question: "How quickly can Seyyone launch EHR/EMR support for our clinic?",
+      answer: "After a free EHR workflow assessment covering your platform version, VPN setup, and chart priorities, our specialists configure secure remote access and start live support within 3 to 5 business days."
     }
   ]
 
@@ -75,6 +140,26 @@ export default function EHREMRPage() {
       icon: Zap,
       title: 'Template Customization',
       description: 'Custom templates and workflows tailored to your specialty and practice requirements.'
+    },
+    {
+      icon: RefreshCw,
+      title: 'Data Migration & Interoperability',
+      description: 'Structured extraction, HL7/FHIR mapping, and quality validation during legacy-to-modern EHR transitions.'
+    },
+    {
+      icon: Lock,
+      title: 'Data Confidentiality',
+      description: 'Encrypted VPN tunneling, role-based access, multi-factor login, and zero local storage of patient charts.'
+    },
+    {
+      icon: DollarSign,
+      title: 'Cost-Effective Chart Support',
+      description: 'Lower pre-charting and data entry staffing overhead by up to 50% with dedicated remote EHR teams.'
+    },
+    {
+      icon: Headphones,
+      title: '24/7 Practice Support',
+      description: 'Reliable inbox management, lab/imaging indexing, and continuous technical assistance for busy practices.'
     }
   ]
 
@@ -111,32 +196,25 @@ export default function EHREMRPage() {
     'Improve patient care coordination'
   ]
 
-  const platforms = [
-    'Epic',
-    'Cerner',
-    'Allscripts',
-    'athenahealth',
-    'eClinicalWorks',
-    'NextGen',
-    'Meditech',
-    'Practice Fusion',
-    'Greenway Health',
-    'Kareo',
-    'DrChrono',
-    'AdvancedMD'
-  ]
+  const filteredPlatforms = useMemo(() => {
+    const query = platformSearch.trim().toLowerCase()
+    if (!query) return EHR_PLATFORMS
+    return EHR_PLATFORMS.filter((platform) =>
+      platform.toLowerCase().includes(query)
+    )
+  }, [platformSearch])
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
       <Navigation />
-      <main>
+      <main className="overflow-x-hidden">
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-indigo-50 to-white dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-indigo-50 to-white dark:from-gray-950 dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-indigo-100 to-white dark:to-gray-900" />
-            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-indigo-200 to-purple-100 opacity-30 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-200 to-indigo-100 opacity-30 rounded-full blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-b from-indigo-100 to-white dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-indigo-200 to-purple-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-200 to-indigo-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
           </div>
 
           <div className="container relative z-10">
@@ -147,13 +225,13 @@ export default function EHREMRPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-indigo-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm text-indigo-700 rounded-full text-sm font-semibold mb-6 shadow-lg dark:text-indigo-300"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
               >
                 <Database size={18} className="mr-2" />
-                Digital Health Records
+                EHR Optimization &amp; Interoperability
               </motion.div>
 
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
@@ -185,8 +263,8 @@ export default function EHREMRPage() {
               className="text-center max-w-3xl mx-auto mb-16"
             >
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-                Complete EHR/EMR
-                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent"> Support Services</span>
+                Seamless Migration, Integration
+                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent"> &amp; Chart Workflow</span>
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400">
                 End-to-end electronic health record services to streamline operations and improve patient care.
@@ -203,7 +281,7 @@ export default function EHREMRPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300"
+                    className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700"
                   >
                     <div className="w-16 h-16 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                       <IconComponent className="text-white" size={28} />
@@ -218,7 +296,7 @@ export default function EHREMRPage() {
         </section>
 
         {/* Services Section */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-indigo-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -301,6 +379,7 @@ export default function EHREMRPage() {
                       transition={{ delay: index * 0.1, duration: 0.4 }}
                       className="flex items-start space-x-3"
                     >
+                      <CheckCircle className="text-green-500 flex-shrink-0 mt-1" size={20} />
                       <span className="text-gray-700 dark:text-gray-300">{benefit}</span>
                     </motion.div>
                   ))}
@@ -312,7 +391,7 @@ export default function EHREMRPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-2xl"
+                className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-2xl dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700"
               >
                 <div className="flex items-center space-x-4 mb-6">
                   <div className="w-12 h-12 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
@@ -344,7 +423,7 @@ export default function EHREMRPage() {
         </section>
 
         {/* Supported Platforms */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-indigo-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-indigo-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -357,9 +436,32 @@ export default function EHREMRPage() {
                 Supported
                 <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent"> Platforms</span>
               </h2>
-              <p className="text-xl text-gray-600 dark:text-gray-400">
-                We work with all major EHR/EMR systems and platforms.
+              <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+                We work across all major EHR/EMR systems, interoperability standards, and specialty clinical templates.
               </p>
+
+              {/* Search Filter */}
+              <div className="max-w-xl mx-auto relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                <input
+                  type="text"
+                  value={platformSearch}
+                  onChange={(e) => setPlatformSearch(e.target.value)}
+                  placeholder="Search EHR platforms or workflows (e.g., Epic, Athena, HL7)..."
+                  aria-label="Search supported EHR platforms"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-full border border-indigo-200 dark:border-gray-600 bg-white dark:bg-gray-950 text-base text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                />
+                {platformSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setPlatformSearch('')}
+                    aria-label="Clear platform search"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                  >
+                    <X size={18} />
+                  </button>
+                )}
+              </div>
             </motion.div>
 
             <motion.div
@@ -367,20 +469,33 @@ export default function EHREMRPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto"
+              className="flex flex-wrap justify-center gap-4 max-w-6xl mx-auto"
             >
-              {platforms.map((platform, index) => (
-                <motion.div
-                  key={platform}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05, duration: 0.4 }}
-                  className="px-6 py-3 bg-white dark:bg-gray-900 rounded-full border border-indigo-200 text-gray-700 dark:text-gray-300 font-medium hover:shadow-md transition-all duration-300"
-                >
-                  {platform}
-                </motion.div>
-              ))}
+              {filteredPlatforms.length > 0 ? (
+                filteredPlatforms.map((platform, index) => (
+                  <motion.div
+                    key={platform}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: Math.min(index * 0.015, 0.4), duration: 0.3 }}
+                    className="px-6 py-3 bg-white dark:bg-gray-900 rounded-full border border-indigo-200 text-gray-700 dark:text-gray-300 font-medium hover:shadow-md transition-all duration-300 dark:border-indigo-800/60"
+                  >
+                    {platform}
+                  </motion.div>
+                ))
+              ) : (
+                <p className="text-base text-gray-600 dark:text-gray-400">
+                  No matching EHR platforms found.{' '}
+                  <button
+                    type="button"
+                    onClick={() => setPlatformSearch('')}
+                    className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
+                  >
+                    Show all platforms
+                  </button>
+                </p>
+              )}
             </motion.div>
           </div>
         </section>
@@ -403,7 +518,7 @@ export default function EHREMRPage() {
                     >
                       <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                        <ChevronDown className={`text-indigo-600 transition-colors ${openFaq === index ? 'text-indigo-700' : ''}`} size={24} />
+                        <ChevronDown className={`text-indigo-600 transition-colors ${openFaq === index ? 'text-indigo-700 dark:text-indigo-300' : ''}`} size={24} />
                       </motion.div>
                     </button>
                     <AnimatePresence>
@@ -435,21 +550,21 @@ export default function EHREMRPage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 Ready to Optimize Your EHR/EMR System?
               </h2>
-              <p className="text-xl   mb-8">
+              <p className="text-xl mb-8">
                 Partner with Seyyone for expert EHR/EMR management services that improve efficiency and enhance patient care.
                 Get a free system assessment today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white dark:bg-gray-900 text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-indigo-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2 dark:text-indigo-400"
                 >
                   <span>Request Free Assessment</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/medical"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-indigo-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-indigo-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

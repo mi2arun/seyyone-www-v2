@@ -107,7 +107,7 @@ export function GlobalSearch() {
         <input
           ref={inputRef}
           type="text"
-          className="block w-full pl-10 pr-24 py-2 border border-gray-200 dark:border-gray-700 rounded-full leading-5 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 sm:text-sm transition-colors"
+          className="block w-full pl-10 pr-24 py-2 border border-gray-200 dark:border-gray-600 rounded-full leading-5 bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 sm:text-sm transition-colors"
           placeholder="Search Seyyone..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -146,7 +146,7 @@ export function GlobalSearch() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="absolute mt-2 w-full bg-white dark:bg-gray-900 dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 dark:border-gray-700 overflow-hidden"
+            className="absolute mt-2 w-full bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden"
             id="search-results"
             role="listbox"
           >
@@ -158,8 +158,8 @@ export function GlobalSearch() {
                     id={`result-${index}`}
                     role="option"
                     aria-selected={selectedIndex === index}
-                    className={`cursor-pointer px-4 py-3 border-b border-gray-50 dark:border-gray-800 dark:border-gray-700/50 last:border-0 transition-colors ${
-                      selectedIndex === index ? 'bg-primary-50 dark:bg-gray-700' : 'hover:bg-gray-50 dark:bg-gray-950 dark:hover:bg-gray-750'
+                    className={`cursor-pointer px-4 py-3 border-b border-gray-50 dark:border-gray-700/60 last:border-0 transition-colors ${
+                      selectedIndex === index ? 'bg-primary-50 dark:bg-gray-950' : 'hover:bg-gray-50 dark:hover:bg-gray-950/70'
                     }`}
                     onClick={() => handleSelect(result)}
                   >
@@ -168,10 +168,10 @@ export function GlobalSearch() {
                         <span className="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 mb-1 block">
                           {result.category}
                         </span>
-                        <h4 className="text-sm font-medium text-gray-900 dark:text-gray-100 dark:text-gray-100">
+                        <h4 className="text-sm font-medium text-gray-900 dark:text-gray-100">
                           {result.title}
                         </h4>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 dark:text-gray-400 mt-1 line-clamp-1">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-1">
                           {result.snippet}
                         </p>
                       </div>
@@ -182,14 +182,14 @@ export function GlobalSearch() {
               </ul>
             ) : (
               <div className="px-4 py-8 text-center">
-                <Search className="h-8 w-8 text-gray-300 dark:text-gray-600 mx-auto mb-2" />
-                <p className="text-sm text-gray-500 dark:text-gray-400 dark:text-gray-400">No results found for &quot;{query}&quot;</p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Try checking for typos or using different terms.</p>
+                <Search className="h-8 w-8 text-gray-300 dark:text-gray-500 mx-auto mb-2" />
+                <p className="text-sm text-gray-500 dark:text-gray-300">No results found for &quot;{query}&quot;</p>
+                <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">Try checking for typos or using different terms.</p>
               </div>
             )}
             
             {results.length > 0 && (
-              <div className="bg-gray-50 dark:bg-gray-950 dark:bg-gray-900 px-4 py-2 border-t border-gray-100 dark:border-gray-800 dark:border-gray-700">
+              <div className="bg-gray-50 dark:bg-gray-950 px-4 py-2 border-t border-gray-100 dark:border-gray-700">
                 <button 
                   onClick={() => {
                     router.push(`/search?q=${encodeURIComponent(query)}`);

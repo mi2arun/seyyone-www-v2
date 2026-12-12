@@ -13,7 +13,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
   ]
 
   return (
-    <section className="min-h-screen flex items-center relative overflow-hidden pt-20 pb-16 bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-cyan-50">
+    <section className="min-h-screen flex items-center relative overflow-hidden pt-20 pb-16 bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
 
 
       <div className="container relative z-10">
@@ -30,7 +30,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center px-6 py-3 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold"
+              className="inline-flex items-center px-6 py-3 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold dark:bg-blue-900/40 dark:text-blue-300"
             >
               <Stethoscope size={18} className="mr-2" />
               Healthcare & Medical Services
@@ -132,7 +132,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold"
+                    className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold dark:bg-green-900/40 dark:text-green-200"
                   >
                     Secure
                   </motion.div>
@@ -145,7 +145,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       <span>Accuracy Rate</span>
                       <span>99.8%</span>
                     </div>
-                    <div className="h-2 bg-gray-200 rounded-full">
+                    <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: "99.8%" }}
@@ -160,7 +160,7 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                       <span>Processing Speed</span>
                       <span>100%</span>
                     </div>
-                    <div className="h-2 bg-gray-200 rounded-full">
+                    <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: "100%" }}
@@ -207,9 +207,9 @@ const MedicalHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
             <motion.div
               animate={{ y: [10, -10, 10] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-900 border-2 border-blue-200 p-4 rounded-2xl shadow-xl"
+              className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-900 border-2 border-blue-200 p-4 rounded-2xl shadow-xl dark:border-blue-800/60"
             >
-              <div className="text-2xl font-bold text-blue-600">50+</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">50+</div>
               <div className="text-xs text-gray-600 dark:text-gray-400">Clients</div>
             </motion.div> */}
           </motion.div>

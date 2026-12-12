@@ -66,7 +66,7 @@ export default function HIPAACompliancePage() {
       <Navigation />
       <main className="bg-white dark:bg-gray-900">
         {/* Hero Section */}
-        <section className="relative pt-32 pb-20 bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50 text-gray-900 dark:text-gray-100 overflow-hidden border-b border-gray-100 dark:border-gray-800">
+        <section className="relative pt-32 pb-20 bg-gradient-to-br from-blue-50 via-slate-50 to-indigo-50 text-gray-900 dark:text-gray-100 overflow-hidden border-b border-gray-100 dark:border-gray-800 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
           <div className="absolute inset-0 opacity-40">
             <div className="absolute top-0 left-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl -ml-48 -mt-48"></div>
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-200 rounded-full blur-3xl -mr-48 -mb-48"></div>
@@ -80,7 +80,7 @@ export default function HIPAACompliancePage() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">
-                HIPAA <span className="text-blue-600">Compliance</span>
+                HIPAA <span className="text-blue-600 dark:text-blue-400">Compliance</span>
               </h1>
               <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto font-medium">
                 At Seyyone, patient confidentiality and data security are at the heart of everything we do.
@@ -133,7 +133,7 @@ export default function HIPAACompliancePage() {
                         animate={{ rotate: openFaq === index ? 180 : 0 }}
                         transition={{ duration: 0.3 }}
                       >
-                        <ChevronDown className={`text-blue-600 transition-colors ${openFaq === index ? 'text-blue-700' : ''}`} size={24} />
+                        <ChevronDown className={`text-blue-600 transition-colors ${openFaq === index ? 'text-blue-700 dark:text-blue-300' : ''}`} size={24} />
                       </motion.div>
                     </button>
                     <AnimatePresence>

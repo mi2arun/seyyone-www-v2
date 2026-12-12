@@ -74,7 +74,7 @@ export default function FAQPage() {
             <Navigation />
             <main className="bg-white dark:bg-gray-900 min-h-screen">
                 {/* Hero Section */}
-                <section className="relative pt-40 pb-24 bg-gradient-to-br from-teal-50 via-blue-50 to-emerald-50 overflow-hidden border-b border-gray-100 dark:border-gray-800">
+                <section className="relative pt-40 pb-24 bg-gradient-to-br from-teal-50 via-blue-50 to-emerald-50 overflow-hidden border-b border-gray-100 dark:border-gray-800 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
                     <div className="absolute inset-0 opacity-40">
                         <div className="absolute top-0 left-0 w-96 h-96 bg-teal-200 rounded-full blur-3xl -ml-48 -mt-48"></div>
                         <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl -mr-48 -mb-48"></div>
@@ -89,7 +89,7 @@ export default function FAQPage() {
                         >
                             <h1 className="text-4xl md:text-6xl font-bold mb-8 text-gray-900 dark:text-gray-100 leading-tight">
                                 Frequently Asked <br />
-                                <span className="text-teal-600">Questions</span>
+                                <span className="text-teal-600 dark:text-teal-400">Questions</span>
                             </h1>
                             <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto font-medium">
                                 Everything you need to know about Seyyone&rsquo;s services, expertise, and how we help businesses grow.
@@ -122,7 +122,7 @@ export default function FAQPage() {
                                             <motion.div
                                                 animate={{ rotate: openFaq === index ? 180 : 0 }}
                                                 transition={{ duration: 0.3 }}
-                                                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${openFaq === index ? 'bg-teal-600 text-white' : 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 group-hover:bg-teal-100'
+                                                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${openFaq === index ? 'bg-teal-600 text-white' : 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 group-hover:bg-teal-100 dark:text-teal-400'
                                                     }`}
                                             >
                                                 <ChevronDown size={24} strokeWidth={2.5} />

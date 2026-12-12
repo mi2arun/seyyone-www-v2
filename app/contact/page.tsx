@@ -1,18 +1,14 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
-import { Mail, Phone, MapPin, Clock, Send, Globe, Shield, Award, Users, ArrowRight, Star } from 'lucide-react'
+import { CountryFlag } from '@/components/CountryFlag'
+import { Mail, Phone, MapPin, Clock, Send, Globe, Shield, Award, Users, ArrowRight, Star, Copy, Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { FORMSPREE_CONFIG } from '@/lib/constants'
+import { reportLeadConversion } from '@/lib/analytics'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void
-  }
-}
 
 export default function ContactPage() {
   const [selectedService, setSelectedService] = useState('')
@@ -27,6 +23,27 @@ export default function ContactPage() {
   })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
+  const [isCallModalOpen, setIsCallModalOpen] = useState(false)
+  const [copiedPhone, setCopiedPhone] = useState<string | null>(null)
+
+  const handleCallNowClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const isTouchPhone = typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent))
+    if (!isTouchPhone) {
+      e.preventDefault()
+      setIsCallModalOpen(true)
+    }
+  }
+
+  const copyPhoneNumber = async (num: string) => {
+    try {
+      await navigator.clipboard.writeText(num)
+      setCopiedPhone(num)
+      setTimeout(() => setCopiedPhone(null), 2000)
+    } catch {
+      // Clipboard fallback ignored
+    }
+  }
 
   const contactInfo: {
     icon: any;
@@ -48,13 +65,13 @@ export default function ContactPage() {
         <div className="flex flex-col space-y-1">
           <div>
             <span className="text-gray-500 dark:text-gray-400 text-sm font-normal">US: </span>
-            <a href="tel:+12144326657" className="hover:text-blue-700 transition-colors font-semibold text-blue-600">
+            <a href="tel:+12144326657" className="hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-semibold text-blue-600 dark:text-blue-400">
               +1 (214) 432-6657
             </a>
           </div>
           <div>
             <span className="text-gray-500 dark:text-gray-400 text-sm font-normal">India: </span>
-            <a href="tel:+914222310240" className="hover:text-blue-700 transition-colors font-semibold text-blue-600">
+            <a href="tel:+914222310240" className="hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-semibold text-blue-600 dark:text-blue-400">
               +91 (422) 2310240
             </a>
           </div>
@@ -89,13 +106,13 @@ export default function ContactPage() {
 
 
   const regions = [
-    { flag: '🇺🇸', country: 'USA' },
-    { flag: '🇬🇧', country: 'UK' },
-    { flag: '🇨🇦', country: 'Canada' },
-    { flag: '🇦🇺', country: 'Australia' },
-    { flag: '🇮🇪', country: 'Ireland' },
-    { flag: '🇮🇱', country: 'Israel' },
-    { flag: '🇩🇪', country: 'Germany' }
+    { country: 'USA' },
+    { country: 'UK' },
+    { country: 'Canada' },
+    { country: 'Australia' },
+    { country: 'Ireland' },
+    { country: 'Israel' },
+    { country: 'Germany' }
   ]
 
   const testimonials = [
@@ -153,13 +170,7 @@ export default function ContactPage() {
       })
 
       if (response.ok) {
-        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-          window.gtag('event', 'conversion', {
-            send_to: 'AW-978017709/rGmrCJLNh8gdEK27rdID',
-            value: 1.0,
-            currency: 'INR'
-          })
-        }
+        reportLeadConversion()
         setStatus('success')
         setFormData({
           firstName: '',
@@ -185,9 +196,9 @@ export default function ContactPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-hidden">
         {/* Enhanced Hero Section */}
-        <section className="relative overflow-hidden pt-32 pb-0 bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-purple-50">
+        <section className="relative overflow-hidden pt-32 pb-10 bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
 
 
           <div className="container relative z-10">
@@ -221,7 +232,7 @@ export default function ContactPage() {
 
 
         {/* Enhanced Contact Form & Info */}
-        <section id="contact-form" className="pt-2 pb-20 bg-white dark:bg-gray-900">
+        <section id="contact-form" className="pt-8 pb-20 bg-white dark:bg-gray-900 overflow-x-hidden">
           <div className="container">
             <div className="grid lg:grid-cols-2 gap-16">
               {/* Enhanced Contact Form */}
@@ -231,7 +242,7 @@ export default function ContactPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-purple-50 rounded-2xl p-8 shadow-xl">
+                <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950 dark:border dark:border-gray-700 rounded-2xl p-8 shadow-xl">
                   <div className="flex items-center space-x-3 mb-8">
                     <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
                       <Send className="text-white" size={24} />
@@ -247,7 +258,7 @@ export default function ContactPage() {
                       animate={{ opacity: 1, scale: 1 }}
                       className="py-12 text-center"
                     >
-                      <div className="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <div className="w-20 h-20 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center mx-auto mb-6">
                         <CheckCircle2 size={40} />
                       </div>
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Message Sent!</h3>
@@ -265,7 +276,7 @@ export default function ContactPage() {
                             name="firstName"
                             value={formData.firstName}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                             placeholder="John"
                             required
                           />
@@ -279,7 +290,7 @@ export default function ContactPage() {
                             name="lastName"
                             value={formData.lastName}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                             placeholder="Doe"
                             required
                           />
@@ -296,7 +307,7 @@ export default function ContactPage() {
                             name="email"
                             value={formData.email}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                             placeholder="john.doe@company.com"
                             required
                           />
@@ -310,7 +321,7 @@ export default function ContactPage() {
                             name="phone"
                             value={formData.phone}
                             onChange={handleInputChange}
-                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                            className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                             placeholder="+1 (555) 123-4567"
                           />
                         </div>
@@ -325,7 +336,7 @@ export default function ContactPage() {
                           name="organization"
                           value={formData.organization}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                           placeholder="Hospital, Clinic, or Company Name"
                         />
                       </div>
@@ -338,7 +349,7 @@ export default function ContactPage() {
                           name="service"
                           value={selectedService || formData.service}
                           onChange={handleInputChange}
-                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                         >
                           <option value="">Select a service</option>
                           <optgroup label="Healthcare KPO">
@@ -369,7 +380,7 @@ export default function ContactPage() {
                           value={formData.message}
                           onChange={handleInputChange}
                           rows={5}
-                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400"
                           placeholder="Tell us about your requirements, timeline, and any specific questions you have..."
                           required
                         />
@@ -379,7 +390,7 @@ export default function ContactPage() {
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
-                          className="p-4 bg-red-50 dark:bg-red-900/30 text-red-600 rounded-xl flex items-start space-x-3 text-sm"
+                          className="p-4 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-xl flex items-start space-x-3 text-sm"
                         >
                           <AlertCircle className="shrink-0" size={18} />
                           <span>{errorMessage}</span>
@@ -424,6 +435,25 @@ export default function ContactPage() {
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-8">Get in Touch</h3>
                   {contactInfo.map((info, index) => {
                     const IconComponent = info.icon
+                    const infoStyleMap: Record<string, { iconBg: string; linkText: string }> = {
+                      blue: {
+                        iconBg: 'bg-gradient-to-r from-blue-500 to-blue-600',
+                        linkText: 'text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300',
+                      },
+                      green: {
+                        iconBg: 'bg-gradient-to-r from-green-500 to-green-600',
+                        linkText: 'text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300',
+                      },
+                      purple: {
+                        iconBg: 'bg-gradient-to-r from-purple-500 to-purple-600',
+                        linkText: 'text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300',
+                      },
+                      orange: {
+                        iconBg: 'bg-gradient-to-r from-orange-500 to-orange-600',
+                        linkText: 'text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300',
+                      },
+                    }
+                    const styleTokens = infoStyleMap[info.color] || infoStyleMap.blue
                     return (
                       <motion.div
                         key={info.title}
@@ -431,9 +461,9 @@ export default function ContactPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: index * 0.1, duration: 0.6 }}
-                        className="group flex items-start space-x-4 p-6 bg-gray-50 dark:bg-gray-950 rounded-2xl hover:bg-white dark:bg-gray-900 hover:shadow-lg transition-all duration-300"
+                        className="group flex items-start space-x-4 p-6 bg-gray-50 dark:bg-gray-950 border border-transparent dark:border-gray-700 rounded-2xl hover:bg-white dark:hover:bg-gray-950/80 hover:shadow-lg transition-all duration-300"
                       >
-                        <div className={`w-14 h-14 bg-gradient-to-r from-${info.color}-500 to-${info.color}-600 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                        <div className={`w-14 h-14 ${styleTokens.iconBg} rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
                           <IconComponent size={24} className="text-white" />
                         </div>
                         <div>
@@ -441,9 +471,9 @@ export default function ContactPage() {
                             {info.title}
                           </h4>
                           {info.customRender ? info.customRender() : (
-                            <p className={`text-${info.color}-600 font-semibold mb-2`}>
+                            <p className={`${styleTokens.linkText} font-semibold mb-2`}>
                               {info.href !== '#' ? (
-                                <a href={info.href} className={`hover:text-${info.color}-700 transition-colors`}>
+                                <a href={info.href} className="transition-colors">
                                   {info.details}
                                 </a>
                               ) : (
@@ -466,7 +496,7 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.4, duration: 0.6 }}
-                  className="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-6"
+                  className="bg-gradient-to-r from-green-50 to-blue-50 border border-transparent dark:border-gray-700 rounded-2xl p-6 dark:from-gray-900 dark:to-gray-900"
                 >
                   <h4 className="font-bold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
                     <Star className="text-yellow-500 mr-2" size={20} />
@@ -516,9 +546,11 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.6 }}
-                  className="bg-white dark:bg-gray-900/20 backdrop-blur-sm p-4 rounded-2xl hover:bg-white dark:bg-gray-900/30 transition-all duration-300 text-center w-32"
+                  className="bg-white/20 backdrop-blur-sm border border-white/15 p-4 rounded-2xl hover:bg-white/30 transition-all duration-300 text-center w-32 flex flex-col items-center"
                 >
-                  <div className="text-3xl mb-3">{region.flag}</div>
+                  <div className="mb-3">
+                    <CountryFlag country={region.country} className="w-10 h-7 rounded shadow-sm ring-1 ring-white/30" />
+                  </div>
                   <div className="font-bold text-white text-base">{region.country}</div>
                 </motion.div>
               ))}
@@ -531,7 +563,7 @@ export default function ContactPage() {
               transition={{ delay: 0.8, duration: 0.6 }}
               className="text-center mt-16"
             >
-              <div className="bg-white dark:bg-gray-900/20 backdrop-blur-sm rounded-2xl p-8 max-w-4xl mx-auto">
+              <div className="bg-white/20 backdrop-blur-sm border border-white/15 rounded-2xl p-8 max-w-4xl mx-auto">
                 <h3 className="text-2xl font-bold text-white mb-4">
                   Ready to Get Started?
                 </h3>
@@ -541,15 +573,17 @@ export default function ContactPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a
-                    href="tel:+914222310240"
-                    className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center space-x-2"
+                    href="tel:+12144326657"
+                    onClick={handleCallNowClick}
+                    aria-label="Call Seyyone Now"
+                    className="bg-white text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors inline-flex items-center justify-center space-x-2"
                   >
                     <Phone size={20} />
                     <span>Call Now</span>
                   </a>
                   <a
                     href="mailto:business@seyyone.com"
-                    className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
+                    className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center space-x-2"
                   >
                     <Mail size={20} />
                     <span>Send Email</span>
@@ -565,10 +599,34 @@ export default function ContactPage() {
           <div className="container">
             <div className="flex flex-wrap justify-center items-center gap-8">
               {[
-                { icon: Shield, text: 'HIPAA Compliant', color: 'green' },
-                { icon: Award, text: '25+ Years Experience', color: 'blue' },
-                { icon: Users, text: '150+ Professionals', color: 'purple' },
-                { icon: Globe, text: 'Global Presence', color: 'orange' }
+                {
+                  icon: Shield,
+                  text: 'HIPAA Compliant',
+                  wrap: 'bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-800/60',
+                  iconCls: 'text-green-600 dark:text-green-400',
+                  labelCls: 'text-green-700 dark:text-green-300',
+                },
+                {
+                  icon: Award,
+                  text: '25+ Years Experience',
+                  wrap: 'bg-blue-50 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800/60',
+                  iconCls: 'text-blue-600 dark:text-blue-400',
+                  labelCls: 'text-blue-700 dark:text-blue-300',
+                },
+                {
+                  icon: Users,
+                  text: '150+ Professionals',
+                  wrap: 'bg-purple-50 dark:bg-purple-900/30 border-purple-200 dark:border-purple-800/60',
+                  iconCls: 'text-purple-600 dark:text-purple-400',
+                  labelCls: 'text-purple-700 dark:text-purple-300',
+                },
+                {
+                  icon: Globe,
+                  text: 'Global Presence',
+                  wrap: 'bg-orange-50 dark:bg-orange-900/30 border-orange-200 dark:border-orange-800/60',
+                  iconCls: 'text-orange-600 dark:text-orange-400',
+                  labelCls: 'text-orange-700 dark:text-orange-300',
+                },
               ].map((badge, index) => {
                 const IconComponent = badge.icon
                 return (
@@ -578,10 +636,10 @@ export default function ContactPage() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className={`flex items-center space-x-3 bg-${badge.color}-50 px-6 py-4 rounded-full border border-${badge.color}-200`}
+                    className={`flex items-center space-x-3 ${badge.wrap} px-6 py-4 rounded-full border`}
                   >
-                    <IconComponent className={`text-${badge.color}-600`} size={24} />
-                    <span className={`font-semibold text-${badge.color}-700`}>{badge.text}</span>
+                    <IconComponent className={badge.iconCls} size={24} />
+                    <span className={`font-semibold ${badge.labelCls}`}>{badge.text}</span>
                   </motion.div>
                 )
               })}
@@ -589,6 +647,112 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
+
+      {/* Desktop & Multi-Office Call Now Modal */}
+      <AnimatePresence>
+        {isCallModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              className="relative w-full max-w-md bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-2xl p-6"
+            >
+              <button
+                type="button"
+                onClick={() => setIsCallModalOpen(false)}
+                aria-label="Close call dialog"
+                className="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center shrink-0">
+                  <Phone className="text-white" size={22} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">Call Seyyone Directly</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">24/7 Healthcare &amp; IT Support Lines</p>
+                </div>
+              </div>
+
+              <div className="space-y-3 mb-5">
+                <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
+                  <div className="flex items-center space-x-3">
+                    <CountryFlag country="USA" className="w-6 h-4 rounded-[2px] shadow-sm ring-1 ring-black/10 shrink-0" />
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">US Office</div>
+                      <a href="tel:+12144326657" className="text-base font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                        +1 (214) 432-6657
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <button
+                      type="button"
+                      onClick={() => copyPhoneNumber('+1 (214) 432-6657')}
+                      className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                      title="Copy US number"
+                    >
+                      {copiedPhone === '+1 (214) 432-6657' ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
+                    </button>
+                    <a
+                      href="tel:+12144326657"
+                      className="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center space-x-1"
+                    >
+                      <Phone size={14} />
+                      <span>Call</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
+                  <div className="flex items-center space-x-3">
+                    <Globe className="text-blue-600 dark:text-blue-400 shrink-0" size={20} />
+                    <div>
+                      <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">India Delivery Center</div>
+                      <a href="tel:+914222310240" className="text-base font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                        +91 (422) 2310240
+                      </a>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <button
+                      type="button"
+                      onClick={() => copyPhoneNumber('+91 (422) 2310240')}
+                      className="p-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                      title="Copy India number"
+                    >
+                      {copiedPhone === '+91 (422) 2310240' ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
+                    </button>
+                    <a
+                      href="tel:+914222310240"
+                      className="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors inline-flex items-center space-x-1"
+                    >
+                      <Phone size={14} />
+                      <span>Call</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between text-sm">
+                <span className="text-gray-500 dark:text-gray-400">Prefer a callback?</span>
+                <a
+                  href="#contact-form"
+                  onClick={() => setIsCallModalOpen(false)}
+                  className="font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center space-x-1"
+                >
+                  <span>Request Callback</span>
+                  <ArrowRight size={14} />
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       <Footer />
     </>
   )

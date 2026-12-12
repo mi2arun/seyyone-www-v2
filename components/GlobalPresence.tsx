@@ -2,16 +2,17 @@
 
 import { motion } from 'framer-motion'
 import { Globe } from 'lucide-react'
+import { CountryFlag } from './CountryFlag'
 
 const GlobalPresence = () => {
   const regions = [
-    { flag: '🇺🇸', country: 'USA' },
-    { flag: '🇬🇧', country: 'UK' },
-    { flag: '🇨🇦', country: 'Canada' },
-    { flag: '🇦🇺', country: 'Australia' },
-    { flag: '🇮🇪', country: 'Ireland' },
-    { flag: '🇮🇱', country: 'Israel' },
-    { flag: '🇩🇪', country: 'Germany' }
+    { country: 'USA' },
+    { country: 'UK' },
+    { country: 'Canada' },
+    { country: 'Australia' },
+    { country: 'Ireland' },
+    { country: 'Israel' },
+    { country: 'Germany' }
   ]
 
   return (
@@ -40,9 +41,9 @@ const GlobalPresence = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.6 }}
-            className="flex items-center justify-center space-x-2 p-3 bg-white dark:bg-gray-900/10 rounded-lg w-32"
+            className="flex items-center justify-center space-x-2 p-3 bg-white/15 backdrop-blur-sm border border-white/15 rounded-lg w-32"
           >
-            <span className="text-xl">{region.flag}</span>
+            <CountryFlag country={region.country} className="w-6 h-4 rounded-[2px] shadow-sm ring-1 ring-white/25 shrink-0" />
             <div className="font-semibold text-sm">{region.country}</div>
           </motion.div>
         ))}

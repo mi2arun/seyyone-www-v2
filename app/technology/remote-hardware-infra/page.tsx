@@ -144,13 +144,13 @@ export default function RemoteHardwareInfraPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
       <Navigation />
-      <main>
+      <main className="overflow-x-hidden">
         {/* Hero */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-teal-50 to-white dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-teal-50 to-white dark:from-gray-950 dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-teal-100 to-white dark:to-gray-900" />
-            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-teal-200 to-green-100 opacity-30 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-green-200 to-teal-100 opacity-30 rounded-full blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-b from-teal-100 to-white dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-teal-200 to-green-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-green-200 to-teal-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
           </div>
 
           <div className="container relative z-10">
@@ -161,13 +161,13 @@ export default function RemoteHardwareInfraPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-teal-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm text-teal-700 rounded-full text-sm font-semibold mb-6 shadow-lg dark:text-teal-300"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
               >
                 <Database size={18} className="mr-2" />
-                Always On
+                24/7 Infrastructure &amp; Managed IT
               </motion.div>
 
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
@@ -199,8 +199,8 @@ export default function RemoteHardwareInfraPage() {
               className="text-center max-w-3xl mx-auto mb-16"
             >
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-                Complete Infrastructure
-                <span className="bg-gradient-to-r from-teal-600 to-green-600 bg-clip-text text-transparent"> Management</span>
+                Proactive Server Monitoring,
+                <span className="bg-gradient-to-r from-teal-600 to-green-600 bg-clip-text text-transparent"> Cloud VDI &amp; Network Security</span>
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400">
                 Comprehensive hardware infrastructure services delivered remotely with expert precision.
@@ -217,7 +217,7 @@ export default function RemoteHardwareInfraPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="bg-gradient-to-br from-teal-50 to-green-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300"
+                    className="bg-gradient-to-br from-teal-50 to-green-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700"
                   >
                     <div className="w-16 h-16 bg-gradient-to-r from-teal-600 to-green-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                       <IconComponent className="text-white" size={28} />
@@ -232,7 +232,7 @@ export default function RemoteHardwareInfraPage() {
         </section>
 
         {/* Services */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-teal-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-teal-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -324,7 +324,7 @@ export default function RemoteHardwareInfraPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="bg-gradient-to-br from-teal-50 to-green-50 rounded-2xl p-8 shadow-2xl">
+                <div className="bg-gradient-to-br from-teal-50 to-green-50 rounded-2xl p-8 shadow-2xl dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700">
                   <div className="flex items-center space-x-4 mb-6">
                     <div className="w-12 h-12 bg-gradient-to-r from-teal-600 to-green-600 rounded-xl flex items-center justify-center">
                       <Award className="text-white" size={24} />
@@ -363,7 +363,7 @@ export default function RemoteHardwareInfraPage() {
                     >
                       <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                        <ChevronDown className={`text-slate-600 transition-colors ${openFaq === index ? 'text-slate-700' : ''}`} size={24} />
+                        <ChevronDown className={`text-slate-600 transition-colors ${openFaq === index ? 'text-slate-700 dark:text-gray-300' : ''}`} size={24} />
                       </motion.div>
                     </button>
                     <AnimatePresence>
@@ -395,21 +395,21 @@ export default function RemoteHardwareInfraPage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 Ready for Always-On Infrastructure?
               </h2>
-              <p className="text-xl   mb-8">
+              <p className="text-xl mb-8">
                 Let us manage your hardware infrastructure remotely with 24/7 monitoring and expert support.
                 Get a free infrastructure assessment today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white dark:bg-gray-900 text-teal-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-teal-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2 dark:text-teal-400"
                 >
                   <span>Request Assessment</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/technology"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-teal-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-teal-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

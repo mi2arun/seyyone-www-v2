@@ -4,15 +4,67 @@ import Navigation from '@/components/Navigation'
 
 import Footer from '@/components/Footer'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Stethoscope, CheckCircle, FileCheck, Shield, Award, ArrowRight, BookOpen, AlertCircle, TrendingUp, ChevronDown } from 'lucide-react'
+import {
+  Stethoscope,
+  CheckCircle,
+  FileCheck,
+  Shield,
+  Award,
+  ArrowRight,
+  BookOpen,
+  AlertCircle,
+  TrendingUp,
+  ChevronDown,
+  Lock,
+  DollarSign,
+  Headphones,
+  Search,
+  X
+} from 'lucide-react'
 import Link from 'next/link'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import MedicalContactModal from '@/components/medical/MedicalContactModal'
+
+const PEER_REVIEW_SPECIALTIES = [
+  'Utilization Management (UM) Reviews',
+  'Medical Necessity Determinations',
+  'Pre-Authorization & Concurrent Review',
+  'Retrospective & External Appeals',
+  'Independent Medical Examination (IME) Peer Review',
+  'Workers\' Compensation Clinical Reviews',
+  'Hospital Quality Assurance & M&M',
+  'FPPE & OPPE Physician Credentialing',
+  'Auto PIP & No-Fault Claim Reviews',
+  'MCG / InterQual / ODG Guideline Audits',
+  'Cardiology & Interventional Procedures',
+  'Orthopedic & Spine Surgery',
+  'Neurology & Neurosurgery',
+  'Oncology & Radiation Therapy',
+  'Pain Management & PM&R',
+  'Emergency & Critical Care Medicine',
+  'Internal Medicine & Hospitalist Care',
+  'General & Bariatric Surgery',
+  'Behavioral Health & Psychiatry',
+  'Obstetrics & Gynecology',
+  'Gastroenterology & Endoscopy',
+  'Pediatrics & Neonatology',
+  'Pulmonary & Sleep Medicine',
+  'Radiology & Advanced Imaging',
+  'Nephrology & Dialysis',
+  'Ophthalmology',
+  'Otolaryngology (ENT)',
+  'Plastic & Reconstructive Surgery',
+  'Urology',
+  'Rheumatology',
+  'Physical & Occupational Therapy',
+  'Urgent Care & Outpatient Clinics'
+]
 
 export default function PeerReviewSummaryPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const [specialtySearch, setSpecialtySearch] = useState('')
 
   const faqItems = [
     {
@@ -38,6 +90,30 @@ export default function PeerReviewSummaryPage() {
     {
       question: "Are your peer review summaries legally defensible?",
       answer: "Yes, our reports are structured following standard regulatory guidelines and evidence-based medicine guidelines, ensuring they are robust and defensible in administrative appeals and legal proceedings."
+    },
+    {
+      question: "What clinical guidelines do you reference during medical necessity and utilization reviews?",
+      answer: "Our review summaries align with nationally recognized clinical criteria including MCG, InterQual, ODG, ACOEM, CMS LCD/NCD policies, and specialty society guidelines."
+    },
+    {
+      question: "How do peer review summaries support Independent Medical Examinations (IMEs) and workers' comp carriers?",
+      answer: "We synthesize treating notes, surgical history, conservative therapy progression, and diagnostic findings into structured clinical briefs so medical directors and IME physicians can evaluate causation, MMI, and treatment appropriateness quickly."
+    },
+    {
+      question: "Which medical specialties are covered under your peer review program?",
+      answer: "We support 30+ clinical and surgical specialties including Orthopedics, Spine Surgery, Cardiology, Neurology, Oncology, Behavioral Health, Pain Management, Emergency Medicine, Internal Medicine, and Radiology."
+    },
+    {
+      question: "Who uses Seyyone's peer review summary services?",
+      answer: "Our workflows serve Peer Review Organizations (PROs), Utilization Management companies, Health Plans, Workers' Compensation TPAs, Hospital Quality Committees, and Medical Malpractice Counsel."
+    },
+    {
+      question: "What HIPAA and security controls protect peer review case files?",
+      answer: "All case charts and clinician opinions are handled through encrypted SFTP/portal transfer, role-based access controls, multi-factor authentication, zero local storage, audit trails, and signed BAAs."
+    },
+    {
+      question: "How quickly can Seyyone onboard a peer review summary workflow?",
+      answer: "After a brief consultation on your summary template, clinical guideline references, and SLA turnaround tiers, we align dedicated medical summarizers and launch pilot cases within 2 to 3 business days."
     }
   ]
 
@@ -83,6 +159,21 @@ export default function PeerReviewSummaryPage() {
       icon: AlertCircle,
       title: 'Risk Identification',
       description: 'Early identification of potential quality issues, compliance risks, and areas for improvement.'
+    },
+    {
+      icon: Lock,
+      title: 'Data Confidentiality',
+      description: 'Strict HIPAA protocols, encrypted portal file handling, conflict-of-interest screening, and zero local PHI retention.'
+    },
+    {
+      icon: DollarSign,
+      title: 'Cost-Effective Scalability',
+      description: 'Absorb appeal surges and high-volume utilization queues while saving 40%+ versus expanding internal clinical review teams.'
+    },
+    {
+      icon: Headphones,
+      title: 'Reliable Clinical Support',
+      description: 'Dedicated team leads providing template customization, expedited 24–48hr SLAs, and consistent QA monitoring.'
     }
   ]
 
@@ -135,17 +226,25 @@ export default function PeerReviewSummaryPage() {
     'Clinical Research Quality'
   ]
 
+  const filteredSpecialties = useMemo(() => {
+    const query = specialtySearch.trim().toLowerCase()
+    if (!query) return PEER_REVIEW_SPECIALTIES
+    return PEER_REVIEW_SPECIALTIES.filter((specialty) =>
+      specialty.toLowerCase().includes(query)
+    )
+  }, [specialtySearch])
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
       <Navigation />
-      <main>
+      <main className="overflow-x-hidden">
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-teal-50 to-white dark:to-gray-900">
+        <section className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-teal-50 to-white dark:from-gray-950 dark:to-gray-900">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-teal-100 to-white dark:to-gray-900" />
-            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-teal-200 to-emerald-100 opacity-30 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200 to-teal-100 opacity-30 rounded-full blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-b from-teal-100 to-white dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-teal-200 to-emerald-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200 to-teal-100 opacity-30 rounded-full blur-3xl dark:opacity-10" />
           </div>
 
           <div className="container relative z-10">
@@ -156,13 +255,13 @@ export default function PeerReviewSummaryPage() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-900/80 backdrop-blur-sm text-teal-700 rounded-full text-sm font-semibold mb-6 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm text-teal-700 rounded-full text-sm font-semibold mb-6 shadow-lg dark:text-teal-300"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2, type: 'spring' }}
               >
                 <Stethoscope size={18} className="mr-2" />
-                Quality Assurance & Compliance
+                Utilization Review &amp; Clinical Appeals
               </motion.div>
 
               <h1 className="text-4xl md:text-6xl font-bold mb-6">
@@ -174,8 +273,8 @@ export default function PeerReviewSummaryPage() {
               </h1>
 
               <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto">
-                Expert peer review documentation and analysis for quality assurance and compliance.
-                Our board-certified physicians provide objective clinical evaluations to support quality improvement initiatives.
+                Objective clinical case summaries and medical necessity extraction for utilization management, appeals, and hospital quality assurance.
+                Backed by 20+ years of HIPAA-compliant expertise, we empower medical directors and physician reviewers with concise, decision-ready records.
               </p>
 
 
@@ -194,11 +293,11 @@ export default function PeerReviewSummaryPage() {
               className="text-center max-w-3xl mx-auto mb-16"
             >
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-                Comprehensive Peer Review
-                <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent"> Services</span>
+                Evidence-Based Medical Necessity
+                <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent"> &amp; Clinical Audits</span>
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400">
-                Expert clinical evaluation and documentation supporting healthcare quality and compliance.
+                Structured clinical extraction, guideline alignment, and defensible reporting for payers, hospitals, and PROs.
               </p>
             </motion.div>
 
@@ -212,7 +311,7 @@ export default function PeerReviewSummaryPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300"
+                    className="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700"
                   >
                     <div className="w-16 h-16 bg-gradient-to-r from-teal-600 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
                       <IconComponent className="text-white" size={28} />
@@ -227,7 +326,7 @@ export default function PeerReviewSummaryPage() {
         </section>
 
         {/* Review Types */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-teal-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-teal-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -237,8 +336,8 @@ export default function PeerReviewSummaryPage() {
               className="text-center max-w-3xl mx-auto mb-12"
             >
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-                Types of
-                <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent"> Peer Reviews</span>
+                Structured Clinical Review
+                <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent"> Programs</span>
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400">
                 Flexible peer review services tailored to your organization&apos;s quality assurance needs.
@@ -300,7 +399,8 @@ export default function PeerReviewSummaryPage() {
                       transition={{ delay: index * 0.1, duration: 0.4 }}
                       className="flex items-start space-x-3"
                     >
-                      <span className="text-gray-700 dark:text-gray-300">{benefit}</span>
+                      <CheckCircle className="text-green-500 flex-shrink-0 mt-1" size={20} />
+                      <span className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">{benefit}</span>
                     </motion.div>
                   ))}
                 </div>
@@ -311,7 +411,7 @@ export default function PeerReviewSummaryPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-8 shadow-2xl"
+                className="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl p-8 shadow-2xl dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700"
               >
                 <div className="flex items-center space-x-4 mb-6">
                   <div className="w-12 h-12 bg-gradient-to-r from-teal-600 to-emerald-600 rounded-xl flex items-center justify-center">
@@ -336,6 +436,12 @@ export default function PeerReviewSummaryPage() {
                     <div className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Confidential Process</div>
                     <div className="text-gray-600 dark:text-gray-400">HIPAA-compliant with secure peer review protections</div>
                   </div>
+                  <div className="border-t border-teal-200/70 dark:border-gray-700 pt-5">
+                    <div className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Documents &amp; Client Settings</div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                      We distill inpatient/outpatient notes, diagnostic imaging, lab panels, surgical reports, and appeal letters for PROs, Health Plans, Workers&apos; Comp TPAs, IME Groups, and Hospitals.
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             </div>
@@ -343,7 +449,7 @@ export default function PeerReviewSummaryPage() {
         </section>
 
         {/* Applications */}
-        <section className="py-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 to-teal-50">
+        <section className="py-20 bg-gradient-to-br from-gray-50 to-teal-50 dark:from-gray-950 dark:to-gray-900">
           <div className="container">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -369,12 +475,91 @@ export default function PeerReviewSummaryPage() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05, duration: 0.4 }}
-                  className="flex items-center space-x-3 p-4 bg-white dark:bg-gray-900 rounded-xl border border-teal-200 hover:shadow-md transition-all duration-300"
+                  className="flex items-center space-x-3 p-4 bg-white dark:bg-gray-900 rounded-xl border border-teal-200 hover:shadow-md transition-all duration-300 dark:border-teal-800/60"
                 >
+                  <CheckCircle className="text-teal-600 dark:text-teal-400 flex-shrink-0" size={20} />
                   <span className="text-gray-700 dark:text-gray-300 font-medium">{application}</span>
                 </motion.div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Searchable Specialties Section */}
+        <section className="py-20 bg-white dark:bg-gray-900">
+          <div className="container">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center max-w-3xl mx-auto mb-12"
+            >
+              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+                Specialty &amp; Utilization
+                <span className="bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent"> Coverage</span>
+              </h2>
+              <p className="text-xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+                Trained clinical reviewers supporting utilization management, IME assessments, and specialty peer reviews across 30+ fields.
+              </p>
+
+              {/* Search Filter */}
+              <div className="max-w-xl mx-auto relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                <input
+                  type="text"
+                  value={specialtySearch}
+                  onChange={(e) => setSpecialtySearch(e.target.value)}
+                  placeholder="Search peer review specialties (e.g., Orthopedic, Cardiology, Utilization)..."
+                  aria-label="Search peer review specialties"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-full border border-teal-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-950 text-base text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+                />
+                {specialtySearch && (
+                  <button
+                    type="button"
+                    onClick={() => setSpecialtySearch('')}
+                    aria-label="Clear specialty search"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                  >
+                    <X size={18} />
+                  </button>
+                )}
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="flex flex-wrap justify-center gap-4 max-w-6xl mx-auto"
+            >
+              {filteredSpecialties.length > 0 ? (
+                filteredSpecialties.map((specialty, index) => (
+                  <motion.div
+                    key={specialty}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: Math.min(index * 0.015, 0.4), duration: 0.3 }}
+                    className="px-6 py-3 bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-gray-950 dark:to-gray-900 rounded-full border border-teal-200 dark:border-gray-700 text-base text-gray-700 dark:text-gray-300 font-medium hover:shadow-md transition-all duration-300"
+                  >
+                    {specialty}
+                  </motion.div>
+                ))
+              ) : (
+                <p className="text-base text-gray-600 dark:text-gray-400">
+                  No matching specialties found.{' '}
+                  <button
+                    type="button"
+                    onClick={() => setSpecialtySearch('')}
+                    className="text-teal-600 dark:text-teal-400 font-semibold hover:underline"
+                  >
+                    Show all specialties
+                  </button>
+                </p>
+              )}
+            </motion.div>
           </div>
         </section>
 
@@ -396,7 +581,7 @@ export default function PeerReviewSummaryPage() {
                     >
                       <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                        <ChevronDown className={`text-teal-600 transition-colors ${openFaq === index ? 'text-teal-700' : ''}`} size={24} />
+                        <ChevronDown className={`text-teal-600 transition-colors ${openFaq === index ? 'text-teal-700 dark:text-teal-300' : ''}`} size={24} />
                       </motion.div>
                     </button>
                     <AnimatePresence>
@@ -428,21 +613,21 @@ export default function PeerReviewSummaryPage() {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 Ready to Enhance Your Quality Assurance Program?
               </h2>
-              <p className="text-xl   mb-8">
+              <p className="text-xl mb-8">
                 Partner with Seyyone for expert peer review services that support clinical excellence and regulatory compliance.
                 Request a consultation today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="bg-white dark:bg-gray-900 text-teal-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                  className="bg-white dark:bg-gray-900 text-teal-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors shadow-lg inline-flex items-center justify-center space-x-2 dark:text-teal-400"
                 >
                   <span>Request Consultation</span>
                   <ArrowRight size={20} />
                 </button>
                 <Link
                   href="/medical"
-                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-teal-600 transition-colors inline-flex items-center justify-center space-x-2"
+                  className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-teal-600 transition-colors inline-flex items-center justify-center space-x-2"
                 >
                   <span>View All Services</span>
                 </Link>

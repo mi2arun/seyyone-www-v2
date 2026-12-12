@@ -114,40 +114,82 @@ export async function GET(
   }
 
   const filename = PROTECTED_INSIGHT_IMAGE_MAP[slug]
-  const resolvedPath = path.resolve(PROTECTED_INSIGHTS_DIR, filename)
+  const parsed = path.parse(filename)
+  const requestedVariant = request.nextUrl.searchParams.get('v')?.toLowerCase() === 'thumb' ? 'thumb' : 'full'
+  const acceptsWebp = accept.includes('image/webp')
 
-  // Strict path traversal safeguard
-  if (!resolvedPath.startsWith(PROTECTED_INSIGHTS_DIR + path.sep)) {
-    return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  const candidates: Array<{ filePath: string; contentType: string; variantKey: string }> = []
+  if (acceptsWebp) {
+    if (requestedVariant === 'thumb') {
+      candidates.push({
+        filePath: path.resolve(PROTECTED_INSIGHTS_DIR, 'thumb', `${parsed.name}.webp`),
+        contentType: 'image/webp',
+        variantKey: 'thumb-webp',
+      })
+    }
+    candidates.push({
+      filePath: path.resolve(PROTECTED_INSIGHTS_DIR, 'full', `${parsed.name}.webp`),
+      contentType: 'image/webp',
+      variantKey: 'full-webp',
+    })
   }
+  candidates.push({
+    filePath: path.resolve(PROTECTED_INSIGHTS_DIR, filename),
+    contentType: 'image/png',
+    variantKey: 'orig-png',
+  })
 
-  try {
-    const fileBuffer = await fs.readFile(resolvedPath)
+  for (const candidate of candidates) {
+    // Strict path traversal safeguard
+    if (!candidate.filePath.startsWith(PROTECTED_INSIGHTS_DIR + path.sep)) {
+      continue
+    }
 
-    return new NextResponse(new Uint8Array(fileBuffer), {
-      status: 200,
-      headers: {
-        'Content-Type': 'image/png',
-        'Content-Length': String(fileBuffer.byteLength),
+    try {
+      const stat = await fs.stat(candidate.filePath)
+      if (!stat.isFile()) continue
+
+      const etag = `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}-${candidate.variantKey}"`
+      const baseHeaders: Record<string, string> = {
+        'Content-Type': candidate.contentType,
         'Content-Disposition': 'inline',
-        'Cache-Control': 'private, no-store, max-age=0, must-revalidate',
-        'Pragma': 'no-cache',
+        'ETag': etag,
+        'Cache-Control': 'private, max-age=604800, stale-while-revalidate=2592000',
         'X-Content-Type-Options': 'nosniff',
         'X-Robots-Tag': 'noindex, noimageindex, noarchive',
         'Cross-Origin-Resource-Policy': 'same-origin',
-        'Vary': 'Referer, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site',
-      },
-    })
-  } catch {
-    return NextResponse.json(
-      { error: 'Protected image asset unavailable' },
-      {
-        status: 404,
-        headers: {
-          'Cache-Control': 'no-store, max-age=0',
-          'X-Content-Type-Options': 'nosniff',
-        },
+        'Vary': 'Accept, Referer, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site',
       }
-    )
+
+      const ifNoneMatch = request.headers.get('if-none-match')
+      if (ifNoneMatch && ifNoneMatch.split(',').some((tag) => tag.trim() === etag || tag.trim() === '*')) {
+        return new NextResponse(null, {
+          status: 304,
+          headers: baseHeaders,
+        })
+      }
+
+      const fileBuffer = await fs.readFile(candidate.filePath)
+      return new NextResponse(new Uint8Array(fileBuffer), {
+        status: 200,
+        headers: {
+          ...baseHeaders,
+          'Content-Length': String(fileBuffer.byteLength),
+        },
+      })
+    } catch {
+      // Try next fallback candidate
+    }
   }
+
+  return NextResponse.json(
+    { error: 'Protected image asset unavailable' },
+    {
+      status: 404,
+      headers: {
+        'Cache-Control': 'no-store, max-age=0',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    }
+  )
 }

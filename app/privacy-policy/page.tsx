@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
             <Navigation />
             <main className="bg-white dark:bg-gray-900 min-h-screen">
                 {/* Hero Section */}
-                <section className="relative pt-40 pb-20 bg-gradient-to-br from-slate-50 via-blue-50/20 to-slate-50 overflow-hidden border-b border-gray-100 dark:border-gray-800">
+                <section className="relative pt-40 pb-20 bg-gradient-to-br from-slate-50 via-blue-50/20 to-slate-50 overflow-hidden border-b border-gray-100 dark:border-gray-800 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
                     <div className="container relative z-10 text-center">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
                             className="max-w-4xl mx-auto"
                         >
                             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900 dark:text-gray-100 leading-tight">
-                                Privacy <span className="text-blue-600">Policy</span>
+                                Privacy <span className="text-blue-600 dark:text-blue-400">Policy</span>
                             </h1>
                             <p className="text-xl text-gray-600 dark:text-gray-400 font-medium">
                                 Last updated: May 17, 2025
@@ -192,9 +192,9 @@ export default function PrivacyPolicyPage() {
                                     <div className="pl-0 md:pl-6 space-y-4">
                                         <p>If you have any questions about this Privacy Policy or our privacy practices, please contact us at:</p>
                                         <div className="space-y-2">
-                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Email:</span> <a href="mailto:privacy@seyyone.com" className="text-blue-600 hover:underline">privacy@seyyone.com</a></p>
+                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Email:</span> <a href="mailto:privacy@seyyone.com" className="text-blue-600 hover:underline dark:text-blue-400">privacy@seyyone.com</a></p>
                                             <p><span className="font-bold text-gray-900 dark:text-gray-100">Address:</span> 73, Anna Nagar, Ramanathapuram, Coimbatore-641045. TN, India</p>
-                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Phone:</span> <a href="tel:+914222310240" className="text-blue-600 hover:underline">+91 (422) 2310240</a></p>
+                                            <p><span className="font-bold text-gray-900 dark:text-gray-100">Phone:</span> <a href="tel:+914222310240" className="text-blue-600 hover:underline dark:text-blue-400">+91 (422) 2310240</a></p>
                                         </div>
                                     </div>
                                 </div>

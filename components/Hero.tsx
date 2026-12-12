@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
+import { CountryFlag } from './CountryFlag'
 
 const Hero = () => {
   const titleControls = useAnimation()
@@ -264,9 +265,9 @@ const Hero = () => {
                   ease: "easeInOut"
                 }}
               >
-                <div className="bg-blue-100/60 px-4 py-2 rounded-lg relative">
+                <div className="bg-blue-100/60 px-4 py-2 rounded-lg relative dark:bg-blue-900/40">
                   <motion.div
-                    className="text-xs text-blue-600/80 font-medium"
+                    className="text-xs text-blue-600/80 font-medium dark:text-blue-400"
                     animate={{
                       opacity: [0, 1, 1, 0]
                     }}
@@ -311,7 +312,7 @@ const Hero = () => {
                     delay: 3
                   }}
                 >
-                  <div className="bg-green-100/60 px-3 py-2 rounded text-xs text-green-600/80 font-mono">
+                  <div className="bg-green-100/60 px-3 py-2 rounded text-xs text-green-600/80 font-mono dark:bg-green-900/40 dark:text-green-400">
                     BP: 120/80 mmHg
                   </div>
                 </motion.div>
@@ -804,7 +805,7 @@ const Hero = () => {
                     delay: 2
                   }}
                 >
-                  <div className="bg-green-100/60 px-2 py-1 rounded text-xs text-green-600/80 font-mono">
+                  <div className="bg-green-100/60 px-2 py-1 rounded text-xs text-green-600/80 font-mono dark:bg-green-900/40 dark:text-green-400">
                     200 OK
                   </div>
                 </motion.div>
@@ -882,7 +883,7 @@ const Hero = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2, duration: 0.6, ease: "backOut" }}
-                className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-100 to-primary-50 text-primary-700 rounded-full text-sm font-semibold border border-primary-200 shadow-lg"
+                className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-100 to-primary-50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-semibold border border-primary-200 dark:border-primary-800/60 shadow-lg dark:from-gray-950 dark:to-gray-900"
               >
                 <motion.div
                   animate={{ rotate: 360 }}
@@ -953,34 +954,50 @@ const Hero = () => {
                     For over 25 years, Seyyone has been delivering innovative solutions in{' '}
                     <motion.span
                       initial={{ backgroundColor: "transparent" }}
-                      animate={{ backgroundColor: ["transparent", "#e0f2fe", "transparent"] }}
+                      animate={{
+                        backgroundColor: isDark
+                          ? ["transparent", "rgba(30, 58, 138, 0.45)", "transparent"]
+                          : ["transparent", "#e0f2fe", "transparent"]
+                      }}
                       transition={{ delay: 2, duration: 2, repeat: Infinity }}
-                      className="py-1 rounded font-semibold text-blue-700"
+                      className="px-1 py-0.5 rounded font-semibold text-blue-700 dark:text-blue-300"
                     >
                       Healthcare KPO
                     </motion.span>{' '}
                     and{' '}
                     <motion.span
                       initial={{ backgroundColor: "transparent" }}
-                      animate={{ backgroundColor: ["transparent", "#fdf4ff", "transparent"] }}
+                      animate={{
+                        backgroundColor: isDark
+                          ? ["transparent", "rgba(88, 28, 135, 0.45)", "transparent"]
+                          : ["transparent", "#fdf4ff", "transparent"]
+                      }}
                       transition={{ delay: 2.3, duration: 2, repeat: Infinity }}
-                      className="py-1 rounded font-semibold text-purple-700"
+                      className="px-1 py-0.5 rounded font-semibold text-purple-700 dark:text-purple-300"
                     >
                       Software Development
                     </motion.span>{' '}
                     to clients worldwide. Our{' '}
                     <motion.span
                       initial={{ backgroundColor: "transparent" }}
-                      animate={{ backgroundColor: ["transparent", "#dcfce7", "transparent"] }}
+                      animate={{
+                        backgroundColor: isDark
+                          ? ["transparent", "rgba(20, 83, 45, 0.45)", "transparent"]
+                          : ["transparent", "#dcfce7", "transparent"]
+                      }}
                       transition={{ delay: 2.6, duration: 2, repeat: Infinity }}
-                      className="py-1 rounded font-semibold text-green-700"
+                      className="px-1 py-0.5 rounded font-semibold text-green-700 dark:text-green-300"
                     >
                       HIPAA-compliant services
                     </motion.span>{' '}
                     and cutting-edge technology solutions help businesses achieve operational excellence.{' '}
                     Trusted by{' '}
                     <motion.span
-                      animate={{ color: ["#6b7280", "#0ea5e9", "#6b7280"] }}
+                      animate={{
+                        color: isDark
+                          ? ["#cbd5e1", "#38bdf8", "#cbd5e1"]
+                          : ["#6b7280", "#0ea5e9", "#6b7280"]
+                      }}
                       transition={{ duration: 3, repeat: Infinity }}
                       className="font-bold"
                     >
@@ -988,7 +1005,11 @@ const Hero = () => {
                     </motion.span>{' '}
                     and{' '}
                     <motion.span
-                      animate={{ color: ["#6b7280", "#9333ea", "#6b7280"] }}
+                      animate={{
+                        color: isDark
+                          ? ["#cbd5e1", "#c084fc", "#cbd5e1"]
+                          : ["#6b7280", "#9333ea", "#6b7280"]
+                      }}
                       transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
                       className="font-bold"
                     >
@@ -996,7 +1017,11 @@ const Hero = () => {
                     </motion.span>{' '}
                     across{' '}
                     <motion.span
-                      animate={{ color: ["#6b7280", "#059669", "#6b7280"] }}
+                      animate={{
+                        color: isDark
+                          ? ["#cbd5e1", "#34d399", "#cbd5e1"]
+                          : ["#6b7280", "#059669", "#6b7280"]
+                      }}
                       transition={{ duration: 3, repeat: Infinity, delay: 1 }}
                       className="font-bold"
                     >
@@ -1010,7 +1035,7 @@ const Hero = () => {
                     <Link href="/medical" className="block h-full">
                       <motion.div
                         whileHover={{ scale: 1.02, y: -2 }}
-                        className="h-full bg-gradient-to-br from-blue-50 to-cyan-50 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl lg:rounded-2xl border border-blue-100 hover:border-blue-200 transition-all duration-300 flex flex-col"
+                        className="h-full bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-gray-900 dark:to-gray-900 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl lg:rounded-2xl border border-blue-100 dark:border-gray-700 hover:border-blue-200 dark:hover:border-blue-500 transition-all duration-300 flex flex-col"
                       >
                         <div className="flex items-center space-x-3 mb-3">
                           <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center">
@@ -1018,22 +1043,22 @@ const Hero = () => {
                           </div>
                           <div>
                             <h3 className="text-base sm:text-lg font-bold text-blue-900 dark:text-blue-100 leading-tight">Healthcare KPO</h3>
-                            <p className="text-[10px] sm:text-xs font-semibold text-blue-600 uppercase tracking-wider">HIPAA Compliant Services</p>
+                            <p className="text-[10px] sm:text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">HIPAA Compliant Services</p>
                           </div>
                         </div>
-                        <p className="text-xs sm:text-sm text-blue-700 leading-relaxed mb-3 flex-grow">
+                        <p className="text-xs sm:text-sm text-blue-700 dark:text-gray-300 leading-relaxed mb-3 flex-grow">
                           Medical record summarization, medical scribe, billing, peer review, APS summary, transcription & EHR/EMR support.
                         </p>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <Shield size={14} className="text-green-600" />
-                            <span className="text-xs font-semibold text-green-700">98.8% Accuracy</span>
+                            <Shield size={14} className="text-green-600 dark:text-green-400" />
+                            <span className="text-xs font-semibold text-green-700 dark:text-green-400">98.8% Accuracy</span>
                           </div>
                           <motion.div
                             animate={{ x: [0, 5, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
                           >
-                            <ArrowRight size={14} className="text-blue-600 sm:w-4 sm:h-4" />
+                            <ArrowRight size={14} className="text-blue-600 dark:text-blue-400 sm:w-4 sm:h-4" />
                           </motion.div>
                         </div>
                       </motion.div>
@@ -1041,30 +1066,30 @@ const Hero = () => {
                     <Link href="/technology" className="block h-full">
                       <motion.div
                         whileHover={{ scale: 1.02, y: -2 }}
-                        className="h-full bg-gradient-to-br from-purple-50 to-pink-50 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl lg:rounded-2xl border border-purple-100 hover:border-purple-200 transition-all duration-300 flex flex-col"
+                        className="h-full bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-900 dark:to-gray-900 p-3 sm:p-4 lg:p-6 rounded-lg sm:rounded-xl lg:rounded-2xl border border-purple-100 dark:border-gray-700 hover:border-purple-200 dark:hover:border-purple-500 transition-all duration-300 flex flex-col"
                       >
                         <div className="flex items-center space-x-3 mb-3">
                           <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
                             <Brain className="text-white" size={20} />
                           </div>
                           <div>
-                            <h3 className="text-base sm:text-lg font-bold text-purple-900 leading-tight">Technology Solutions</h3>
-                            <p className="text-[10px] sm:text-xs font-semibold text-purple-600 uppercase tracking-wider">Software, Cloud & AI Services</p>
+                            <h3 className="text-base sm:text-lg font-bold text-purple-900 dark:text-purple-100 leading-tight">Technology Solutions</h3>
+                            <p className="text-[10px] sm:text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider">Software, Cloud & AI Services</p>
                           </div>
                         </div>
-                        <p className="text-xs sm:text-sm text-purple-700 leading-relaxed mb-3 flex-grow">
+                        <p className="text-xs sm:text-sm text-purple-700 dark:text-gray-300 leading-relaxed mb-3 flex-grow">
                           Software services, cloud solutions, AI/ML, mobile solutions, talent management, remote hardware & analytics.
                         </p>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
-                            <Code size={14} className="text-purple-600" />
-                            <span className="text-xs font-semibold text-purple-700">100+ Projects</span>
+                            <Code size={14} className="text-purple-600 dark:text-purple-400" />
+                            <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">100+ Projects</span>
                           </div>
                           <motion.div
                             animate={{ x: [0, 5, 0] }}
                             transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
                           >
-                            <ArrowRight size={14} className="text-purple-600 sm:w-4 sm:h-4" />
+                            <ArrowRight size={14} className="text-purple-600 dark:text-purple-400 sm:w-4 sm:h-4" />
                           </motion.div>
                         </div>
                       </motion.div>
@@ -1090,10 +1115,10 @@ const Hero = () => {
                     label: 'HIPAA Compliant',
                     icon: Shield,
                     bg: 'bg-green-50 dark:bg-green-900/30',
-                    border: 'border-green-200',
-                    text: 'text-green-700',
-                    hoverText: 'group-hover:text-green-800',
-                    iconColor: 'text-green-600',
+                    border: 'border-green-200 dark:border-green-800/60',
+                    text: 'text-green-700 dark:text-green-300',
+                    hoverText: 'group-hover:text-green-800 dark:group-hover:text-green-200',
+                    iconColor: 'text-green-600 dark:text-green-400',
                     anim: { rotate: [0, 360] },
                     delay: 3.4
                   },
@@ -1101,10 +1126,10 @@ const Hero = () => {
                     label: '25+ Years Experience',
                     icon: Award,
                     bg: 'bg-purple-50 dark:bg-purple-900/30',
-                    border: 'border-purple-200',
-                    text: 'text-purple-700',
-                    hoverText: 'group-hover:text-purple-800',
-                    iconColor: 'text-purple-600',
+                    border: 'border-purple-200 dark:border-purple-800/60',
+                    text: 'text-purple-700 dark:text-purple-300',
+                    hoverText: 'group-hover:text-purple-800 dark:group-hover:text-purple-200',
+                    iconColor: 'text-purple-600 dark:text-purple-400',
                     anim: { y: [0, -4, 0], rotate: [0, 10, -10, 0] },
                     delay: 3.6
                   },
@@ -1112,32 +1137,32 @@ const Hero = () => {
                     label: '160+ Global Clients',
                     icon: Users,
                     bg: 'bg-orange-50 dark:bg-orange-900/30',
-                    border: 'border-orange-200',
-                    text: 'text-orange-700',
-                    hoverText: 'group-hover:text-orange-800',
-                    iconColor: 'text-orange-600',
+                    border: 'border-orange-200 dark:border-orange-800/60',
+                    text: 'text-orange-700 dark:text-orange-300',
+                    hoverText: 'group-hover:text-orange-800 dark:group-hover:text-orange-200',
+                    iconColor: 'text-orange-600 dark:text-orange-400',
                     anim: { scale: [1, 1.15, 1], rotate: [0, 5, -5, 0] },
                     delay: 3.8
                   },
                   {
                     label: '150+ Team Members',
                     icon: Briefcase,
-                    bg: 'bg-cyan-50',
-                    border: 'border-cyan-200',
-                    text: 'text-cyan-700',
-                    hoverText: 'group-hover:text-cyan-800',
-                    iconColor: 'text-cyan-600',
+                    bg: 'bg-cyan-50 dark:bg-cyan-900/30',
+                    border: 'border-cyan-200 dark:border-cyan-800/60',
+                    text: 'text-cyan-700 dark:text-cyan-300',
+                    hoverText: 'group-hover:text-cyan-800 dark:group-hover:text-cyan-200',
+                    iconColor: 'text-cyan-600 dark:text-cyan-400',
                     anim: { translateY: [0, -3, 0], scale: [1, 1.1, 1] },
                     delay: 4.0
                   },
                   {
                     label: '12K+ Projects Delivered',
                     icon: Rocket,
-                    bg: 'bg-pink-50',
-                    border: 'border-pink-200',
-                    text: 'text-pink-700',
-                    hoverText: 'group-hover:text-pink-800',
-                    iconColor: 'text-pink-600',
+                    bg: 'bg-pink-50 dark:bg-pink-900/30',
+                    border: 'border-pink-200 dark:border-pink-800/60',
+                    text: 'text-pink-700 dark:text-pink-300',
+                    hoverText: 'group-hover:text-pink-800 dark:group-hover:text-pink-200',
+                    iconColor: 'text-pink-600 dark:text-pink-400',
                     anim: { scale: [1, 1.1, 1], rotate: [0, 20, -20, 0] },
                     delay: 4.2
                   }
@@ -1179,7 +1204,7 @@ const Hero = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="bg-gradient-to-br from-blue-50 via-white dark:via-gray-900 to-cyan-50 rounded-2xl shadow-xl p-6 sm:p-8 border border-blue-100 backdrop-blur-sm"
+                  className="bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950 rounded-2xl shadow-xl p-6 sm:p-8 border border-blue-100 dark:border-gray-700 backdrop-blur-sm"
                 >
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center space-x-4">
@@ -1188,14 +1213,14 @@ const Hero = () => {
                       </div>
                       <div>
                         <h3 className="font-bold text-2xl text-blue-900 dark:text-blue-100">Healthcare KPO</h3>
-                        <p className="text-sm text-blue-600 font-medium tracking-wide uppercase">HIPAA Compliant Services</p>
+                        <p className="text-sm text-blue-600 dark:text-blue-400 font-medium tracking-wide uppercase">HIPAA Compliant Services</p>
                       </div>
                     </div>
                     <div className="hidden sm:block">
                       <motion.div
                         animate={{ scale: [1, 1.05, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
-                        className="px-4 py-2 bg-green-50 dark:bg-green-900/30 text-green-700 rounded-xl text-sm font-bold border border-green-100 shadow-sm flex items-center space-x-2"
+                        className="px-4 py-2 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-xl text-sm font-bold border border-green-100 dark:border-green-800/60 shadow-sm flex items-center space-x-2"
                       >
                         <CheckCircle size={16} />
                         <span>99.8% Accuracy</span>
@@ -1257,18 +1282,18 @@ const Hero = () => {
                             className="group relative h-full"
                           >
                             <Link href={service.href} className="block h-full">
-                              <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group-hover:border-blue-200 flex flex-col">
+                              <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 group-hover:border-blue-200 dark:group-hover:border-blue-500 flex flex-col">
                                 {/* Content */}
-                                <h4 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-2 group-hover:text-blue-600 transition-colors">
+                                <h4 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                   {service.name}
                                 </h4>
 
-                                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed line-clamp-2">
+                                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed line-clamp-2">
                                   {service.summary}
                                 </p>
 
                                 {/* Points */}
-                                <div className="mt-auto space-y-1.5 border-t border-blue-50 pt-3">
+                                <div className="mt-auto space-y-1.5 border-t border-blue-50 dark:border-gray-700 pt-3">
                                   {service.points.map((point) => (
                                     <div key={point} className="flex items-center space-x-2">
                                       <span className="w-1.5 h-1.5 bg-blue-500 rounded-full shrink-0" />
@@ -1290,7 +1315,7 @@ const Hero = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="bg-gradient-to-br from-purple-50 via-white dark:via-gray-900 to-pink-50 rounded-2xl shadow-xl p-6 sm:p-8 border border-purple-100 backdrop-blur-sm"
+                  className="bg-gradient-to-br from-purple-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950 rounded-2xl shadow-xl p-6 sm:p-8 border border-purple-100 dark:border-gray-700 backdrop-blur-sm"
                 >
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex items-center space-x-4">
@@ -1298,15 +1323,15 @@ const Hero = () => {
                         <Brain className="text-white" size={24} />
                       </div>
                       <div>
-                        <h3 className="font-bold text-2xl text-purple-900">Technology Solutions</h3>
-                        <p className="text-sm text-purple-600 font-medium tracking-wide uppercase">Software, Cloud & AI Services</p>
+                        <h3 className="font-bold text-2xl text-purple-900 dark:text-purple-100">Technology Solutions</h3>
+                        <p className="text-sm text-purple-600 dark:text-purple-400 font-medium tracking-wide uppercase">Software, Cloud & AI Services</p>
                       </div>
                     </div>
                     <div className="hidden sm:block">
                       <motion.div
                         animate={{ scale: [1, 1.05, 1] }}
                         transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                        className="px-4 py-2 bg-orange-50 dark:bg-orange-900/30 text-orange-700 rounded-xl text-sm font-bold border border-orange-100 shadow-sm flex items-center space-x-2"
+                        className="px-4 py-2 bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-xl text-sm font-bold border border-orange-100 dark:border-orange-800/60 shadow-sm flex items-center space-x-2"
                       >
                         <Sparkles size={16} />
                         <span>100+ Projects</span>
@@ -1366,15 +1391,15 @@ const Hero = () => {
                         className="group relative h-full"
                       >
                         <Link href={service.href} className="block h-full">
-                          <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-800 group-hover:border-purple-200 flex flex-col">
+                          <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 group-hover:border-purple-200 dark:group-hover:border-purple-500 flex flex-col">
                             {/* Content */}
-                            <h4 className="text-lg font-bold text-purple-900 mb-2 group-hover:text-purple-600 transition-colors">
+                            <h4 className="text-lg font-bold text-purple-900 dark:text-purple-100 mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                               {service.name}
                             </h4>
-                            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 leading-relaxed">
+                            <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 line-clamp-2 leading-relaxed">
                               {service.summary}
                             </p>
-                            <div className="mt-auto space-y-1.5 border-t border-purple-50 pt-3">
+                            <div className="mt-auto space-y-1.5 border-t border-purple-50 dark:border-gray-700 pt-3">
                               {service.points.map((point) => (
                                 <div key={point} className="flex items-center space-x-2">
                                   <span className="w-1.5 h-1.5 bg-purple-500 rounded-full shrink-0" />
@@ -1396,7 +1421,7 @@ const Hero = () => {
       </section>
 
       {/* Our Clients & EMRs Section - Separate */}
-      <section className="bg-gradient-to-b from-gray-50 dark:from-gray-950 to-gray-100 py-16">
+      <section className="bg-gradient-to-b from-gray-50 to-gray-100 py-16 dark:from-gray-950 dark:to-gray-950">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1414,10 +1439,13 @@ const Hero = () => {
             </div>
 
             {/* Marquee Container */}
-            <div className="relative overflow-hidden py-4">
-              {/* Gradient Overlays */}
-              <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 dark:from-gray-950 to-transparent z-10"></div>
-              <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-100 to-transparent z-10"></div>
+            <div
+              className="relative overflow-hidden py-4"
+              style={{
+                maskImage: 'linear-gradient(to right, transparent, black 96px, black calc(100% - 96px), transparent)',
+                WebkitMaskImage: 'linear-gradient(to right, transparent, black 96px, black calc(100% - 96px), transparent)',
+              }}
+            >
 
               {/* Single Marquee Row - Right to Left */}
               <div className="flex space-x-8 animate-marquee">
@@ -1437,7 +1465,7 @@ const Hero = () => {
                     ].map((client, idx) => (
                       <div
                         key={`${setIndex}-${idx}`}
-                        className="flex items-center justify-center w-52 h-32 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-lg transition-shadow p-5"
+                        className="flex items-center justify-center w-52 h-32 bg-white dark:bg-white/95 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-md hover:shadow-lg transition-shadow p-5"
                       >
                         <Image
                           src={client.img}
@@ -1582,13 +1610,13 @@ const Hero = () => {
 
             <div className="hidden md:flex flex-wrap justify-center gap-4">
               {[
-                { name: 'USA', flag: '🇺🇸' },
-                { name: 'UK', flag: '🇬🇧' },
-                { name: 'Canada', flag: '🇨🇦' },
-                { name: 'Australia', flag: '🇦🇺' },
-                { name: 'Ireland', flag: '🇮🇪' },
-                { name: 'Israel', flag: '🇮🇱' },
-                { name: 'Germany', flag: '🇩🇪' }
+                { name: 'USA' },
+                { name: 'UK' },
+                { name: 'Canada' },
+                { name: 'Australia' },
+                { name: 'Ireland' },
+                { name: 'Israel' },
+                { name: 'Germany' }
               ].map((country, idx) => (
                 <motion.div
                   key={country.name}
@@ -1596,9 +1624,9 @@ const Hero = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.05 }}
-                  className="text-white font-medium text-sm px-4 py-2 bg-gray-800 rounded-lg flex items-center gap-2"
+                  className="text-white font-medium text-sm px-4 py-2 bg-gray-800 rounded-lg flex items-center gap-2.5"
                 >
-                  <span>{country.flag}</span>
+                  <CountryFlag country={country.name} className="w-6 h-4 rounded-[2px] shadow-sm ring-1 ring-white/20 shrink-0" />
                   <span>{country.name}</span>
                 </motion.div>
               ))}
@@ -1606,13 +1634,13 @@ const Hero = () => {
 
             <div className="md:hidden grid grid-cols-2 gap-3">
               {[
-                { name: 'USA', flag: '🇺🇸' },
-                { name: 'UK', flag: '🇬🇧' },
-                { name: 'Canada', flag: '🇨🇦' },
-                { name: 'Australia', flag: '🇦🇺' },
-                { name: 'Ireland', flag: '🇮🇪' },
-                { name: 'Israel', flag: '🇮🇱' },
-                { name: 'Germany', flag: '🇩🇪' }
+                { name: 'USA' },
+                { name: 'UK' },
+                { name: 'Canada' },
+                { name: 'Australia' },
+                { name: 'Ireland' },
+                { name: 'Israel' },
+                { name: 'Germany' }
               ].map((country, idx) => (
                 <motion.div
                   key={country.name}
@@ -1620,9 +1648,9 @@ const Hero = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.05 }}
-                  className="text-white font-medium text-sm px-4 py-3 bg-gray-800 rounded-lg flex items-center justify-center gap-3"
+                  className="text-white font-medium text-sm px-4 py-3 bg-gray-800 rounded-lg flex items-center justify-center gap-2.5"
                 >
-                  <span className="text-xl">{country.flag}</span>
+                  <CountryFlag country={country.name} className="w-6 h-4 rounded-[2px] shadow-sm ring-1 ring-white/20 shrink-0" />
                   <span>{country.name}</span>
                 </motion.div>
               ))}
@@ -1632,7 +1660,7 @@ const Hero = () => {
       </section>
 
       {/* Latest Insights & Resources Section */}
-      <section className="bg-[#ccd6eb] py-24 relative overflow-hidden">
+      <section className="bg-[#ccd6eb] dark:bg-gray-950 dark:border-t dark:border-gray-800 py-24 relative overflow-hidden">
         <div className="absolute inset-0 opacity-20 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
@@ -1688,21 +1716,21 @@ const Hero = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.1, duration: 0.5 }}
-                    className="bg-white dark:bg-gray-900/80 backdrop-blur-sm border border-blue-100 rounded-2xl p-6 flex flex-col h-full hover:shadow-xl transition-all duration-300 group"
+                    className="bg-white/80 dark:bg-gray-900/90 backdrop-blur-sm border border-blue-100 dark:border-gray-700 rounded-2xl p-6 flex flex-col h-full hover:shadow-xl transition-all duration-300 group"
                   >
                     <div className="flex items-center space-x-4 mb-6">
-                      <div className={`w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-colors`}>
-                        <Icon className={`${insight.color} group-hover:text-white transition-colors`} size={24} />
+                      <div className={`w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center group-hover:bg-blue-600 transition-colors`}>
+                        <Icon className={`${insight.color} dark:text-blue-400 group-hover:text-white transition-colors`} size={24} />
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">{insight.title}</h3>
                     </div>
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed flex-grow mb-6">
                       {insight.description}
                     </p>
-                    <div className="pt-6 border-t border-blue-50">
+                    <div className="pt-6 border-t border-blue-50 dark:border-gray-700">
                       <Link
                         href={insight.href}
-                        className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 dark:text-blue-200 font-semibold transition-colors text-sm"
+                        className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold transition-colors text-sm"
                       >
                         <span>View {insight.title}</span>
                         <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

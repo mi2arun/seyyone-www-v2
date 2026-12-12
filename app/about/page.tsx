@@ -42,19 +42,19 @@ export default function AboutPage() {
       <Navigation />
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden pt-36 pb-20 bg-gradient-to-b from-gray-50 dark:from-gray-950 to-gray-100">
+        <section className="relative overflow-hidden pt-36 pb-20 bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-950 dark:to-gray-900">
           {/* Office Background */}
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-200" />
-            <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-gray-300 via-gray-250 to-transparent opacity-50" />
-            <div className="absolute left-0 top-20 w-96 h-96 bg-gradient-to-br from-sky-100 to-blue-50 opacity-30 transform skew-y-12">
+            <div className="absolute inset-0 bg-gradient-to-b from-gray-100 to-gray-200 dark:from-gray-950 dark:to-gray-900" />
+            <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-gray-300 via-gray-200 dark:from-gray-900 dark:via-gray-900/60 to-transparent opacity-50" />
+            <div className="absolute left-0 top-20 w-96 h-96 bg-gradient-to-br from-sky-100 to-blue-50 opacity-30 transform skew-y-12 dark:opacity-10">
               <div className="grid grid-cols-3 gap-4 p-4">
                 {[...Array(9)].map((_, i) => (
-                  <div key={i} className="bg-white dark:bg-gray-900/20 h-24 rounded" />
+                  <div key={i} className="bg-white/20 h-24 rounded" />
                 ))}
               </div>
             </div>
-            <div className="absolute left-0 top-0 w-1/2 h-full bg-gradient-to-r from-yellow-50/20 via-transparent to-transparent" />
+            <div className="absolute left-0 top-0 w-1/2 h-full bg-gradient-to-r from-yellow-50/20 dark:from-purple-900/10 via-transparent to-transparent" />
           </div>
 
           <div className="relative z-10 flex items-center">
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   <span className="text-gray-900 dark:text-gray-100">of Excellence</span>
                 </h1>
 
-                <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto bg-white dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
+                <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-0 max-w-3xl mx-auto bg-white/60 dark:bg-gray-900/60 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
                   Since 1999, Seyyone has been transforming businesses through innovative Healthcare KPO services
                   and cutting-edge Software Development solutions. We are your trusted partner in digital transformation.
                 </p>
@@ -126,19 +126,19 @@ export default function AboutPage() {
                 viewport={{ once: true }}
               >
                 <div className="bg-blue-50 dark:bg-blue-900/30 p-6 rounded-2xl text-center">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">150+</div>
+                  <div className="text-3xl font-bold text-blue-600 mb-2 dark:text-blue-400">150+</div>
                   <div className="text-sm text-gray-700 dark:text-gray-300">Employees</div>
                 </div>
                 <div className="bg-green-50 dark:bg-green-900/30 p-6 rounded-2xl text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">7</div>
+                  <div className="text-3xl font-bold text-green-600 mb-2 dark:text-green-400">7</div>
                   <div className="text-sm text-gray-700 dark:text-gray-300">Countries</div>
                 </div>
                 <div className="bg-purple-50 dark:bg-purple-900/30 p-6 rounded-2xl text-center">
-                  <div className="text-3xl font-bold text-purple-600 mb-2">160+</div>
+                  <div className="text-3xl font-bold text-purple-600 mb-2 dark:text-purple-400">160+</div>
                   <div className="text-sm text-gray-700 dark:text-gray-300">Projects</div>
                 </div>
                 <div className="bg-orange-50 dark:bg-orange-900/30 p-6 rounded-2xl text-center">
-                  <div className="text-3xl font-bold text-orange-600 mb-2">25+</div>
+                  <div className="text-3xl font-bold text-orange-600 mb-2 dark:text-orange-400">25+</div>
                   <div className="text-sm text-gray-700 dark:text-gray-300">Years</div>
                 </div>
               </motion.div>
@@ -198,7 +198,7 @@ export default function AboutPage() {
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-8">
                 Leadership Message
               </h2>
-              <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl">
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700">
                 <blockquote className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
                   &ldquo;At Seyyone, we believe in the power of technology and expertise to transform businesses.
                   Our commitment to excellence, innovation, and client success has been the driving force
@@ -227,7 +227,7 @@ export default function AboutPage() {
               </div>
               <Link
                 href="/about/testimonials"
-                className="mt-6 md:mt-0 inline-flex items-center gap-2 text-blue-600 font-bold hover:text-blue-700 group transition-colors"
+                className="mt-6 md:mt-0 inline-flex items-center gap-2 text-blue-600 font-bold hover:text-blue-700 group transition-colors dark:text-blue-400 dark:hover:text-blue-300"
               >
                 <span>Read all Testimonials</span>
                 <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
@@ -295,7 +295,7 @@ export default function AboutPage() {
                   onClick={() => setActiveImageIndex(index)}
                   className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 h-64 cursor-pointer"
                 >
-                  <div className="relative h-full w-full bg-blue-100">
+                  <div className="relative h-full w-full bg-blue-100 dark:bg-blue-900/40">
                     <Image
                       src={moment.image}
                       alt={moment.title}
@@ -329,7 +329,7 @@ export default function AboutPage() {
           >
             <button
               onClick={() => setActiveImageIndex(null)}
-              className="absolute top-6 right-6 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
+              className="absolute top-6 right-6 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
               title="Close Lightbox (Esc)"
             >
               <X size={24} />
@@ -341,7 +341,7 @@ export default function AboutPage() {
                 e.stopPropagation()
                 setActiveImageIndex((prev) => (prev! - 1 + moments.length) % moments.length)
               }}
-              className="absolute left-4 md:left-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
+              className="absolute left-4 md:left-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
               title="Previous Image"
             >
               <ChevronLeft size={32} />
@@ -353,7 +353,7 @@ export default function AboutPage() {
                 e.stopPropagation()
                 setActiveImageIndex((prev) => (prev! + 1) % moments.length)
               }}
-              className="absolute right-4 md:right-8 z-50 p-3 bg-white dark:bg-gray-900/10 hover:bg-white dark:bg-gray-900/20 text-white rounded-full transition-colors focus:outline-none"
+              className="absolute right-4 md:right-8 z-50 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors focus:outline-none"
               title="Next Image"
             >
               <ChevronRight size={32} />

@@ -28,14 +28,14 @@ const MedicalCTA = ({ onOpenModal }: MedicalCTAProps) => {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <button
                             onClick={onOpenModal}
-                            className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-blue-50 dark:bg-blue-900/30 transition-colors shadow-lg inline-flex items-center justify-center group"
+                            className="bg-white dark:bg-gray-900 text-blue-600 px-8 py-3 rounded-xl font-semibold hover:bg-blue-50 dark:bg-blue-900/30 transition-colors shadow-lg inline-flex items-center justify-center group dark:text-blue-400"
                         >
                             <span>Schedule Free Consultation</span>
                             <ArrowRight size={20} className="ml-2 transition-transform group-hover:translate-x-1" />
                         </button>
                         <Link
                             href="/medical"
-                            className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white dark:bg-gray-900 hover:text-blue-600 transition-colors inline-flex items-center justify-center"
+                            className="border-2 border-white text-white px-8 py-3 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors inline-flex items-center justify-center"
                         >
                             <span>Download Case Studies</span>
                         </Link>

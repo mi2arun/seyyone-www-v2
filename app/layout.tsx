@@ -51,7 +51,7 @@ export default function RootLayout({
       <head>
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=AW-978017709"
+          src="https://www.googletagmanager.com/gtm.js?id=AW-697935023"
         />
         <script
           dangerouslySetInnerHTML={{
@@ -59,6 +59,24 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
+            `,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              function gtag_report_conversion(url) {
+                var callback = function () {
+                  if (typeof(url) != 'undefined') {
+                    window.location = url;
+                  }
+                };
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-697935023/RD9OCPS8_rIBEK_J5swC',
+                    'event_callback': callback
+                });
+                return false;
+              }
             `,
           }}
         />

@@ -19,7 +19,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
   ]
 
   return (
-    <section className="min-h-[70vh] flex items-center relative overflow-hidden pt-36 pb-20 bg-gradient-to-br from-gray-50 dark:from-gray-950 via-white dark:via-gray-900 to-purple-50">
+    <section className="min-h-[70vh] flex items-center relative overflow-hidden pt-36 pb-20 bg-gradient-to-br from-gray-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
 
 
       <div className="container relative z-10">
@@ -36,7 +36,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center px-6 py-3 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold"
+              className="inline-flex items-center px-6 py-3 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold dark:bg-purple-900/40 dark:text-purple-300"
             >
               <Code size={18} className="mr-2" />
               Technology & Software Solutions
@@ -114,7 +114,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 1.1 + index * 0.05, duration: 0.4 }}
-                    className="px-3 py-1 bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-full text-xs font-medium"
+                    className="px-3 py-1 bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 rounded-full text-xs font-medium dark:from-purple-900/40 dark:to-blue-900/40 dark:text-purple-300"
                   >
                     {tech}
                   </motion.span>
@@ -163,7 +163,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   <motion.div
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold"
+                    className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold dark:bg-green-900/40 dark:text-green-200"
                   >
                     Live
                   </motion.div>
@@ -188,7 +188,7 @@ const TechnologyHero = ({ onOpenModal }: { onOpenModal: () => void }) => {
                         <span className="text-xs text-gray-500 dark:text-gray-400">{project.progress}%</span>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <div className="flex-1 h-2 bg-gray-200 rounded-full">
+                        <div className="flex-1 h-2 bg-gray-200 rounded-full dark:bg-gray-700">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${project.progress}%` }}

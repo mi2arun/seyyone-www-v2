@@ -6,7 +6,7 @@ import { Award, FileText, FileCheck, ArrowRight } from 'lucide-react'
 
 export default function MedicalInsights() {
     return (
-        <section className="bg-gradient-to-br from-teal-50 via-white dark:via-gray-900 to-emerald-50 py-20 relative overflow-hidden">
+        <section className="bg-gradient-to-br from-teal-50 via-white to-emerald-50 py-20 relative overflow-hidden dark:from-gray-950 dark:via-gray-950 dark:to-gray-900">
             <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
             <div className="container relative z-10">
                 <motion.div

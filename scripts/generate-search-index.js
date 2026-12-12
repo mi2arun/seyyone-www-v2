@@ -50,8 +50,12 @@ function getCategory(routePath) {
 }
 
 function stripJSX(code) {
-  // Isolate JSX returned by the component and extract array/FAQ strings separately
-  const returnMatch = code.search(/\n\s*return\s*\(/);
+  // Match JSX return blocks ending with `<` or JSX fragment (`return (<`) so `return () => ...` cleanups never match
+  const exportIdx = code.indexOf('export default function');
+  const searchFrom = exportIdx !== -1 ? exportIdx : 0;
+  const jsxReturnPattern = /\n\s*return\s*\(\s*(?=<)/;
+  const relReturnMatch = code.slice(searchFrom).search(jsxReturnPattern);
+  const returnMatch = relReturnMatch !== -1 ? searchFrom + relReturnMatch : code.search(jsxReturnPattern);
   const preReturn = returnMatch !== -1 ? code.substring(0, returnMatch) : '';
   let jsxPart = returnMatch !== -1 ? code.substring(returnMatch) : code;
 
@@ -82,8 +86,8 @@ function stripJSX(code) {
   // Remove JSX attributes
   jsxPart = jsxPart.replace(/[a-zA-Z\-]+\s*=\s*['"][^'"]*['"]/g, ' ');
   jsxPart = jsxPart.replace(/[a-zA-Z\-]+\s*=\s*\{[^}]*\}/g, ' ');
-  // Remove tags
-  let text = jsxPart.replace(/<[^>]+>/g, ' ');
+  // Remove JSX tags (including empty fragments <> and </>)
+  let text = jsxPart.replace(/<[^>]*>/g, ' ');
   // Remove curly braces code blocks
   text = text.replace(/\{[^}]+\}/g, ' ');
   // Remove leftover punctuation
@@ -107,7 +111,7 @@ function crawlDirectory(dir, currentRoute = '') {
 
     if (stat.isDirectory()) {
       // Ignore [id] dynamic routes for static generation
-      if (!file.startsWith('[') && file !== 'api' && file !== 'admin' && file !== 'career') {
+      if (!file.startsWith('[')) {
         crawlDirectory(fullPath, `${currentRoute}/${file}`);
       }
     } else if (file === 'page.tsx') {
@@ -131,21 +135,23 @@ function crawlDirectory(dir, currentRoute = '') {
 }
 
 function parseJSONData() {
-  // Parse Jobs
+  // Parse Active Jobs only (exclude closed/inactive past openings from global search)
   const jobsPath = path.join(process.cwd(), 'data', 'career', 'jobs.json');
   if (fs.existsSync(jobsPath)) {
     const jobs = JSON.parse(fs.readFileSync(jobsPath, 'utf8'));
-    jobs.forEach(job => {
-      const content = `${job.description} ${job.requirements.join(' ')}`;
-      searchDocuments.push({
-        id: `job-${job.id}`,
-        title: `${job.title} - Career`,
-        snippet: job.description.substring(0, 150) + '...',
-        content: content,
-        url: `/careers/jobs/${job.id}`,
-        category: 'Careers'
+    jobs
+      .filter(job => job.status !== 'inactive')
+      .forEach(job => {
+        const content = `${job.description} ${job.requirements.join(' ')}`;
+        searchDocuments.push({
+          id: `job-${job.id}`,
+          title: `${job.title} - Career`,
+          snippet: job.description.substring(0, 150) + '...',
+          content: content,
+          url: `/careers/jobs/${job.id}`,
+          category: 'Careers'
+        });
       });
-    });
   }
 
   // Parse Blogs

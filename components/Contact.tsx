@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react'
 import GlobalPresence from './GlobalPresence'
 import { FORMSPREE_CONFIG } from '@/lib/constants'
+import { reportLeadConversion } from '@/lib/analytics'
 
 const Contact = () => {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
@@ -25,11 +26,11 @@ const Contact = () => {
       description: 'Call us for immediate assistance',
       href: '#',
       customRender: () => (
-        <div className="flex flex-col text-primary-600 font-medium text-sm">
-          <a href="tel:+12144326657" className="hover:text-primary-700">
+        <div className="flex flex-col text-primary-600 dark:text-primary-400 font-medium text-sm">
+          <a href="tel:+12144326657" className="hover:text-primary-700 dark:hover:text-primary-300">
             US: +1 (214) 432-6657
           </a>
-          <a href="tel:+914222310240" className="hover:text-primary-700">
+          <a href="tel:+914222310240" className="hover:text-primary-700 dark:hover:text-primary-300">
             India: +91 (422) 2310240
           </a>
         </div>
@@ -87,6 +88,7 @@ const Contact = () => {
       })
 
       if (response.ok) {
+        reportLeadConversion()
         setStatus('success')
         form.reset()
         setTimeout(() => setStatus('idle'), 5000)
@@ -112,7 +114,7 @@ const Contact = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-4">
+          <div className="inline-flex items-center px-4 py-2 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-4">
             <Mail size={16} className="mr-2" />
             Get In Touch
           </div>
@@ -133,7 +135,7 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-8">
+            <div className="bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-900 dark:border dark:border-gray-700 rounded-2xl p-8 shadow-lg">
               <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">
                 Send Us a Message
               </h3>
@@ -144,7 +146,7 @@ const Contact = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   className="py-12 text-center"
                 >
-                  <div className="w-20 h-20 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-300 rounded-full flex items-center justify-center mx-auto mb-6">
                     <CheckCircle2 size={40} />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Message Sent!</h3>
@@ -160,7 +162,7 @@ const Contact = () => {
                       <input
                         name="First Name"
                         type="text"
-                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-950 placeholder-gray-400 dark:placeholder-gray-400"
                         placeholder="John"
                         required
                       />
@@ -172,7 +174,7 @@ const Contact = () => {
                       <input
                         name="Last Name"
                         type="text"
-                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-950 placeholder-gray-400 dark:placeholder-gray-400"
                         placeholder="Doe"
                         required
                       />
@@ -186,7 +188,7 @@ const Contact = () => {
                     <input
                       name="email"
                       type="email"
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-400"
                       placeholder="john.doe@hospital.com"
                       required
                     />
@@ -199,7 +201,7 @@ const Contact = () => {
                     <input
                       name="Phone"
                       type="tel"
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-400"
                       placeholder="+1 (555) 123-4567"
                     />
                   </div>
@@ -211,7 +213,7 @@ const Contact = () => {
                     <input
                       name="Organization"
                       type="text"
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-400"
                       placeholder="Hospital or Clinic Name"
                     />
                   </div>
@@ -222,7 +224,7 @@ const Contact = () => {
                     </label>
                     <select
                       name="Service"
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-400"
                     >
                       <option>Select a service</option>
                       <option>Medical Transcription</option>
@@ -242,7 +244,7 @@ const Contact = () => {
                     <textarea
                       name="Message"
                       rows={4}
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-500"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900 placeholder-gray-400 dark:placeholder-gray-400"
                       placeholder="Tell us about your requirements..."
                       required
                     />
@@ -252,7 +254,7 @@ const Contact = () => {
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      className="p-4 bg-red-50 dark:bg-red-900/30 text-red-600 rounded-xl flex items-start space-x-3 text-sm"
+                      className="p-4 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-xl flex items-start space-x-3 text-sm"
                     >
                       <AlertCircle className="shrink-0" size={18} />
                       <span>{errorMessage}</span>
@@ -297,7 +299,7 @@ const Contact = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.6 }}
-                    className="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-950 rounded-xl hover:bg-gray-100 transition-colors"
+                    className="flex items-start space-x-4 p-4 bg-gray-50 dark:bg-gray-950 border border-transparent dark:border-gray-700 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
                   >
                     <div className="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
                       <IconComponent size={24} className="text-white" />
@@ -307,9 +309,9 @@ const Contact = () => {
                         {info.title}
                       </h4>
                       {info.customRender ? info.customRender() : (
-                        <p className="text-primary-600 font-medium mb-1">
+                        <p className="text-primary-600 dark:text-primary-400 font-medium mb-1">
                           {info.href !== '#' ? (
-                            <a href={info.href} className="hover:text-primary-700">
+                            <a href={info.href} className="hover:text-primary-700 dark:hover:text-primary-300">
                               {info.details}
                             </a>
                           ) : (

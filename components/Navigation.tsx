@@ -98,6 +98,7 @@ const Navigation = () => {
       href: '/careers',
       items: [
         { name: 'Current Openings', href: '/careers#current-openings' },
+        { name: 'Past Openings', href: '/careers#past-openings' },
       ]
     }
   ]
@@ -168,7 +169,7 @@ const Navigation = () => {
                       href={item.href || '#'}
                       className={`relative px-2 xl:px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg flex items-center group ${isActive
                         ? 'text-white'
-                        : 'text-gray-700 dark:text-gray-300 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400'
+                        : 'text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400'
                         }`}
                     >
                       {isActive && (
@@ -197,12 +198,12 @@ const Navigation = () => {
                     {/* Dropdown Menu */}
                     {item.items && (
                       <div className="absolute top-full left-0 w-64 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-2">
-                        <div className="bg-white dark:bg-[#030712] rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 dark:border-gray-700 overflow-hidden py-2">
+                        <div className="bg-white dark:bg-[#030712] rounded-xl shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden py-2">
                           {item.items.map((subItem) => (
                             <Link
                               key={subItem.name}
                               href={subItem.href}
-                              className={`block px-4 py-2 text-sm transition-colors hover:bg-gray-50 dark:bg-gray-950 dark:hover:bg-gray-700 hover:text-primary-600 dark:hover:text-primary-400 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 dark:text-primary-400 bg-gray-50 dark:bg-gray-950 dark:bg-gray-700 font-medium' : 'text-gray-600 dark:text-gray-400 dark:text-gray-300'
+                              className={`block px-4 py-2 text-sm transition-colors hover:bg-gray-50 dark:hover:bg-gray-900 hover:text-primary-600 dark:hover:text-primary-400 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 dark:text-primary-400 bg-gray-50 dark:bg-gray-900 font-medium' : 'text-gray-600 dark:text-gray-300'
                                 }`}
                             >
                               {subItem.name}
@@ -243,7 +244,7 @@ const Navigation = () => {
                       <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                     </span>
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white dark:via-[#030712]/20 to-transparent skew-x-12"
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
                       initial={{ x: '-100%' }}
                       animate={{ x: '100%' }}
                       transition={{
@@ -263,7 +264,7 @@ const Navigation = () => {
               <ThemeToggle />
               <motion.button
                 onClick={() => setIsOpen(!isOpen)}
-                className="relative p-3 text-gray-700 dark:text-gray-300 dark:text-gray-300 bg-white dark:bg-[#030712] rounded-xl shadow-lg border border-gray-200/60 dark:border-gray-700"
+                className="relative p-3 text-gray-700 dark:text-gray-300 bg-white dark:bg-[#030712] rounded-xl shadow-lg border border-gray-200/60 dark:border-gray-700"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -297,7 +298,7 @@ const Navigation = () => {
                         {item.type === 'link' ? (
                           <Link
                             href={item.href!}
-                            className={`flex items-center justify-between p-4 rounded-xl transition-all duration-300 ${pathname === item.href ? 'bg-primary-50 text-primary-600' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:bg-gray-950'
+                            className={`flex items-center justify-between p-4 rounded-xl transition-all duration-300 ${pathname === item.href ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900'
                               }`}
                             onClick={() => setIsOpen(false)}
                           >
@@ -307,7 +308,7 @@ const Navigation = () => {
                           <div>
                             <button
                               onClick={() => toggleMobileSubmenu(item.name)}
-                              className={`flex items-center justify-between w-full p-4 rounded-xl transition-all duration-300 ${mobileSubmenu === item.name ? 'bg-gray-50 dark:bg-gray-950 text-primary-600' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:bg-gray-950'
+                              className={`flex items-center justify-between w-full p-4 rounded-xl transition-all duration-300 ${mobileSubmenu === item.name ? 'bg-gray-50 dark:bg-gray-900 text-primary-600 dark:text-primary-400' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900'
                                 }`}
                             >
                               <span className="font-medium">{item.name}</span>
@@ -323,13 +324,13 @@ const Navigation = () => {
                                   animate={{ height: 'auto', opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
                                   transition={{ duration: 0.2 }}
-                                  className="bg-gray-50/50 dark:bg-gray-950/50 rounded-b-xl lg:hidden"
+                                  className="bg-gray-50/50 dark:bg-gray-900/60 rounded-b-xl lg:hidden"
                                 >
                                   {item.items?.map((subItem) => (
                                     <Link
                                       key={subItem.name}
                                       href={subItem.href}
-                                      className={`block px-8 py-3 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 font-medium' : ''
+                                      className={`block px-8 py-3 text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 ${pathname === subItem.href || (pathname + currentHash) === subItem.href ? 'text-primary-600 dark:text-primary-400 font-medium' : ''
                                         }`}
                                       onClick={() => setIsOpen(false)}
                                     >
@@ -349,7 +350,7 @@ const Navigation = () => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 }}
-                      className="pt-4 border-t border-gray-200/50 mt-4"
+                      className="pt-4 border-t border-gray-200/50 dark:border-gray-800 mt-4"
                     >
                       <Link
                         href="/contact"
@@ -363,13 +364,13 @@ const Navigation = () => {
                     </motion.div>
 
                     {/* Contact Info */}
-                    <div className="pt-6 border-t border-gray-200/50 space-y-3">
+                    <div className="pt-6 border-t border-gray-200/50 dark:border-gray-800 space-y-3">
                       <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
-                        <Phone size={16} className="text-primary-600" />
+                        <Phone size={16} className="text-primary-600 dark:text-primary-400" />
                         <span>+91 (422) 2310240</span>
                       </div>
                       <div className="flex items-center space-x-3 text-sm text-gray-600 dark:text-gray-400">
-                        <Mail size={16} className="text-primary-600" />
+                        <Mail size={16} className="text-primary-600 dark:text-primary-400" />
                         <span>business@seyyone.com</span>
                       </div>
                     </div>

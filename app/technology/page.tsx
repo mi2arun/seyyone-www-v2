@@ -70,7 +70,7 @@ export default function TechnologyPage() {
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-16">
                 <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-                  Frequently Asked <span className="text-indigo-600">Questions</span>
+                  Frequently Asked <span className="text-indigo-600 dark:text-indigo-400">Questions</span>
                 </h2>
               </div>
               <div className="space-y-4">
@@ -82,7 +82,7 @@ export default function TechnologyPage() {
                     >
                       <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
                       <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }}>
-                        <ChevronDown className={`text-indigo-600 transition-colors ${openFaq === index ? 'text-indigo-700' : ''}`} size={24} />
+                        <ChevronDown className={`text-indigo-600 transition-colors ${openFaq === index ? 'text-indigo-700 dark:text-indigo-300' : ''}`} size={24} />
                       </motion.div>
                     </button>
                     <AnimatePresence>

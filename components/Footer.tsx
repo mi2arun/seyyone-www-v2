@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, ArrowUp, Facebook, Twitter, Youtube, Linkedin } from 'lucide-react'
+import { CountryFlag } from './CountryFlag'
 
 const Footer = () => {
   const services = [
@@ -187,14 +188,12 @@ const Footer = () => {
 
             <div className="flex items-center space-x-4">
               <span className="text-gray-400 text-xs">Serving 7 Countries:</span>
-              <div className="flex space-x-1.5 text-sm">
-                <span title="USA">🇺🇸</span>
-                <span title="UK">🇬🇧</span>
-                <span title="Canada">🇨🇦</span>
-                <span title="Australia">🇦🇺</span>
-                <span title="Ireland">🇮🇪</span>
-                <span title="Israel">🇮🇱</span>
-                <span title="Germany">🇩🇪</span>
+              <div className="flex items-center space-x-2">
+                {['USA', 'UK', 'Canada', 'Australia', 'Ireland', 'Israel', 'Germany'].map((country) => (
+                  <span key={country} title={country} className="inline-flex items-center">
+                    <CountryFlag country={country} className="w-5 h-3.5 rounded-[2px] shadow-sm ring-1 ring-white/20" />
+                  </span>
+                ))}
               </div>
 
               <button
