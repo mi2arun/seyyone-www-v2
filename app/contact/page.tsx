@@ -8,6 +8,7 @@ import { Mail, Phone, MapPin, Clock, Send, Globe, Shield, Award, Users, ArrowRig
 import { useState } from 'react'
 import { FORMSPREE_CONFIG } from '@/lib/constants'
 import { reportLeadConversion } from '@/lib/analytics'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
 
 export default function ContactPage() {
@@ -195,6 +196,18 @@ export default function ContactPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbSchema(
+              [{ name: 'Contact Us', path: '/contact' }],
+              'ContactPage',
+              'Contact Seyyone'
+            )
+          ),
+        }}
+      />
       <Navigation />
       <main className="overflow-x-hidden">
         {/* Enhanced Hero Section */}

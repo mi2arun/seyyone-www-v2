@@ -3,6 +3,7 @@
 import Navigation from '@/components/Navigation'
 import ContactInfo from '@/components/ContactInfo'
 import Footer from '@/components/Footer'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { Monitor, Coffee, BookOpen, Laptop, Phone, Clock, Award, Target, ShieldCheck, Lightbulb, Users, FileText, Lock, GraduationCap, ArrowRight, Star, X, ChevronLeft, ChevronRight } from 'lucide-react'
@@ -13,14 +14,14 @@ export default function AboutPage() {
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null)
 
   const moments = [
-    { title: 'Medical Scribes Training', description: 'Comprehensive training for virtual scribes', image: '/images/medical_scribe_training.png' },
-    { title: 'Healthcare BPO Operations', description: 'Our state-of-the-art medical transcription and RCM billing floor', image: '/images/healthcare_bpo_ops.png' },
-    { title: 'Software & AI Engineering', description: 'Building custom integrations and AI models', image: '/images/software_development_team.png' },
+    { title: 'Medical Scribes Training', description: 'Comprehensive training for virtual scribes', image: '/images/medical_scribe_training.webp' },
+    { title: 'Healthcare BPO Operations', description: 'Our state-of-the-art medical transcription and RCM billing floor', image: '/images/healthcare_bpo_ops.webp' },
+    { title: 'Software & AI Engineering', description: 'Building custom integrations and AI models', image: '/images/software_development_team.webp' },
     { title: 'Thanksgiving Team Lunch', description: 'Thanksgiving team lunch at Four Cups', image: '/images/team_outing_1.jpg' },
     { title: 'Team Gathering', description: 'Team gathering and dinner celebration inside the restaurant', image: '/images/team_gathering.jpg' },
     { title: 'Vice President Ravi Chinnathambi', description: 'Vice President Ravi Chinnathambi addressing the team', image: '/images/ravi_chinnathambi.jpg' },
     { title: 'President Karupannan Sabapathy', description: 'President Karupannan Sabapathy addressing the team', image: '/images/karupannan_sabapathy.jpg' },
-    { title: 'Annual Celebration', description: 'Celebrating milestones and employee achievements together', image: '/Seyyone-Group-Photo-Updated.png' }
+    { title: 'Annual Celebration', description: 'Celebrating milestones and employee achievements together', image: '/Seyyone-Group-Photo-Updated.webp' }
   ]
 
   useEffect(() => {
@@ -39,6 +40,18 @@ export default function AboutPage() {
   }, [activeImageIndex, moments.length])
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbSchema(
+              [{ name: 'About Us', path: '/about' }],
+              'AboutPage',
+              'About Seyyone'
+            )
+          ),
+        }}
+      />
       <Navigation />
       <main>
         {/* Hero Section */}

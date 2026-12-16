@@ -370,7 +370,7 @@ export default function MedicalScribePage() {
                     <div className="grid grid-cols-2 gap-3">
                       {model.features.map((feature, idx) => (
                         <div key={idx} className="flex items-center space-x-2">
-                          <CheckCircle className="text-cyan-600 dark:text-cyan-400 flex-shrink-0" size={16} />
+                          <span aria-hidden="true" className="w-4 h-4 rounded-full bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-400 inline-flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
                           <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
                         </div>
                       ))}
@@ -409,7 +409,7 @@ export default function MedicalScribePage() {
                       transition={{ delay: index * 0.05, duration: 0.4 }}
                       className="flex items-start space-x-3"
                     >
-                      <CheckCircle className="text-green-500 flex-shrink-0 mt-1" size={20} />
+                      <span aria-hidden="true" className="w-5 h-5 rounded-full bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 inline-flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</span>
                       <span className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">{benefit}</span>
                     </motion.div>
                   ))}
@@ -542,23 +542,21 @@ export default function MedicalScribePage() {
                 {faqItems.map((item, index) => (
                   <div key={index} className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:shadow-md">
                     <button
+                      type="button"
                       onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                      aria-expanded={openFaq === index}
                       className="w-full px-8 py-6 flex items-center justify-between text-left"
                     >
                       <span className="text-lg font-bold text-gray-900 dark:text-gray-100 pr-4">{item.question}</span>
-                      <motion.div animate={{ rotate: openFaq === index ? 180 : 0 }} transition={{ duration: 0.3 }} className="flex-shrink-0">
-                        <ChevronDown className={`text-cyan-600 transition-colors ${openFaq === index ? 'text-cyan-700 dark:text-cyan-300' : ''}`} size={24} />
-                      </motion.div>
+                      <span aria-hidden="true" className={`flex-shrink-0 w-7 h-7 rounded-full bg-gray-100 dark:bg-gray-800 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-xl font-normal leading-none transition-transform duration-300 ${openFaq === index ? 'rotate-45' : ''}`}>+</span>
                     </button>
-                    <AnimatePresence>
-                      {openFaq === index && (
-                        <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                          <div className="px-8 pb-8 text-base text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
-                            {item.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    <div className={`grid transition-all duration-300 ease-in-out ${openFaq === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                      <div className="overflow-hidden">
+                        <div className="px-8 pb-8 text-base text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
+                          {item.answer}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>

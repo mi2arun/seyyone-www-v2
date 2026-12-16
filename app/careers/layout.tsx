@@ -1,11 +1,13 @@
 import React from 'react'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Careers at Seyyone | Join Our Team of Innovators',
-  description: 'Join Seyyone and be part of a dynamic team delivering exceptional Healthcare KPO and Technology solutions. Explore career opportunities in a forward-thinking environment.',
-  keywords: 'seyyone careers, jobs, healthcare kpo jobs, software developer jobs, medical transcription jobs, coimbatore jobs'
-}
+export const metadata = buildPageMetadata({
+  title: 'Careers at Seyyone | Current & Past Job Openings',
+  description: 'Explore active Night Shift and Work from Office careers at Seyyone including AR Caller and Business Development Executive opportunities in Coimbatore.',
+  path: '/careers',
+  keywords: 'seyyone careers, ar caller jobs coimbatore, business development executive night shift',
+})
 
-export default function CareersLayout({ children }: { children: React.ReactNode }) {
+export default function SegmentLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }

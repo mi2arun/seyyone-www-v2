@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { jobPositions, activeJobPositions, pastJobPositions } from '@/lib/career/job-data'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
@@ -21,6 +22,38 @@ export async function generateStaticParams() {
     }))
 }
 
+export async function generateMetadata({ params }: JobPageProps): Promise<Metadata> {
+    const job = jobPositions.find((j) => j.id === params.id)
+    if (!job) {
+        return {
+            title: 'Opening Not Found | Seyyone Careers',
+            robots: { index: false, follow: false },
+        }
+    }
+    const isInactive = job.status === 'inactive'
+    const cleanDesc = job.description.replace(/\s+/g, ' ').trim()
+    const description = cleanDesc.length > 158 ? `${cleanDesc.slice(0, 155).trimEnd()}...` : cleanDesc
+    const suffix = isInactive ? ' (Past Opening)' : ''
+
+    return {
+        title: `${job.title}${suffix} | Seyyone Careers`,
+        description,
+        alternates: {
+            canonical: `/careers/jobs/${job.id}`,
+        },
+        robots: {
+            index: !isInactive,
+            follow: true,
+        },
+        openGraph: {
+            title: `${job.title} — ${job.location}${job.shift ? ` (${job.shift})` : ''} | Seyyone`,
+            description,
+            url: `/careers/jobs/${job.id}`,
+            type: 'website',
+        },
+    }
+}
+
 export default function JobPage({ params, searchParams }: JobPageProps) {
     const job = jobPositions.find((j) => j.id === params.id)
 
@@ -35,8 +68,49 @@ export default function JobPage({ params, searchParams }: JobPageProps) {
     const prevJob = cohortIndex > 0 ? cohort[cohortIndex - 1] : null
     const nextJob = cohortIndex >= 0 && cohortIndex < cohort.length - 1 ? cohort[cohortIndex + 1] : null
 
+    const jobSchemaGraph = !isModal ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://seyyone.com' },
+                    { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://seyyone.com/careers' },
+                    { '@type': 'ListItem', position: 3, name: job.title, item: `https://seyyone.com/careers/jobs/${job.id}` },
+                ],
+            },
+            ...(!isInactive ? [{
+                '@type': 'JobPosting',
+                title: job.title,
+                description: job.description,
+                datePosted: job.postedDate,
+                employmentType: 'FULL_TIME',
+                hiringOrganization: {
+                    '@type': 'Organization',
+                    name: 'Seyyone',
+                    sameAs: 'https://seyyone.com',
+                },
+                jobLocation: {
+                    '@type': 'Place',
+                    address: {
+                        '@type': 'PostalAddress',
+                        addressLocality: 'Coimbatore',
+                        addressRegion: 'Tamil Nadu',
+                        addressCountry: 'IN',
+                    },
+                },
+            }] : []),
+        ],
+    } : null
+
     return (
         <>
+            {jobSchemaGraph && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchemaGraph) }}
+                />
+            )}
             {!isModal && <Navigation />}
             <main className={isModal ? 'py-6 bg-white dark:bg-gray-900' : 'pt-24 pb-20 bg-gray-50 dark:bg-gray-950'}>
                 {/* Job Header */}

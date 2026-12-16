@@ -43,6 +43,7 @@ import {
 
 import Footer from '@/components/Footer'
 import ApplyButton from '@/components/ApplyButton'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 
 function CountUp({ target, suffix = '' }: { target: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -242,6 +243,18 @@ export default function CareerPage() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbSchema(
+              [{ name: 'Careers', path: '/careers' }],
+              'CollectionPage',
+              'Careers at Seyyone'
+            )
+          ),
+        }}
+      />
       <Navigation />
       <main className="bg-gray-50 dark:bg-gray-950 overflow-x-hidden">
         {/* Hero Section */}

@@ -891,66 +891,34 @@ const Hero = () => {
                 >
                   <Sparkles size={18} className="mr-3" />
                 </motion.div>
-                <AnimatedText text="Over 25 Years of Excellence" delay={0.5} />
+                <span className="font-medium">Over 25 Years of Excellence</span>
               </motion.div>
             </div>
 
             {/* Enhanced Main Title - Full Width */}
             <div className="w-full text-center space-y-2">
-              <motion.h1
-                initial={{ opacity: 0 }}
-                animate={titleControls}
+              <h1
                 className="font-outfit text-2xl xs:text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold leading-[1.1] w-full text-center"
               >
-                <motion.span
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.8 }}
-                  className="text-gray-700 dark:text-gray-300"
-                >
+                <span className="text-gray-700 dark:text-gray-300">
                   Transforming Businesses
-                </motion.span>
+                </span>
                 <br />
-                <motion.span
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8, duration: 0.8 }}
-                  className="text-gray-700 dark:text-gray-300"
-                >
+                <span className="text-gray-700 dark:text-gray-300">
                   Through
-                </motion.span>
+                </span>
                 {' '}
-                <motion.span
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.0, duration: 0.8 }}
-                  className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent"
-                >
-                  Technology & Expertise
-                </motion.span>
-              </motion.h1>
+                <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">
+                  Technology &amp; Expertise
+                </span>
+              </h1>
             </div>
 
             {/* Enhanced Content - Full Width */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="space-y-6 sm:space-y-8 lg:space-y-10"
-            >
+            <div className="space-y-6 sm:space-y-8 lg:space-y-10">
               <div className="space-y-6">
-                {/* Enhanced Description with Typewriter Effect */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={subtitleControls}
-                  className="space-y-4"
-                >
-                  <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.6, duration: 0.8 }}
-                    className="py-1 text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"
-                  >
+                <div className="space-y-4">
+                  <p className="py-1 text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
                     For over 25 years, Seyyone has been delivering innovative solutions in{' '}
                     <motion.span
                       initial={{ backgroundColor: "transparent" }}
@@ -1028,7 +996,7 @@ const Hero = () => {
                       7 countries
                     </motion.span>
                     .
-                  </motion.p>
+                  </p>
 
                   {/* Domain Cards */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full">
@@ -1097,7 +1065,7 @@ const Hero = () => {
                   </div>
 
                   {/* Consistently center the description if needed, or keep it left-aligned as it was */}
-                </motion.div>
+                </div>
               </div>
 
               {/* Enhanced CTA Buttons Container (Visible if other buttons are added, currently empty or removed) */}
@@ -1187,7 +1155,7 @@ const Hero = () => {
                   </motion.div>
                 ))}
               </motion.div>
-            </motion.div>
+            </div>
 
             {/* Service Showcase Cards - Full Width Below */}
             <motion.div

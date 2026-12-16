@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, Suspense } from 'react'
+import { useState, useEffect } from 'react'
 import Navigation from '@/components/Navigation'
 
 import Footer from '@/components/Footer'
@@ -8,14 +8,14 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { BookOpen, FileText, FileCheck, Award, Calendar, ArrowRight, X, Maximize2 } from 'lucide-react'
 import { BlogAuthorLogo } from '@/components/insights/BlogBrandEnhancements'
 import ProtectedBlogImage from '@/components/insights/ProtectedBlogImage'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 import Link from 'next/link'
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { insightPosts } from '@/lib/insights/insight-data'
 
-function InsightsContent() {
+export default function InsightsPage() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [previewInsight, setPreviewInsight] = useState<string | null>(null)
-  const searchParams = useSearchParams()
   const router = useRouter()
 
   // Handle hash-based category filtering from navigation dropdown
@@ -29,7 +29,6 @@ function InsightsContent() {
       }
     }
 
-    // Set initial category and handle same-page navigation
     handleHashChange()
 
     window.addEventListener('hashchange', handleHashChange)
@@ -39,7 +38,7 @@ function InsightsContent() {
       window.removeEventListener('hashchange', handleHashChange)
       window.removeEventListener('popstate', handleHashChange)
     }
-  }, [searchParams])
+  }, [])
 
   const categories = [
     { id: 'all', name: 'All Insights', icon: BookOpen },
@@ -65,6 +64,18 @@ function InsightsContent() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbSchema(
+              [{ name: 'Insights', path: '/insights' }],
+              'CollectionPage',
+              'Insights & Resources | Seyyone'
+            )
+          ),
+        }}
+      />
       <Navigation />
       <main>
         {/* Hero Section */}
@@ -84,11 +95,8 @@ function InsightsContent() {
           </div>
 
           <div className="container relative z-10">
-            <motion.div
+            <div
               className="max-w-4xl mx-auto text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
             >
               <motion.div
                 className="inline-flex items-center px-6 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm text-blue-700 dark:text-blue-400 transition-colors duration-300 rounded-full text-sm font-semibold mb-4 shadow-lg"
@@ -116,10 +124,7 @@ function InsightsContent() {
               </div>
 
               {/* Category Navigation */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
+              <div
                 className="flex flex-wrap justify-center gap-2"
               >
                 {categories.map((category) => {
@@ -145,8 +150,8 @@ function InsightsContent() {
                     </button>
                   )
                 })}
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -164,11 +169,8 @@ function InsightsContent() {
                 {filteredInsights.length > 0 ? (
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {filteredInsights.map((insight, index) => (
-                      <motion.article
+                      <article
                         key={insight.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: Math.min(index, 5) * 0.06, duration: 0.45 }}
                         className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group flex flex-col"
                       >
                         {/* Image */}
@@ -208,11 +210,8 @@ function InsightsContent() {
 
                         {/* Content */}
                         <div className="p-6 flex-grow flex flex-col">
-                          <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
-                            <div className="flex items-center space-x-1">
-                              <Calendar size={14} />
-                              <span>{insight.date}</span>
-                            </div>
+                          <div className="flex items-center space-x-3 text-sm text-gray-500 dark:text-gray-400 mb-4">
+                            <span>{insight.date}</span>
                             <span>•</span>
                             <span>{insight.readTime}</span>
                           </div>
@@ -232,17 +231,14 @@ function InsightsContent() {
 
                             <Link
                               href={`/insights/${insight.id}`}
-                              className="group/btn flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors dark:text-blue-400 dark:hover:text-blue-300"
+                              className="group/btn inline-flex items-center space-x-1.5 text-blue-600 font-semibold hover:text-blue-700 transition-colors dark:text-blue-400 dark:hover:text-blue-300"
                             >
                               <span>Read More</span>
-                              <ArrowRight
-                                size={16}
-                                className="transition-transform group-hover/btn:translate-x-1"
-                              />
+                              <span aria-hidden="true" className="transition-transform group-hover/btn:translate-x-1">→</span>
                             </Link>
                           </div>
                         </div>
-                      </motion.article>
+                      </article>
                     ))}
                   </div>
                 ) : (
@@ -353,13 +349,5 @@ function InsightsContent() {
 
       <Footer />
     </>
-  )
-}
-
-export default function InsightsPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading insights...</div>}>
-      <InsightsContent />
-    </Suspense>
   )
 }

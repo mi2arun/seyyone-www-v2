@@ -9,12 +9,25 @@ import MedicalContactModal from '@/components/medical/MedicalContactModal'
 import MedicalInsights from '@/components/medical/MedicalInsights'
 import MedicalCTA from '@/components/medical/MedicalCTA'
 import Footer from '@/components/Footer'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 
 export default function MedicalPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildBreadcrumbSchema(
+              [{ name: 'Medical Services', path: '/medical' }],
+              'CollectionPage',
+              'Healthcare KPO Services | Seyyone'
+            )
+          ),
+        }}
+      />
       <Navigation />
       <main>
         <MedicalHero onOpenModal={() => setIsModalOpen(true)} />

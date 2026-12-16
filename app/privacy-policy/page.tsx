@@ -3,11 +3,24 @@
 import React from 'react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 import { motion } from 'framer-motion'
 
 export default function PrivacyPolicyPage() {
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(
+                        buildBreadcrumbSchema(
+                            [{ name: 'Privacy Policy', path: '/privacy-policy' }],
+                            'WebPage',
+                            'Privacy Policy | Seyyone'
+                        )
+                    ),
+                }}
+            />
             <Navigation />
             <main className="bg-white dark:bg-gray-900 min-h-screen">
                 {/* Hero Section */}

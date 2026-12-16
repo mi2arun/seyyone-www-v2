@@ -147,13 +147,12 @@ const Navigation = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <motion.img
+                <img
                   src="/logo-blue.png"
                   alt="Seyyone Logo"
+                  width={128}
+                  height={42}
                   className="w-32 h-32 object-contain cursor-pointer"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6 }}
                 />
               </motion.div>
             </Link>
@@ -191,7 +190,7 @@ const Navigation = () => {
 
                       <span className="relative z-10">{item.name}</span>
                       {item.type === 'dropdown' && (
-                        <ChevronDown size={16} className="ml-1 relative z-10 transition-transform group-hover:rotate-180" />
+                        <span aria-hidden="true" className="ml-1.5 relative z-10 text-xs leading-none transition-transform duration-200 group-hover:rotate-180">▾</span>
                       )}
                     </Link>
 

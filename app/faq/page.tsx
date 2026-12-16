@@ -104,47 +104,41 @@ export default function FAQPage() {
                         <div className="max-w-3xl mx-auto">
                             <div className="space-y-6">
                                 {faqItems.map((item, index) => (
-                                    <motion.div
+                                    <div
                                         key={index}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: index * 0.1, duration: 0.6 }}
                                         className="bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-teal-300 hover:shadow-xl group"
                                     >
                                         <button
+                                            type="button"
                                             onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                                            aria-expanded={openFaq === index}
                                             className="w-full px-10 py-8 flex items-center justify-between text-left"
                                         >
                                             <span className="text-xl font-bold text-gray-900 dark:text-gray-100 group-hover:text-teal-700 transition-colors pr-8">
                                                 {item.question}
                                             </span>
-                                            <motion.div
-                                                animate={{ rotate: openFaq === index ? 180 : 0 }}
-                                                transition={{ duration: 0.3 }}
-                                                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${openFaq === index ? 'bg-teal-600 text-white' : 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 group-hover:bg-teal-100 dark:text-teal-400'
+                                            <div
+                                                aria-hidden="true"
+                                                className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-normal leading-none transition-all duration-300 shrink-0 ${openFaq === index ? 'bg-teal-600 text-white rotate-45' : 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 group-hover:bg-teal-100 dark:text-teal-400'
                                                     }`}
                                             >
-                                                <ChevronDown size={24} strokeWidth={2.5} />
-                                            </motion.div>
+                                                +
+                                            </div>
                                         </button>
-                                        <AnimatePresence>
-                                            {openFaq === index && (
-                                                <motion.div
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: 'auto', opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.3, ease: 'easeInOut' }}
-                                                >
-                                                    <div className="px-10 pb-10 text-lg text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-50 dark:border-gray-800 pt-8">
-                                                        <div className="bg-gray-50 dark:bg-gray-950 rounded-2xl p-6 border-l-4 border-teal-600">
-                                                            {item.answer}
-                                                        </div>
+                                        <div
+                                            className={`grid transition-all duration-300 ease-in-out ${
+                                                openFaq === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                                            }`}
+                                        >
+                                            <div className="overflow-hidden">
+                                                <div className="px-10 pb-10 text-lg text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-50 dark:border-gray-800 pt-8">
+                                                    <div className="bg-gray-50 dark:bg-gray-950 rounded-2xl p-6 border-l-4 border-teal-600">
+                                                        {item.answer}
                                                     </div>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-                                    </motion.div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 ))}
                             </div>
                         </div>

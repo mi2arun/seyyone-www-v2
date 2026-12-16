@@ -6,6 +6,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://seyyone.com'),
   title: 'Seyyone - Healthcare Back Office Services | Medical Transcription & Billing',
   description: 'Leading healthcare back office services provider since 1999. HIPAA compliant medical transcription, billing, coding, and EHR support for hospitals worldwide.',
   keywords: 'medical transcription, medical billing, healthcare BPO, medical coding, EHR support, HIPAA compliant, medical scribe services',
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: 'your-google-verification-code',
+    google: 'KWOdxmVAjAXbSVRer4igtx5u7bo_U3PhfXgpYAR6IqQ',
   },
 }
 

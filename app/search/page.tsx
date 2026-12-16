@@ -1,120 +1,66 @@
-'use client';
-
-import React, { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Fuse from 'fuse.js';
-import { SearchDocument } from '@/lib/search-data';
-import searchIndexGenerated from '@/lib/search-index-generated.json';
-import Link from 'next/link';
-import { Search as SearchIcon, ArrowRight, FileText, ChevronRight } from 'lucide-react';
-import Navigation from '@/components/Navigation';
-
-const searchIndex = searchIndexGenerated as SearchDocument[];
-
-function SearchContent() {
-  const searchParams = useSearchParams();
-  const query = searchParams.get('q') || '';
-  const [results, setResults] = useState<SearchDocument[]>([]);
-
-  useEffect(() => {
-    if (query) {
-      const fuse = new Fuse(searchIndex, {
-        keys: ['title', 'snippet', 'category', 'content'],
-        threshold: 0.3,
-        includeMatches: true,
-        ignoreLocation: true,
-      });
-      const searchResults = fuse.search(query).map(res => res.item);
-      setResults(searchResults);
-    } else {
-      setResults([]);
-    }
-  }, [query]);
-
-  return (
-    <div className="container max-w-4xl mx-auto px-4">
-      <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-          Search Results
-        </h1>
-        <div className="flex items-center text-gray-600 dark:text-gray-400">
-          <SearchIcon className="h-5 w-5 mr-2" />
-          <span>Showing results for <strong className="text-gray-900 dark:text-gray-100 dark:text-gray-200">&quot;{query}&quot;</strong></span>
-        </div>
-      </div>
-
-      {results.length > 0 ? (
-        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden transition-colors">
-          <ul className="divide-y divide-gray-100 dark:divide-gray-800">
-            {results.map((result) => (
-              <li key={result.id} className="group hover:bg-gray-50 dark:hover:bg-gray-950/70 transition-colors">
-                <Link href={result.url} className="block p-6">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <div className="flex items-center space-x-2 mb-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900/30 dark:text-primary-300">
-                          {result.category}
-                        </span>
-                      </div>
-                      <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                        {result.title}
-                      </h2>
-                      <p className="text-gray-600 dark:text-gray-400">
-                        {result.snippet}
-                      </p>
-                    </div>
-                    <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-950 dark:bg-gray-800 group-hover:bg-primary-50 dark:group-hover:bg-primary-900/50 transition-colors mt-2">
-                      <ArrowRight className="h-5 w-5 text-gray-400 group-hover:text-primary-600 dark:group-hover:text-primary-400" />
-                    </div>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-12 text-center transition-colors">
-          <div className="mx-auto w-20 h-20 bg-gray-50 dark:bg-gray-950 dark:bg-gray-800 rounded-full flex items-center justify-center mb-6">
-            <SearchIcon className="h-10 w-10 text-gray-400 dark:text-gray-500" />
-          </div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">No results found</h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-8">
-            We couldn&apos;t find anything matching &quot;{query}&quot;. Try checking your spelling or using more general terms.
-          </p>
-          <div className="grid sm:grid-cols-2 gap-4 max-w-lg mx-auto">
-            <Link href="/medical" className="flex items-center p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 transition-colors">
-              <FileText className="h-6 w-6 text-primary-500 mr-3" />
-              <div className="text-left">
-                <div className="font-semibold text-gray-900 dark:text-gray-100">Medical Services</div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">Browse healthcare solutions</div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-gray-400 ml-auto" />
-            </Link>
-            <Link href="/technology" className="flex items-center p-4 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 transition-colors">
-              <FileText className="h-6 w-6 text-primary-500 mr-3" />
-              <div className="text-left">
-                <div className="font-semibold text-gray-900 dark:text-gray-100">Technology</div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">Software & IT solutions</div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-gray-400 ml-auto" />
-            </Link>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+import React, { Suspense } from 'react'
+import Link from 'next/link'
+import Navigation from '@/components/Navigation'
+import Footer from '@/components/Footer'
+import SearchResultsClient from '@/components/search/SearchResultsClient'
 
 export default function SearchResultsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300 flex flex-col">
       <Navigation />
-      
-      <main className="pt-32 pb-20">
-        <Suspense fallback={<div className="container max-w-4xl mx-auto px-4 py-12 text-center text-gray-500 dark:text-gray-400">Loading search results...</div>}>
-          <SearchContent />
-        </Suspense>
+
+      <main className="pt-32 pb-20 flex-grow">
+        <div className="container max-w-4xl mx-auto px-4">
+          <div className="mb-4">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">
+              Search Seyyone
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Find healthcare KPO services, custom software solutions, clinical documentation guides, and open careers across our website.
+            </p>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="py-6 text-gray-500 dark:text-gray-400">
+                Loading search index...
+              </div>
+            }
+          >
+            <SearchResultsClient />
+          </Suspense>
+
+          <section aria-label="Popular Pages" className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+              Quick Directory Links
+            </h2>
+            <div className="flex flex-wrap gap-3 text-sm">
+              {[
+                { label: 'Medical Transcription', href: '/medical/medical-transcription' },
+                { label: 'Virtual Medical Scribe', href: '/medical/medical-scribe' },
+                { label: 'Medical Billing & RCM', href: '/medical/medical-billing' },
+                { label: 'Medical Record Summarization', href: '/medical/medical-record-summarization' },
+                { label: 'Peer Review Summary', href: '/medical/peer-review-summary' },
+                { label: 'APS Summary', href: '/medical/aps-summary' },
+                { label: 'EHR / EMR Management', href: '/medical/ehr-emr' },
+                { label: 'Insights & Resources', href: '/insights' },
+                { label: 'Careers at Seyyone', href: '/careers' },
+                { label: 'Contact Us', href: '/contact' },
+              ].map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="px-3.5 py-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-blue-500 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
       </main>
+
+      <Footer />
     </div>
-  );
+  )
 }

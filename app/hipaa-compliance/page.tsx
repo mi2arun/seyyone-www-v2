@@ -104,6 +104,29 @@ export default function HIPAACompliancePage() {
                 <p>
                   Our HIPAA compliance program is not just a checkbox; it is a continuously evolving system of safeguards designed to stay ahead of emerging threats and changing regulations. Our team is trained periodically, and our systems are audited regularly to ensure total adherence to the Health Insurance Portability and Accountability Act.
                 </p>
+                <p>
+                  From dedicated medical transcription and virtual medical scribing teams to IME record summarization, revenue cycle billing, and custom healthcare software engineering, every engagement operates under strict zero-trust network segmentation, role-based least-privilege permissions, and signed Business Associate Agreements so healthcare organizations retain full ownership and confidentiality over patient health data.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6 mt-12 text-left">
+                <div className="bg-gray-50 dark:bg-gray-950 p-6 rounded-2xl border border-gray-200 dark:border-gray-800">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">Physical Safeguards</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    24/7 biometric facility access, CCTV monitoring, badge-controlled entry zones, and strict zero-personal-device production floors prevent unauthorized physical viewing or capture of clinical records.
+                  </p>
+                </div>
+                <div className="bg-gray-50 dark:bg-gray-950 p-6 rounded-2xl border border-gray-200 dark:border-gray-800">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">Technical Safeguards</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Enterprise firewalls, end-to-end encrypted VPN gateways, disabled USB/removable media ports, blocked external web mail, and zero permanent local storage keep PHI solely inside authorized client EMRs.
+                  </p>
+                </div>
+                <div className="bg-gray-50 dark:bg-gray-950 p-6 rounded-2xl border border-gray-200 dark:border-gray-800">
+                  <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">Administrative Safeguards</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Signed Business Associate Agreements (BAAs), Chief Compliance Officer oversight, mandatory onboarding and annual HIPAA certification, and documented incident response protocols ensure full accountability.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -124,32 +147,26 @@ export default function HIPAACompliancePage() {
                     key={index}
                     className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-blue-300 hover:shadow-md"
                   >
-                    <button
-                      onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                      className="w-full px-8 py-6 flex items-center justify-between text-left"
-                    >
-                      <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
-                      <motion.div
-                        animate={{ rotate: openFaq === index ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                        aria-expanded={openFaq === index}
+                        className="w-full px-8 py-6 flex items-center justify-between text-left"
                       >
-                        <ChevronDown className={`text-blue-600 transition-colors ${openFaq === index ? 'text-blue-700 dark:text-blue-300' : ''}`} size={24} />
-                      </motion.div>
-                    </button>
-                    <AnimatePresence>
-                      {openFaq === index && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        >
+                        <span className="text-lg font-bold text-gray-900 dark:text-gray-100">{item.question}</span>
+                        <span aria-hidden="true" className={`flex-shrink-0 w-7 h-7 rounded-full bg-gray-100 dark:bg-gray-800 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl font-normal leading-none transition-transform duration-300 ${openFaq === index ? 'rotate-45' : ''}`}>+</span>
+                      </button>
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${
+                          openFaq === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
                           <div className="px-8 pb-8 text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-gray-800 pt-6">
                             {item.answer}
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                        </div>
+                      </div>
                   </div>
                 ))}
               </div>

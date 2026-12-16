@@ -3,6 +3,7 @@
 import Navigation from '@/components/Navigation'
 import ContactInfo from '@/components/ContactInfo'
 import Footer from '@/components/Footer'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 import { motion } from 'framer-motion'
 import { MessageSquare, Star, Quote, Award, ShieldCheck, Users } from 'lucide-react'
 
@@ -60,6 +61,21 @@ export default function TestimonialsPage() {
 
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(
+                        buildBreadcrumbSchema(
+                            [
+                                { name: 'About Us', path: '/about' },
+                                { name: 'Testimonials', path: '/about/testimonials' },
+                            ],
+                            'WebPage',
+                            'Client Testimonials | Seyyone'
+                        )
+                    ),
+                }}
+            />
             <Navigation />
             <main>
                 {/* Hero Section */}
@@ -130,10 +146,8 @@ export default function TestimonialsPage() {
                                     </div>
 
                                     <div className="relative z-10 flex flex-col h-full">
-                                        <div className="flex mb-6 text-yellow-400">
-                                            {[...Array(t.rating)].map((_, i) => (
-                                                <Star key={i} size={18} fill="currentColor" />
-                                            ))}
+                                        <div className="flex mb-6 text-yellow-400 text-lg tracking-wider" aria-label={`${t.rating} out of 5 stars`}>
+                                            {'★'.repeat(t.rating)}
                                         </div>
 
                                         <p className="mb-8 text-lg font-medium leading-relaxed text-gray-700 dark:text-gray-300 flex-grow">
@@ -141,7 +155,7 @@ export default function TestimonialsPage() {
                                         </p>
 
                                         <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
-                                            <h4 className="text-xl font-bold text-gray-900 dark:text-gray-100">{t.author}</h4>
+                                            <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{t.author}</h2>
                                             <p className="font-semibold text-blue-600 uppercase text-xs tracking-widest dark:text-blue-400">{t.location}</p>
                                         </div>
                                     </div>

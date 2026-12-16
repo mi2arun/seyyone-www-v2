@@ -11,7 +11,7 @@ function safeDate(dateStr: string | undefined, fallback: Date): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const defaultLastMod = new Date('2026-12-12T00:00:00.000Z')
+  const defaultLastMod = new Date('2026-12-15T00:00:00.000Z')
 
   const staticRoutes: Array<{ path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' },

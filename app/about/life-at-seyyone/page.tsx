@@ -3,8 +3,10 @@
 import Navigation from '@/components/Navigation'
 import ContactInfo from '@/components/ContactInfo'
 import Footer from '@/components/Footer'
+import { buildBreadcrumbSchema } from '@/lib/schema'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Users, Heart, Coffee, Sun, Smile, Award, Star, X, ChevronLeft, ChevronRight, Folder } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
@@ -40,12 +42,12 @@ const categories = [
         id: 'workplace-training',
         title: 'Workplace & Training',
         description: 'Biometric-controlled training labs and secure workspace infrastructure.',
-        image: '/images/medical_scribe_training.png',
+        image: '/images/medical_scribe_training.webp',
         items: [
             {
                 title: 'Medical Scribes Training',
                 description: 'Comprehensive specialty-specific training for virtual scribes',
-                image: '/images/medical_scribe_training.png'
+                image: '/images/medical_scribe_training.webp'
             }
         ]
     },
@@ -53,12 +55,12 @@ const categories = [
         id: 'operations-support',
         title: 'Operations & Support',
         description: 'Medical billing, transcription, and healthcare BPO operations.',
-        image: '/images/healthcare_bpo_ops.png',
+        image: '/images/healthcare_bpo_ops.webp',
         items: [
             {
                 title: 'Healthcare BPO Operations',
                 description: 'Our state-of-the-art medical transcription and RCM billing floor',
-                image: '/images/healthcare_bpo_ops.png'
+                image: '/images/healthcare_bpo_ops.webp'
             }
         ]
     },
@@ -66,17 +68,17 @@ const categories = [
         id: 'engineering-innovation',
         title: 'Engineering & Innovation',
         description: 'Our software development team building AI models and cloud architecture.',
-        image: '/images/software_development_team.png',
+        image: '/images/software_development_team.webp',
         items: [
             {
                 title: 'Software & AI Engineering',
                 description: 'Our tech division building custom EHR integrations and AI/ML models',
-                image: '/images/software_development_team.png'
+                image: '/images/software_development_team.webp'
             },
             {
                 title: 'Infrastructure & Data Security',
                 description: 'HIPAA-compliant secure facilities and robust network architecture',
-                image: '/images/data_security_infra.png'
+                image: '/images/data_security_infra.webp'
             }
         ]
     },
@@ -84,12 +86,12 @@ const categories = [
         id: 'events-leadership',
         title: 'Events & Leadership',
         description: 'Celebrating milestones, team thanksgiving lunch, and leadership events.',
-        image: '/Seyyone-Group-Photo-Updated.png',
+        image: '/Seyyone-Group-Photo-Updated.webp',
         items: [
             {
                 title: 'Annual Celebration',
                 description: 'Celebrating milestones and employee achievements together',
-                image: '/Seyyone-Group-Photo-Updated.png'
+                image: '/Seyyone-Group-Photo-Updated.webp'
             },
             {
                 title: 'Thanksgiving Team Lunch',
@@ -143,6 +145,21 @@ export default function LifeAtSeyyonePage() {
 
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(
+                        buildBreadcrumbSchema(
+                            [
+                                { name: 'About Us', path: '/about' },
+                                { name: 'Life at Seyyone', path: '/about/life-at-seyyone' },
+                            ],
+                            'WebPage',
+                            'Life at Seyyone'
+                        )
+                    ),
+                }}
+            />
             <Navigation />
             <main>
                 {/* Hero Section */}
@@ -175,6 +192,26 @@ export default function LifeAtSeyyonePage() {
                                 Discover a culture of innovation, excellence, and collaboration.
                                 At Seyyone, we&rsquo;re not just employees; we&rsquo;re a team driven by passion.
                             </motion.p>
+                        </div>
+                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -209,6 +246,26 @@ export default function LifeAtSeyyonePage() {
                                     </motion.div>
                                 )
                             })}
+                        </div>
+                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -253,6 +310,26 @@ export default function LifeAtSeyyonePage() {
                                 </motion.div>
                             ))}
                         </div>
+                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
@@ -265,18 +342,38 @@ export default function LifeAtSeyyonePage() {
                                 We&rsquo;re always looking for talented individuals who share our values and passion for excellence.
                             </p>
                             <div className="flex flex-col justify-center gap-4 sm:flex-row">
-                                <a
+                                <Link
                                     href="/careers"
                                     className="px-8 py-4 font-semibold text-blue-600 transition-colors bg-white dark:bg-gray-900 rounded-xl hover:bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400"
                                 >
                                     Explore Careers
-                                </a>
-                                <a
+                                </Link>
+                                <Link
                                     href="/contact"
                                     className="px-8 py-4 font-semibold text-white transition-colors border-2 border-white rounded-xl hover:bg-white hover:text-blue-600"
                                 >
                                     Contact Us
-                                </a>
+                                </Link>
+                            </div>
+                        </div>
+                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
+                                </p>
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
+                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
+                                </p>
                             </div>
                         </div>
                     </div>
