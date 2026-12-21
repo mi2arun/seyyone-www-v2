@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Calendar, Tag, BookOpen } from 'lucide-react'
+import { Calendar, Tag, BookOpen } from 'lucide-react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import FaqAccordionSection, { FaqItem } from '@/components/FaqAccordionSection'
@@ -72,7 +72,7 @@ export default function InsightArticleShell({
           className="group flex flex-col w-full sm:w-1/2 p-4 rounded-2xl hover:bg-white dark:hover:bg-gray-900 hover:shadow-md border border-gray-100 dark:border-gray-800 hover:border-blue-100 transition-all bg-gray-50/50 dark:bg-gray-950/50"
         >
           <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 flex items-center uppercase tracking-wider font-semibold">
-            <ArrowLeft className="w-3 h-3 mr-1 group-hover:-translate-x-1 transition-transform" /> Previous Post
+            <span aria-hidden="true" className="mr-1 transition-transform group-hover:-translate-x-1">←</span> Previous Post
           </span>
           <span className="font-bold text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-blue-600 transition-colors">
             {prevPost.title}
@@ -88,7 +88,7 @@ export default function InsightArticleShell({
           className="group flex flex-col items-end text-right w-full sm:w-1/2 p-4 rounded-2xl hover:bg-white dark:hover:bg-gray-900 hover:shadow-md border border-gray-100 dark:border-gray-800 hover:border-blue-100 transition-all bg-gray-50/50 dark:bg-gray-950/50"
         >
           <span className="text-xs text-gray-500 dark:text-gray-400 mb-1 flex items-center uppercase tracking-wider font-semibold">
-            Next Post <ArrowRight className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" />
+            Next Post <span aria-hidden="true" className="ml-1 transition-transform group-hover:translate-x-1">→</span>
           </span>
           <span className="font-bold text-gray-900 dark:text-gray-100 line-clamp-1 group-hover:text-blue-600 transition-colors">
             {nextPost.title}
@@ -109,13 +109,18 @@ export default function InsightArticleShell({
           <div className="container py-12">
             <div className="max-w-4xl mx-auto">
               {!isModal && (
-                <Link
-                  href="/insights"
-                  className="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-blue-600 transition-colors mb-8 group"
-                >
-                  <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
-                  Back to Insights
-                </Link>
+                <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-8">
+                  <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                    Home
+                  </Link>
+                  <span aria-hidden="true" className="text-gray-400">/</span>
+                  <Link
+                    href="/insights"
+                    className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  >
+                    Insights
+                  </Link>
+                </div>
               )}
               <div className="flex items-center space-x-2 mb-6">
                 <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider dark:bg-blue-900/40 dark:text-blue-300">
@@ -159,7 +164,6 @@ export default function InsightArticleShell({
           <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-12">
             {/* Main Article */}
             <div className="lg:w-2/3 flex flex-col gap-8">
-              {prevNextNav}
               <article
                 className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-xl blog-content max-w-none"
                 dangerouslySetInnerHTML={{ __html: articleHtml }}

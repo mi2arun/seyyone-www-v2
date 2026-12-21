@@ -139,17 +139,21 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
     ],
   }
 
-  const relatedPosts = [...insightPosts]
-    .filter((p) => p.id !== post.id)
-    .sort((a, b) => (a.category === post.category ? -1 : 1))
+  const rotatedPool = [
+    ...insightPosts.slice(postIndex + 1),
+    ...insightPosts.slice(0, postIndex),
+  ]
+  const sameCategory = rotatedPool.filter((p) => p.category === post.category)
+  const otherCategory = rotatedPool.filter((p) => p.category !== post.category)
+  const relatedPosts = [...sameCategory, ...otherCategory]
     .slice(0, 3)
     .map((p) => ({
       id: p.id,
       title: p.title,
       readTime: p.readTime,
       image: p.image,
-      imageAlt: p.imageAlt,
-      imageTitle: p.imageTitle,
+      ...(p.imageAlt && p.imageAlt !== p.title ? { imageAlt: p.imageAlt } : {}),
+      ...(p.imageTitle && p.imageTitle !== p.title ? { imageTitle: p.imageTitle } : {}),
     }))
 
   return (
@@ -169,8 +173,8 @@ export default function InsightPage({ params, searchParams }: InsightPageProps) 
           date: post.date,
           readTime: post.readTime,
           image: post.image,
-          imageAlt: post.imageAlt,
-          imageTitle: post.imageTitle,
+          ...(post.imageAlt && post.imageAlt !== post.title ? { imageAlt: post.imageAlt } : {}),
+          ...(post.imageTitle && post.imageTitle !== post.title ? { imageTitle: post.imageTitle } : {}),
         }}
         articleHtml={articleHtml}
         extractedFaqs={extractedFaqs}

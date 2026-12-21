@@ -1,0 +1,81 @@
+# Seyyone
+
+> Seyyone (founded in 1999 in Coimbatore, India) provides HIPAA-compliant Healthcare KPO services and custom enterprise software & technology solutions to healthcare practices, hospitals, insurance carriers, and businesses worldwide.
+
+Key facts:
+- Experience: 25+ years (established 1999)
+- Focus: Healthcare back-office operations (medical transcription, virtual scribing, medical billing/RCM, EHR/EMR management, IME record summarization, peer review summaries, APS summaries) and IT/software engineering.
+- Security: HIPAA-compliant workflows with encrypted transfer and access-controlled delivery centers.
+- Official site: https://seyyone.com
+- Sitemap: https://seyyone.com/sitemap.xml
+
+## Company & Trust
+- [Home](https://seyyone.com/): Overview of Seyyone Healthcare KPO and Technology Services.
+- [About Seyyone](https://seyyone.com/about): Company history, global delivery footprint, and leadership since 1999.
+- [Life at Seyyone](https://seyyone.com/about/life-at-seyyone): Campus culture, academy mentorship, and collaborative teams.
+- [Client Testimonials](https://seyyone.com/about/testimonials): Feedback from physicians, clinics, and enterprise clients.
+- [HIPAA Compliance](https://seyyone.com/hipaa-compliance): Administrative, physical, and technical PHI safeguards.
+- [Frequently Asked Questions](https://seyyone.com/faq): Answers on services, turnaround times, EHR integration, accuracy, and pricing models.
+- [Contact Seyyone](https://seyyone.com/contact): Consultation requests and contact details.
+- [Careers](https://seyyone.com/careers): Current and past job openings.
+- [Privacy Policy](https://seyyone.com/privacy-policy): Data collection and privacy standards.
+
+## Current Job Openings
+- [Business Development Executive](https://seyyone.com/careers/jobs/11): Work from Office, Night Shift, Coimbatore.
+- [AR Caller](https://seyyone.com/careers/jobs/12): Revenue Cycle Management accounts receivable follow-up role.
+
+## Healthcare KPO Services
+- [Healthcare KPO Overview](https://seyyone.com/medical): Full suite of HIPAA-compliant medical back-office solutions.
+- [Medical Transcription](https://seyyone.com/medical/medical-transcription): Multi-specialty dictation transcription with multi-tier QA.
+- [Medical Scribe](https://seyyone.com/medical/medical-scribe): Real-time virtual medical scribing integrated into client EHR/EMR systems.
+- [Medical Billing & RCM](https://seyyone.com/medical/medical-billing): End-to-end revenue cycle management, claims submission, and denial recovery.
+- [Medical Record Summarization & IME](https://seyyone.com/medical/medical-record-summarization): Chronological summaries for IME physicians, legal, and insurance review.
+- [Peer Review Summary](https://seyyone.com/medical/peer-review-summary): Objective clinical peer review documentation supporting utilization and medico-legal decisions.
+- [APS Summary](https://seyyone.com/medical/aps-summary): Attending Physician Statement summaries for life, disability, and LTC underwriting.
+- [EHR / EMR Management](https://seyyone.com/medical/ehr-emr): Electronic health record data entry, optimization, and migration support.
+
+## Technology & Software Services
+- [Technology Services Overview](https://seyyone.com/technology): Enterprise software engineering, cloud, AI/ML, and infrastructure services.
+- [Cloud Solutions](https://seyyone.com/technology/cloud-solutions): Cloud architecture, AWS/Azure, DevOps, and migration.
+- [Software Services](https://seyyone.com/technology/software-services): Custom full-stack application development and API integration.
+- [Talent Management](https://seyyone.com/technology/talent-management): IT staffing, recruitment, and team augmentation.
+- [AI/ML Solutions](https://seyyone.com/technology/ai-ml-solutions): Applied machine learning, NLP, computer vision, and predictive analytics.
+- [Mobile Solutions](https://seyyone.com/technology/mobile-solutions): Native and cross-platform mobile apps (iOS, Android, React Native, Flutter).
+- [Remote Hardware & Infra](https://seyyone.com/technology/remote-hardware-infra): Remote infrastructure monitoring and hardware support.
+- [Analytics & Reporting](https://seyyone.com/technology/analytics-reporting): BI dashboards, ETL pipelines, and custom reporting.
+
+## Blogs & Insights
+- [EMR Data Management: Let Your Front Office Focus on Patients, Not Data Entry](https://seyyone.com/insights/emr-data-management-front-office-focus-patients): Overnight HIPAA-compliant EMR data management eliminates chart backlogs, frees front-office staff from repetitive computer work, and ensures patient charts are 
+- [Medical Summarization and IME Report Preparation: How Seyyone Helps IME Physicians](https://seyyone.com/insights/medical-summarization-ime-report-preparation-physicians): Voluminous claimant records can take 3 to 4 days to review. Learn how Seyyone condenses lengthy medical files into chronological briefs and delivers fast, court
+- [Medical Transcription and Scribing Services: Which One Is Right for Your Practice?](https://seyyone.com/insights/medical-transcription-vs-scribing-which-is-right): Compare offline medical transcription (12–24 hr turnaround) with live and recorded medical scribing (<1 hr) to eliminate physician pajama time while keeping pat
+- [Peer Review Summaries: What They Are and Why They Matter](https://seyyone.com/insights/peer-review-summaries-what-they-are-why-they-matter): When insurers question medical necessity before paying a claim, structured peer review summaries give reviewing physicians chronological visit briefs, claims ta
+- [Five Intriguing Factors about the HIPAA Act and its effective Implementation at your Practice](https://seyyone.com/insights/five-intriguing-factors-hipaa-act-effective-implementation): From HIPAA's five titles to monetary penalties and risk management strategies — here are five essential factors every practice must understand to stay compliant
+- [Electronic medical records and patients privacy](https://seyyone.com/insights/electronic-medical-records-and-patients-privacy): As healthcare organizations worldwide adopt EMR systems, critical questions arise around patient privacy, data security, and ethical responsibilities. Here is w
+- [The Advent of Medical Scribes](https://seyyone.com/insights/the-advent-of-medical-scribes): From a mutually beneficial arrangement with medical students to a booming remote scribing industry, discover how medical scribes became an essential part of mod
+- [Seyyone Assisting a Urology Clinic With Their EMR Management and Scribe](https://seyyone.com/insights/seyyone-assisting-urology-clinic-emr-management-scribe): How Seyyone partnered with a urology clinic since 2014 to streamline EMR management, document filing, lab abstraction, and order confirmations — growing into fu
+- [How Indian Healthcare BPO Can Contribute To Macra/Mips in the Future?](https://seyyone.com/insights/indian-healthcare-bpo-macra-mips-future): As MACRA/MIPS reshapes the US healthcare payment system, Indian healthcare BPO companies like Seyyone are uniquely positioned to help physicians navigate the re
+- [Dermatologists desperately need scribes – why?](https://seyyone.com/insights/dermatologists-desperately-need-scribes-why): Dermatologists are among the busiest specialists, yet EMR adoption has cut their patient load by 50%. Discover why scribes are the perfect solution for dermatol
+- [Skilled Data Entry, An Extra Burden On Medical Assistants?!](https://seyyone.com/insights/skilled-data-entry-extra-burden-on-medical-assistants): EMR implementation has placed a heavy data entry burden on medical assistants. Could outsourcing skilled data entry be the solution doctors need to see more pat
+- [How outsourcing back office services help medical practices](https://seyyone.com/insights/how-outsourcing-back-office-services-help-medical-practices): From cost savings and improved efficiency to regulatory compliance and better patient care — discover how outsourcing back office services gives medical practic
+- [All about outsourcing virtual office assistance for office managers](https://seyyone.com/insights/outsourcing-virtual-office-assistance-office-managers): From filing medical records to entering demographics into EMR — virtual office assistants are helping practice managers reclaim their time and grow their busine
+- [Revolution of virtual scribing with smartphone recording apps](https://seyyone.com/insights/revolution-virtual-scribing-smartphone-recording-apps): Smartphone recording apps are transforming virtual scribing, enabling real-time EMR documentation while freeing physicians to focus entirely on their patients.
+- [Limitations of Voice Recognition Technology in EMRs](https://seyyone.com/insights/limitations-voice-recognition-technology-emrs): Voice recognition software in EMRs promises to save time but is error-prone. A JAMA study reveals how documentation errors and insufficient clinical review are 
+- [Generate Maximum Revenue – A Know-How on Chiropractic Billing](https://seyyone.com/insights/generate-maximum-revenue-chiropractic-billing): More patients does not always mean more revenue. Discover the key billing strategies every chiropractic clinic needs to reduce denials, improve cash flow, and g
+- [Scope and Growth of Artificial Intelligence in American Healthcare Industry](https://seyyone.com/insights/scope-growth-artificial-intelligence-american-healthcare): From brain-computer interfaces to AI-powered radiology tools and smart ICU devices — explore how artificial intelligence is transforming every corner of the Ame
+- [Learn Effective ways to surpass Patient Restrictions and Staff troubles at your Clinic](https://seyyone.com/insights/effective-ways-surpass-patient-restrictions-staff-troubles-clinic): From staff burnout and patient dissatisfaction to physician credentialing and insurance enrollment — here are proven strategies every practice administrator nee
+- [Evolution Of Medical Transcription Into Scribing - 2](https://seyyone.com/insights/evolution-of-medical-transcription-into-scribing-2): From HIPAA to MACRA/MIPS, discover how EMR mandates transformed medical transcription and gave birth to the scribing profession as we know it today.
+- [India as the best destination for outsourcing healthcare services](https://seyyone.com/insights/india-best-destination-outsourcing-healthcare-services): India holds over 65% of global IT offshoring and 46% of the global BPO market. Discover why India remains the world's number one choice for healthcare BPO outso
+- [Revenue Cycle Management woes faced by a clinic manager](https://seyyone.com/insights/revenue-cycle-management-woes-clinic-manager): From claim denials and EMR errors to staff shortages and billing mistakes — the clinic manager's role in revenue cycle management is an uphill battle. Here is h
+- [Patient's dissatisfaction in the clinics in the current day scenario](https://seyyone.com/insights/patients-dissatisfaction-in-clinics-current-day-scenario): From front office staff glued to screens to doctors spending more time on EMRs than patients — patient dissatisfaction is rising. Here is what clinics must do t
+- [Front office staff haunted by computers and EMRs in healthcare](https://seyyone.com/insights/front-office-staff-haunted-by-computers-emrs-healthcare): EMR implementation is overwhelming front office staff with data entry, overtime, and burnout. Discover how the right technology and outsourcing strategy can tra
+- [Hospital Burnout – A Howling Stint](https://seyyone.com/insights/hospital-burnout-a-howling-stint): Doctors are spending more time staring at computer screens than listening to patients. The EMR revolution is fuelling a physician burnout crisis that is driving
+- [Non-tech-savvy doctors and EMR navigation difficulties](https://seyyone.com/insights/non-tech-savvy-doctors-emr-navigation-difficulties): Despite the proven benefits of EMR systems, physician resistance remains the biggest barrier to adoption. Here is why non-tech-savvy doctors struggle and what c
+- [Outsourcing HealthCare Data Management services – Need of the Hour](https://seyyone.com/insights/outsourcing-healthcare-data-management-need-of-the-hour): Medical transcription is a thing of the past. With EMR adoption reshaping healthcare, outsourcing health information management is no longer optional — it is th
+- [Intend to Serve the patients or the EMRs?](https://seyyone.com/insights/intend-to-serve-patients-or-emrs): A Deloitte study reveals 7 out of 10 physicians believe EHRs reduce their productivity. Are doctors spending more time serving EMRs than their patients? Here is
+- [Evolution Of Medical Transcription Into Scribing](https://seyyone.com/insights/evolution-of-medical-transcription-into-scribing): From doctors scribbling on notes to outsourced transcription in India — trace the fascinating evolution of medical documentation through the decades.
+- [How Outsourcing EMR services saved me – A small practice manager](https://seyyone.com/insights/how-outsourcing-emr-services-saved-me-small-practice-manager): A small practice manager shares how outsourcing EMR services transformed their overworked team, restored work-life balance, and helped grow their patient base m
+- [Near Real Time Transcription – An Alternate for live scribes](https://seyyone.com/insights/near-real-time-transcription-alternate-live-scribes): Physicians using scribes face unique challenges. Discover how near-real-time transcription offers a hassle-free, cost-effective alternative to both live and vir
+- [Virtual Scribes – The future of medical transcription](https://seyyone.com/insights/virtual-scribes-future-of-medical-transcription): Physicians across the United States are rapidly shifting from outsourced transcription to virtual scribe services. Here is why this trend is growing and what it
+
+## Insights Hub
+- [All Insights & Resources](https://seyyone.com/insights): Browse all healthcare KPO and technology blogs, articles, and case studies.

@@ -1,12 +1,14 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
+Allow: /api/insights-image/
 Disallow: /api/
 Disallow: /admin/
 
 # Explicit instructions for Googlebot
 User-agent: Googlebot
 Allow: /
+Allow: /api/insights-image/
 Disallow: /api/
 Disallow: /admin/
 

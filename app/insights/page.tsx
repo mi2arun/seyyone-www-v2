@@ -5,7 +5,7 @@ import Navigation from '@/components/Navigation'
 
 import Footer from '@/components/Footer'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BookOpen, FileText, FileCheck, Award, Calendar, ArrowRight, X, Maximize2 } from 'lucide-react'
+import { BookOpen, FileText, FileCheck, Award, Calendar, ArrowRight, X } from 'lucide-react'
 import { BlogAuthorLogo } from '@/components/insights/BlogBrandEnhancements'
 import ProtectedBlogImage from '@/components/insights/ProtectedBlogImage'
 import { buildBreadcrumbSchema } from '@/lib/schema'
@@ -194,9 +194,9 @@ export default function InsightsPage() {
                             </div>
                           )}
                           {/* Quick View Overlay */}
-                          <div className="absolute inset-0 z-[3] bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <div className="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-full font-medium flex items-center space-x-2">
-                              <Maximize2 size={16} />
+                          <div className="absolute inset-0 z-[3] bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity flex items-center justify-center">
+                            <div className="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-full font-medium flex items-center gap-2">
+                              <span aria-hidden="true" className="text-sm leading-none">⤢</span>
                               <span>Quick View</span>
                             </div>
                           </div>

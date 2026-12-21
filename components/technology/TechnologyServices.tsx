@@ -11,8 +11,7 @@ import {
   Users,
   Database,
   Shield,
-  ArrowRight,
-  Zap
+  ArrowRight
 } from 'lucide-react'
 
 const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
@@ -172,7 +171,10 @@ const TechnologyServices = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   <div className="space-y-2 mb-6">
                     {service.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center space-x-2">
-                        <Zap size={14} className="text-purple-500 flex-shrink-0" />
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 rounded-full bg-purple-500 flex-shrink-0"
+                        />
                         <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
                       </div>
                     ))}

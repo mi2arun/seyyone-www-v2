@@ -165,7 +165,12 @@ const MedicalServices = () => {
                   <div className="space-y-2 mb-6">
                     {service.features.map((feature, idx) => (
                       <div key={idx} className="flex items-center space-x-2">
-                        <Shield size={14} className="text-green-500 flex-shrink-0" />
+                        <span
+                          aria-hidden="true"
+                          className="w-4 h-4 rounded-full bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 flex items-center justify-center text-[10px] font-bold flex-shrink-0"
+                        >
+                          ✓
+                        </span>
                         <span className="text-sm text-gray-700 dark:text-gray-300">{feature}</span>
                       </div>
                     ))}

@@ -102,12 +102,16 @@ export default function FAQPage() {
                 <section className="py-24">
                     <div className="container">
                         <div className="max-w-3xl mx-auto">
+                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 text-center">
+                                Common Questions About Our Services &amp; Compliance
+                            </h2>
                             <div className="space-y-6">
                                 {faqItems.map((item, index) => (
                                     <div
                                         key={index}
                                         className="bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:border-teal-300 hover:shadow-xl group"
                                     >
+                                        <h3 className="m-0">
                                         <button
                                             type="button"
                                             onClick={() => setOpenFaq(openFaq === index ? null : index)}
@@ -125,6 +129,7 @@ export default function FAQPage() {
                                                 +
                                             </div>
                                         </button>
+                                        </h3>
                                         <div
                                             className={`grid transition-all duration-300 ease-in-out ${
                                                 openFaq === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'

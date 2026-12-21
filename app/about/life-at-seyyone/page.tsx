@@ -247,26 +247,6 @@ export default function LifeAtSeyyonePage() {
                                 )
                             })}
                         </div>
-                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
-                                </p>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
-                                </p>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
-                                </p>
-                            </div>
-                        </div>
                     </div>
                 </section>
 
@@ -310,26 +290,6 @@ export default function LifeAtSeyyonePage() {
                                 </motion.div>
                             ))}
                         </div>
-                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
-                                </p>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
-                                </p>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
-                                </p>
-                            </div>
-                        </div>
                     </div>
                 </section>
 
@@ -356,24 +316,34 @@ export default function LifeAtSeyyonePage() {
                                 </Link>
                             </div>
                         </div>
-                        <div className="mt-16 grid gap-8 md:grid-cols-3 bg-gray-50 dark:bg-gray-950 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">25+ Years of Stability</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Founded in 1999 in Coimbatore, Seyyone provides long-term career stability across Healthcare KPO and custom enterprise software engineering teams serving clients across 7 countries.
-                                </p>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Academy &amp; Mentorship</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Structured onboarding in medical terminology, EHR workflows, US RCM denial resolution, and HIPAA compliance pairs new hires directly with seasoned domain specialists and team leads.
-                                </p>
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">Secure, Collaborative Teams</h2>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                                    Teams operate inside access-controlled, modern workspaces with dedicated US-shift alignment, ergonomic setups, collaborative engineering sprints, and milestone celebrations year-round.
-                                </p>
+                        <div className="mt-16 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-950 dark:to-gray-900 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800">
+                            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                                <div>
+                                    <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Current Open Roles</h2>
+                                    <p className="text-gray-600 dark:text-gray-400 text-sm">
+                                        Explore our active openings in Coimbatore and join our healthcare and technology teams.
+                                    </p>
+                                </div>
+                                <div className="flex flex-wrap gap-3">
+                                    <Link
+                                        href="/careers/jobs/11"
+                                        className="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:border-blue-400 transition-colors"
+                                    >
+                                        Business Development Executive
+                                    </Link>
+                                    <Link
+                                        href="/careers/jobs/12"
+                                        className="px-4 py-2.5 rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:border-blue-400 transition-colors"
+                                    >
+                                        AR Caller
+                                    </Link>
+                                    <Link
+                                        href="/careers"
+                                        className="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
+                                    >
+                                        View All Careers
+                                    </Link>
+                                </div>
                             </div>
                         </div>
                     </div>

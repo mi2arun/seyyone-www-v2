@@ -139,10 +139,11 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
               >
                 <div className="h-full bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.2)] transition-all duration-500 border border-gray-100 dark:border-gray-800 hover:border-blue-200 group-hover:-translate-y-1">
                   {/* Rating */}
-                  <div className="flex items-center space-x-1 mb-6">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} size={16} className="text-yellow-400 fill-current" />
-                    ))}
+                  <div className="flex items-center mb-6">
+                    <span className="sr-only">{testimonial.rating} out of 5 stars</span>
+                    <span aria-hidden="true" className="text-yellow-400 text-lg leading-none tracking-wider">
+                      {'★'.repeat(testimonial.rating)}
+                    </span>
                   </div>
 
                   {/* Quote */}
@@ -168,7 +169,12 @@ const MedicalTestimonials = ({ onOpenModal }: { onOpenModal: () => void }) => {
                   {/* Results */}
                   <div className="bg-green-50 dark:bg-green-900/30 border border-green-200 rounded-lg p-3 mb-6 dark:border-green-800/60">
                     <div className="flex items-center space-x-2">
-                      <CheckCircle size={16} className="text-green-600 dark:text-green-400" />
+                      <span
+                        aria-hidden="true"
+                        className="w-4 h-4 rounded-full bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-400 flex items-center justify-center text-[10px] font-bold flex-shrink-0"
+                      >
+                        ✓
+                      </span>
                       <span className="text-sm font-semibold text-green-800 dark:text-green-200">
                         {testimonial.results}
                       </span>
